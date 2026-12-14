@@ -119,7 +119,7 @@
         <!-- BOTÕES -->
         <div class="btn-group mt-3">
             <button type="button" class="btn btn-salvar" onclick="filtrarRelatorio()">Filtrar</button>
-            <button type="button" class="btn btn-listar"  onclick="imprimirEmpreendimento()">Imprimir </button>
+            <button type="button" class="btn btn-listar"  onclick="imprimirRelatorio()">Imprimir </button>
             <button type="button" class="btn btn-voltar"  onclick="history.back()">Voltar</button>
         </div>
 
@@ -196,20 +196,24 @@
         filtrarSprints();
     }
 
-    function imprimirEmpreendimento() {
+    function imprimirRelatorio() {
         const tipoRelatorio = document.querySelector('input[name="tipoRelatorio"]:checked').value;
-        var url;
+
+        const tipoCusto = document.querySelector('input[name="tipoCusto"]:checked').value;
+
         const params = new URLSearchParams();
+
         const idEmpreendimento = document.getElementById("comboEmpreendimento").value;
 
         if (idEmpreendimento) {
             params.append("idEmpreendimento", idEmpreendimento);
         }
-        if (tipoRelatorio === "S") {
-            url = `${API_RELATORIOS}/empreendimento/consolidado/pdf` + (params.size > 0 ? `?${params}` : "");
-        } else {
-            url = `${API_RELATORIOS}/empreendimento/detalhado/pdf` + (params.size > 0 ? `?${params}` : "");
-        }
+
+        const tipo = tipoRelatorio === "S"? "consolidado":"detalhado";
+
+        const custo = tipoCusto === "S"? "/custo" : "";
+
+        const url = `${API_RELATORIOS}${custo}/${tipo}/empreendimento/pdf`+ (params.size > 0 ? `?${params}` : "");
 
         console.log("URL do relatório:", url);
 
@@ -240,7 +244,6 @@
 
             const linha = `${API_RELATORIOS}${custo}/${tipo}/empreendimento` + (params.size > 0 ? `?${params}` : "");
 
-            console.log(linha );
             const response = await fetch(linha);
 
             if (!response.ok) {

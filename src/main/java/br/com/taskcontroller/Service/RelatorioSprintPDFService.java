@@ -1,5 +1,7 @@
 package br.com.taskcontroller.Service;
 
+import br.com.taskcontroller.DTO.Relatorios.RelatorioCustoSprintDTO;
+import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoCustoDetalhadoDTO;
 import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDTO;
 import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDetalhadoDTO;
 import br.com.taskcontroller.Utilidades.ResolveTempo;
@@ -12,8 +14,10 @@ import org.springframework.stereotype.Service;
 import br.com.taskcontroller.Record.Relatorios.RelatorioSprintDTO;
 
 import java.awt.*;
+import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.io.ByteArrayOutputStream;
@@ -258,9 +262,360 @@ public class RelatorioSprintPDFService {
             return output.toByteArray();
 
         } catch (Exception e) {
+            throw new RuntimeException(e.getMessage(), e);
+        }
+    }
+
+    public byte[] gerarPDF_Empreendimento_Custos(
+            List<RelatorioCustoSprintDTO> consolidado,
+            List<RelatorioEmpreendimentoCustoDetalhadoDTO> detalhado) {
+
+        if ((consolidado == null && detalhado == null) ||
+                (consolidado != null && detalhado != null)) {
+
+            throw new IllegalArgumentException(
+                    "Informe somente um tipo de relatório."
+            );
+        }
+
+        String[] colunas;
+
+        long totalEstimadas = 0;
+        long totalRealizadas = 0;
+        long totalSaldo = 0;
+
+        BigDecimal totalCustoEstimado = BigDecimal.ZERO;
+        BigDecimal totalCustoRealizado = BigDecimal.ZERO;
+        BigDecimal totalSaldoFinanceiro = BigDecimal.ZERO;
+
+        ResolveTempo resolveTempo = new ResolveTempo();
+
+        NumberFormat moeda = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"));
+
+        try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+
+            Document document = new Document(consolidado != null ? PageSize.A4.rotate(): PageSize.A3.rotate());
+            PdfWriter.getInstance(document, output);
+            document.open();
+
+            // ==========================================
+            // FONTES
+            // ==========================================
+
+            Font titulo = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16);
+
+            Font fonteCabecalho = FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9);
+
+            Font fonteDados = FontFactory.getFont(FontFactory.HELVETICA, 9);
+
+            // ==========================================
+            // TÍTULO
+            // ==========================================
+
+            Paragraph cabecalho = new Paragraph(
+                    "TaskController 1.0 - Relatório Gerencial "
+                            + "de Custos por Empreendimento",
+                    titulo
+            );
+
+            cabecalho.setAlignment(Element.ALIGN_CENTER);
+            cabecalho.setSpacingAfter(20);
+
+            document.add(cabecalho);
+
+            // ==========================================
+            // DEFINIÇÃO DAS COLUNAS
+            // ==========================================
+
+            if (consolidado != null) {
+
+                colunas = new String[]{
+                        "ID",
+                        "Empreendimento",
+                        "ID Sprint",
+                        "Sprint",
+                        "ID Tarefa",
+                        "Estimadas",
+                        "Realizadas",
+                        "Saldo Horas",
+                        "Custo Estimado",
+                        "Custo Realizado",
+                        "Saldo Financeiro"
+                };
+            } else {
+                colunas = new String[]{
+                        "ID",
+                        "Empreendimento",
+                        "ID Épico",
+                        "Descrição",
+                        "ID Estória",
+                        "Descrição",
+                        "ID Tarefa",
+                        "Descrição",
+                        "Criador",
+                        "Responsável",
+                        "Estimadas",
+                        "Realizadas",
+                        "Saldo Horas",
+                        "Custo Estimado",
+                        "Custo Realizado",
+                        "Saldo Financeiro"
+                };
+            }
+
+            int numColunas = colunas.length;
+
+            PdfPTable tabela = new PdfPTable(numColunas);
+
+            tabela.setWidthPercentage(100);
+
+            // ==========================================
+            // LARGURA DAS COLUNAS
+            // ==========================================
+
+            if (consolidado != null) {
+
+                tabela.setWidths(new float[]{
+                        0.5f,  // ID
+                        2.5f,  // Empreendimento
+                        0.7f,  // ID Sprint
+                        2.0f,  // Sprint
+                        0.7f,  // ID Tarefa
+                        1.3f,  // Estimadas
+                        1.3f,  // Realizadas
+                        1.3f,  // Saldo Horas
+                        1.8f,  // Custo Estimado
+                        1.8f,  // Custo Realizado
+                        1.8f   // Saldo Financeiro
+                });
+
+            } else {
+
+                tabela.setWidths(new float[]{
+                        0.5f,  // ID
+                        2.0f,  // Empreendimento
+                        0.7f,  // ID Épico
+                        2.0f,  // Descrição Épico
+                        0.7f,  // ID Estória
+                        2.0f,  // Descrição Estória
+                        0.7f,  // ID Tarefa
+                        2.5f,  // Descrição Tarefa
+                        1.5f,  // Criador
+                        1.5f,  // Responsável
+                        1.3f,  // Estimadas
+                        1.3f,  // Realizadas
+                        1.3f,  // Saldo Horas
+                        1.8f,  // Custo Estimado
+                        1.8f,  // Custo Realizado
+                        1.8f   // Saldo Financeiro
+                });
+            }
+
+            // ==========================================
+            // CABEÇALHO DA TABELA
+            // ==========================================
+
+            for (String coluna : colunas) {
+
+                PdfPCell celula = new PdfPCell(
+                        new Phrase(coluna, fonteCabecalho)
+                );
+
+                celula.setBackgroundColor(Color.LIGHT_GRAY);
+                celula.setPadding(5);
+                celula.setHorizontalAlignment(
+                        Element.ALIGN_CENTER
+                );
+
+                tabela.addCell(celula);
+            }
+
+            tabela.setHeaderRows(1);
+
+            // ==========================================
+            // RELATÓRIO CONSOLIDADO
+            // ==========================================
+
+            if (consolidado != null) {
+
+                for (RelatorioCustoSprintDTO dto : consolidado) {
+                    String Saldo60 = resolveTempo.transformarToSexagesimal(dto.getTotalHorasEstimadas() - dto.getTotalHorasRealizadas());
+
+                    BigDecimal custoEstimado = dto.getCustoRealizado() != null ? dto.getCustoRealizado(): BigDecimal.ZERO;
+
+                    BigDecimal custoRealizado = dto.getCustoRealizado() != null ? dto.getCustoRealizado(): BigDecimal.ZERO;
+
+                    BigDecimal saldoFinanceiro = custoEstimado.subtract(custoRealizado);
+
+                    tabela.addCell(new Phrase(String.valueOf(dto.getIdEmpreendimento()), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getDescempreendimento(), fonteDados));
+
+                    tabela.addCell(new Phrase(String.valueOf(dto.getIdsprint()), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getDescsprint(), fonteDados));
+
+                    tabela.addCell(new Phrase(String.valueOf(dto.getIdtarefa()), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getTotalHorasEstimadas60(), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getTotalHorasRealizadas60(), fonteDados));
+
+                    tabela.addCell(new Phrase(Saldo60, fonteDados));
+
+                    tabela.addCell(new Phrase(
+                            moeda.format(custoEstimado), fonteDados));
+
+                    tabela.addCell(new Phrase(
+                            moeda.format(custoRealizado), fonteDados));
+
+                    tabela.addCell(new Phrase(
+                            moeda.format(saldoFinanceiro), fonteDados));
+
+                    // Totalização de horas
+
+                    totalEstimadas += dto.getTotalHorasEstimadas();
+                    totalRealizadas += dto.getTotalHorasRealizadas();
+
+                    // Totalização financeira
+
+                    totalCustoEstimado = totalCustoEstimado.add(
+                            custoEstimado
+                    );
+
+                    totalCustoRealizado = totalCustoRealizado.add(
+                            custoRealizado
+                    );
+                }
+
+                // ==========================================
+                // RELATÓRIO DETALHADO
+                // ==========================================
+
+            } else {
+                for (RelatorioEmpreendimentoCustoDetalhadoDTO dto: detalhado) {
+                    BigDecimal custoEstimado = dto.getCustoEstimado() != null ? dto.getCustoEstimado() : BigDecimal.ZERO;
+
+                    BigDecimal custoRealizado = dto.getCustoRealizado() != null ? dto.getCustoRealizado(): BigDecimal.ZERO;
+
+                    BigDecimal saldoFinanceiro = custoEstimado.subtract(custoRealizado);
+
+                    tabela.addCell(new Phrase(String.valueOf(dto.getIdempreendimento()), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getDescempreendimento(), fonteDados));
+
+                    tabela.addCell(new Phrase(String.valueOf(dto.getIdepico()), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getNomeepico(), fonteDados));
+
+                    tabela.addCell(new Phrase(String.valueOf(dto.getIdestoria()), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getDescestoria(), fonteDados));
+
+                    tabela.addCell(new Phrase(String.valueOf(dto.getIdtarefa()), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getDesctarefa(), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getCriador(), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getResponsavel(), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getTotalHorasEstimadas60(), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getTotalHorasRealizadas60(), fonteDados));
+
+                    tabela.addCell(new Phrase(dto.getSaldo60(), fonteDados));
+
+                    tabela.addCell(new Phrase(moeda.format(custoEstimado), fonteDados));
+
+                    tabela.addCell(new Phrase(moeda.format(custoRealizado), fonteDados));
+
+                    tabela.addCell(new Phrase(moeda.format(saldoFinanceiro), fonteDados));
+
+                    // Totalização de horas
+
+                    totalEstimadas += dto.getTotalHorasEstimadas();
+                    totalRealizadas += dto.getTotalHorasRealizadas();
+
+                    // Totalização financeira
+
+                    totalCustoEstimado = totalCustoEstimado.add(
+                            custoEstimado
+                    );
+
+                    totalCustoRealizado = totalCustoRealizado.add(
+                            custoRealizado
+                    );
+                }
+            }
+
+            // ==========================================
+            // CÁLCULO DOS SALDOS
+            // ==========================================
+
+            totalSaldo = totalEstimadas - totalRealizadas;
+
+            totalSaldoFinanceiro = totalCustoEstimado.subtract(
+                    totalCustoRealizado
+            );
+
+            // ==========================================
+            // TOTAL GERAL
+            // ==========================================
+
+            PdfPCell celulaTotal = new PdfPCell(
+                    new Phrase("TOTAL GERAL", fonteCabecalho)
+            );
+
+            celulaTotal.setColspan(numColunas - 6);
+            celulaTotal.setBackgroundColor(Color.LIGHT_GRAY);
+            celulaTotal.setPadding(5);
+
+            tabela.addCell(celulaTotal);
+
+            // Totalização de horas
+
+            tabela.addCell(new Phrase(
+                    resolveTempo.transformarToSexagesimal(
+                            totalEstimadas), fonteCabecalho));
+
+            tabela.addCell(new Phrase(
+                    resolveTempo.transformarToSexagesimal(
+                            totalRealizadas), fonteCabecalho));
+
+            tabela.addCell(new Phrase(
+                    resolveTempo.transformarToSexagesimal(
+                            totalSaldo), fonteCabecalho));
+
+            // Totalização financeira
+
+            tabela.addCell(new Phrase(
+                    moeda.format(totalCustoEstimado),
+                    fonteCabecalho));
+
+            tabela.addCell(new Phrase(
+                    moeda.format(totalCustoRealizado),
+                    fonteCabecalho));
+
+            tabela.addCell(new Phrase(
+                    moeda.format(totalSaldoFinanceiro),
+                    fonteCabecalho));
+
+            // ==========================================
+            // FINALIZAÇÃO DO PDF
+            // ==========================================
+
+            document.add(tabela);
+
+            document.close();
+
+            return output.toByteArray();
+
+        } catch (Exception e) {
+
             throw new RuntimeException(
-                    //"Erro ao gerar relatório PDF de Sprints", e
-                    e.getMessage(), e
+                    "Erro ao gerar relatório de custos: "
+                            + e.getMessage(), e
             );
         }
     }
