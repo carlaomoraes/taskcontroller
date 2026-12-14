@@ -253,25 +253,24 @@
 
             if (tipoRelatorio === "S") {
                 if (tipoCusto === "S") {
-                    tabela = await montarConsolidadoCusto(dados);
+                    tabela = await montarSinteticoCusto(dados);
                 } else {
-                    tabela = await montarConsolidado(dados);
+                    tabela = await montarSintetico(dados);
                 }
             } else {
                 if (tipoCusto === "S") {
-                    tabela = await montarDetalhadoCusto(dados);
+                    tabela = await montarAnaliticoCusto(dados);
                 } else {
-                    tabela = await montarDetalhado(dados);
+                    tabela = await montarAnalitico(dados);
                 }
             }
             document.getElementById("resultadoRelatorio").innerHTML = tabela;
         } catch (error) {
             console.error(error);
-            //mostrarMensagemNaTela("resultadoRelatorio",MSG.errolistar("SPRINTS"), "error");
             mostrarMensagemNaTela("resultadoRelatorio",error.message, "error");
         }
     }
-    async function montarConsolidado(dados) {
+    async function montarSintetico(dados) {
         var tabela = `<table class="table" border="1" width="100%" cellspacing="0" cellpadding="10">
                       <thead> <tr style="cursor:pointer;">
                             <th>ID</th>
@@ -324,32 +323,30 @@
         tabela += `</tbody></table>`;
         return tabela;
     }
-    async function montarDetalhado(dados) {
+    async function montarAnalitico(dados) {
         var tabela = `<table class="table" border="1" width="100%" cellspacing="0" cellpadding="10">
                       <thead> <tr style="cursor:pointer;">
                             <th>ID</th>
                             <th>Empreendimento</th>
-                            <th>Quantidede de épicos</th>
-                            <th>Quantidede de estórias</th>
-                            <th>Quantidade de tarefas</th>
+                            <th>ID épico</th>
+                            <th>Nome épico</th>
+                            <th>ID estória</th>
+                            <th>Descrição estória</th>
+                            <th>ID tarefa</th>
+                            <th>Descrição tarefa</th>
+                            <th>Criador</th>
+                            <th>Responsável</th>
                             <th>Total de horas estimadas</th>
                             <th>Total de horas realizadas</th>
                             <th>Saldo</th>
                     </tr>
                 </thead>
                 <tbody>`;
-        let totalEpicos = 0;
-        let totalEstorias = 0;
-        let totalTarefas = 0;
         let totalHorasEstimadas = 0;
         let totalHorasRealizadas = 0;
         let totalSaldo = 0;
 
         dados.forEach(relatorio => {
-            totalEpicos += relatorio.contepico;
-            totalEstorias += relatorio.contestoria;
-            totalTarefas += relatorio.conttarefa;
-
             totalHorasEstimadas += relatorio.totalHorasEstimadas;
             totalHorasRealizadas += relatorio.totalHorasRealizadas;
             totalSaldo += relatorio.Saldo;
@@ -357,9 +354,14 @@
             tabela += `<tr style="cursor:pointer;">
                     <td>${relatorio.idempreendimento}</td>
                     <td>${relatorio.descempreendimento || ''}</td>
-                    <td>${relatorio.contepico}</td>
-                    <td>${relatorio.contestoria}</td>
-                    <td>${relatorio.conttarefa}</td>
+                    <td>${relatorio.idepico}</td>
+                    <td>${relatorio.nomeepico}</td>
+                    <td>${relatorio.idestoria}</td>
+                    <td>${relatorio.descestoria}</td>
+                    <td>${relatorio.idtarefa}</td>
+                    <td>${relatorio.desctarefa}</td>
+                    <td>${relatorio.criador}</td>
+                    <td>${relatorio.responsavel}</td>
                     <td align="right">${relatorio.totalHorasEstimadas60}</td>
                     <td align="right">${relatorio.totalHorasRealizadas60}</td>
                     <td class="text-end ${relatorio.Saldo < 0 ? 'text-danger fw-bold' : relatorio.Saldo > 0 ? 'text-success fw-bold' :  'text-secondary'}"> ${relatorio.Saldo60}</td>
@@ -367,10 +369,7 @@
             `;
         });
         tabela += `<tr class="table-secondary fw-bold">`;
-        tabela += `<td colspan="2">TOTAL GERAL</td>`;
-        tabela += `<td>${totalEpicos}</td>`;
-        tabela += `<td>${totalEstorias}</td>`;
-        tabela += `<td>${totalTarefas}</td>`;
+        tabela += `<td colspan="10">TOTAL GERAL</td>`;
         tabela += `<td class="text-end"> ${transformarToSexagesimal(totalHorasEstimadas)}</td>`;
         tabela += `<td class="text-end"> ${transformarToSexagesimal(totalHorasRealizadas)}</td>`;
         tabela += `<td class="text-end ${totalSaldo < 0 ? 'text-danger' :totalSaldo > 0 ? 'text-success' : ''}">${transformarToSexagesimal(totalSaldo)}</td></tr>`;
@@ -378,7 +377,7 @@
         return tabela;
 
     }
-    async function montarConsolidadoCusto(dados){
+    async function montarSinteticoCusto(dados){
         var tabela = `<table class="table" border="1" width="100%" cellspacing="0" cellpadding="10">
                       <thead> <tr style="cursor:pointer;">
                             <th>ID</th>
@@ -450,15 +449,10 @@
         tabela += `<td class="text-end"> ${formatarMoeda(totalValorHorasRealizadas)}</td>`;
         tabela += `<td class="text-end"> ${formatarMoeda(totalValorHorasEstimadas)}</td>`;
         tabela += `<td class="text-end fw-bold ${totalSaldoFinanceiro < 0 ? 'text-danger' : totalSaldoFinanceiro > 0 ? 'text-success' : 'text-secondary'}">${formatarMoeda(totalSaldoFinanceiro)}</td>`;
-
-
-
         tabela += `</tbody></table>`;
-
         return tabela;
     }
-    function montarDetalhadoCusto(dados) {
-
+    function montarAnaliticoCusto(dados) {
         let tabela = `<div class="table-responsive">
         <table class="table" border="1" width="100%"
                cellspacing="0" cellpadding="10">
@@ -485,24 +479,18 @@
                 </tr>
             </thead>
             <tbody>`;
-
         let totalHorasEstimadas = 0;
         let totalHorasRealizadas = 0;
         let totalSaldo = 0;
         let totalCustoEstimado = 0;
         let totalCustoRealizado = 0;
-
         dados.forEach(relatorio => {
-
             totalHorasEstimadas += relatorio.totalHorasEstimadas;
             totalHorasRealizadas += relatorio.totalHorasRealizadas;
             totalSaldo += relatorio.Saldo;
-
             totalCustoEstimado += relatorio.custoEstimado;
             totalCustoRealizado += relatorio.custoRealizado;
-
-            const saldoFinanceiro = relatorio.custoEstimado
-                - relatorio.custoRealizado;
+            const saldoFinanceiro = relatorio.custoEstimado - relatorio.custoRealizado;
 
             tabela += `<tr>
             <td>${relatorio.idempreendimento}</td>
@@ -515,116 +503,32 @@
             <td>${relatorio.desctarefa || ''}</td>
             <td>${relatorio.criador || ''}</td>
             <td>${relatorio.responsavel || ''}</td>
-
-            <td class="text-end">
-                ${relatorio.totalHorasEstimadas60}
-            </td>
-
-            <td class="text-end">
-                ${relatorio.totalHorasRealizadas60}
-            </td>
-
-            <td class="text-end fw-bold ${
-                relatorio.Saldo < 0 ? 'text-danger' :
-                    relatorio.Saldo > 0 ? 'text-success' :
-                        'text-secondary'
-            }">
-                ${relatorio.Saldo60}
-            </td>
-
-            <td class="text-end">
-                ${formatarMoeda(relatorio.custoEstimado)}
-            </td>
-
-            <td class="text-end">
-                ${formatarMoeda(relatorio.custoRealizado)}
-            </td>
-
-            <td class="text-end">
-                ${formatarMoeda(relatorio.valorHoraEstimado)}
-            </td>
-
-            <td class="text-end">
-                ${formatarMoeda(relatorio.valorHoraMedioRealizado)}
-            </td>
-
-            <td class="text-end fw-bold ${
-                saldoFinanceiro < 0 ? 'text-danger' :
-                    saldoFinanceiro > 0 ? 'text-success' :
-                        'text-secondary'
-            }">
-                ${formatarMoeda(saldoFinanceiro)}
-            </td>
+            <td class="text-end">${relatorio.totalHorasEstimadas60}</td>
+            <td class="text-end">${relatorio.totalHorasRealizadas60}</td>
+            <td class="text-end fw-bold ${relatorio.Saldo < 0 ? 'text-danger' : relatorio.Saldo > 0 ? 'text-success' : 'text-secondary'}">${relatorio.Saldo60} </td>
+            <td class="text-end">${formatarMoeda(relatorio.custoEstimado)}</td>
+            <td class="text-end">${formatarMoeda(relatorio.custoRealizado)}</td>
+            <td class="text-end">${formatarMoeda(relatorio.valorHoraEstimado)}</td>
+            <td class="text-end">${formatarMoeda(relatorio.valorHoraMedioRealizado)}</td>
+            <td class="text-end fw-bold ${saldoFinanceiro < 0 ? 'text-danger' : saldoFinanceiro > 0 ? 'text-success' : 'text-secondary'}">${formatarMoeda(saldoFinanceiro)}</td>
         </tr>`;
         });
-
         // MÉDIA PONDERADA DO VALOR/HORA
-
-        const valorHoraMedioEstimado = totalHorasEstimadas > 0
-            ? totalCustoEstimado / (totalHorasEstimadas / 3600)
-            : 0;
-
-        const valorHoraMedioRealizado = totalHorasRealizadas > 0
-            ? totalCustoRealizado / (totalHorasRealizadas / 3600)
-            : 0;
-
+        const valorHoraMedioEstimado = totalHorasEstimadas > 0 ? totalCustoEstimado / (totalHorasEstimadas / 3600) : 0;
+        const valorHoraMedioRealizado = totalHorasRealizadas > 0 ? totalCustoRealizado / (totalHorasRealizadas / 3600) : 0;
         // SALDO FINANCEIRO GERAL
-
-        const totalSaldoFinanceiro = totalCustoEstimado
-            - totalCustoRealizado;
-
+        const totalSaldoFinanceiro = totalCustoEstimado - totalCustoRealizado;
         // TOTALIZAÇÃO
-
-        tabela += `</tbody>
-        <tfoot>
-            <tr class="table-secondary fw-bold">
-
-                <td colspan="10">TOTAL GERAL</td>
-
-                <td class="text-end">
-                    ${transformarToSexagesimal(totalHorasEstimadas)}
-                </td>
-
-                <td class="text-end">
-                    ${transformarToSexagesimal(totalHorasRealizadas)}
-                </td>
-
-                <td class="text-end ${
-            totalSaldo < 0 ? 'text-danger' :
-                totalSaldo > 0 ? 'text-success' :
-                    'text-secondary'
-        }">
-                    ${transformarToSexagesimal(totalSaldo)}
-                </td>
-
-                <td class="text-end">
-                    ${formatarMoeda(totalCustoEstimado)}
-                </td>
-
-                <td class="text-end">
-                    ${formatarMoeda(totalCustoRealizado)}
-                </td>
-
-                <td class="text-end">
-                    ${formatarMoeda(valorHoraMedioEstimado)}
-                </td>
-
-                <td class="text-end">
-                    ${formatarMoeda(valorHoraMedioRealizado)}
-                </td>
-
-                <td class="text-end ${
-            totalSaldoFinanceiro < 0 ? 'text-danger' :
-                totalSaldoFinanceiro > 0 ? 'text-success' :
-                    'text-secondary'
-        }">
-                    ${formatarMoeda(totalSaldoFinanceiro)}
-                </td>
-
-            </tr>
-        </tfoot>
-        </table>
-        </div>`;
+        tabela += `</tbody> <tfoot> <tr class="table-secondary fw-bold"> <td colspan="10">TOTAL GERAL</td>
+                                                                         <td class="text-end">${transformarToSexagesimal(totalHorasEstimadas)}</td>
+                                                                         <td class="text-end">${transformarToSexagesimal(totalHorasRealizadas)}</td>
+                                                                         <td class="text-end ${totalSaldo < 0 ? 'text-danger' : totalSaldo > 0 ? 'text-success' : 'text-secondary'}"> ${transformarToSexagesimal(totalSaldo)}</td>
+                                                                         <td class="text-end">${formatarMoeda(totalCustoEstimado)} </td>
+                                                                         <td class="text-end">${formatarMoeda(totalCustoRealizado)} </td>
+                                                                         <td class="text-end">${formatarMoeda(valorHoraMedioEstimado)} </td>
+                                                                         <td class="text-end">${formatarMoeda(valorHoraMedioRealizado)}    </td>
+                                                                         <td class="text-end ${totalSaldoFinanceiro < 0 ? 'text-danger' :totalSaldoFinanceiro > 0 ? 'text-success' : 'text-secondary'}"> ${formatarMoeda(totalSaldoFinanceiro)}</td>
+                       </tr></tfoot></table></div>`;
 
         return tabela;
     }
