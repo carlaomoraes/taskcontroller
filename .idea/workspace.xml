@@ -4,11 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Relatorio analítico com custos -&gt; Tela OK">
+    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Relatorios OK">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/RelatoriosController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/RelatoriosController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/relatorios_custo_emp.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/relatorios_custo_emp.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/quadroKS.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/quadroKS.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,61 +75,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.1409026421632612E-81" />
-      <entry key="S2" value="5.815188725977737E-21" />
-      <entry key="S5" value="8.808994173903838E-9" />
-      <entry key="S10" value="1.41974702516463E-4" />
-      <entry key="S30" value="0.14725743440674896" />
-      <entry key="S60" value="0.9592630461776706" />
-      <entry key="M2" value="2.547265285201965" />
-      <entry key="M5" value="4.6526894585334055" />
-      <entry key="M10" value="5.830251150407007" />
-      <entry key="M15" value="6.728767526315656" />
-      <entry key="M30" value="10.125064551166126" />
-      <entry key="H1" value="18.470514360634695" />
-      <entry key="H2" value="40.56558248125285" />
-      <entry key="H4" value="87.52510125400184" />
-      <entry key="D1" value="389.67269324284746" />
-      <entry key="W1" value="1831.1771677706295" />
+      <entry key="MS100" value="3.193338240608409E-13" />
+      <entry key="MS500" value="0.003293620143597894" />
+      <entry key="S2" value="0.3430231148377753" />
+      <entry key="S5" value="0.9695921471006594" />
+      <entry key="S10" value="1.3880434709017504" />
+      <entry key="S30" value="1.7728670851156665" />
+      <entry key="S60" value="1.939467780630571" />
+      <entry key="M2" value="2.187449716194885" />
+      <entry key="M5" value="2.6752509677011433" />
+      <entry key="M10" value="3.164805839647955" />
+      <entry key="M15" value="3.533557766932887" />
+      <entry key="M30" value="4.391333742112279" />
+      <entry key="H1" value="5.742680516862077" />
+      <entry key="H2" value="8.81009003134477" />
+      <entry key="H4" value="15.32530252488579" />
+      <entry key="D1" value="217.4449966524432" />
+      <entry key="W1" value="1685.4346830201248" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000495442142091" />
-      <entry key="S2" value="1.174805566242672" />
-      <entry key="S5" value="1.8010986191947331" />
-      <entry key="S10" value="2.700581596665258" />
-      <entry key="S30" value="4.5882292540298675" />
-      <entry key="S60" value="5.772179500030187" />
-      <entry key="M2" value="6.69787379007899" />
-      <entry key="M5" value="7.559428722067494" />
-      <entry key="M10" value="8.683017688828269" />
-      <entry key="M15" value="10.533933268431994" />
-      <entry key="M30" value="16.908163173251083" />
-      <entry key="H1" value="26.617870033269448" />
-      <entry key="H2" value="43.09980267515174" />
-      <entry key="H4" value="71.42962318990708" />
-      <entry key="D1" value="206.06725784971152" />
-      <entry key="W1" value="1013.2670904061812" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0000000000002287" />
+      <entry key="M5" value="1.0000090372464057" />
+      <entry key="M10" value="1.0036766863857138" />
+      <entry key="M15" value="1.030689721088645" />
+      <entry key="M30" value="1.2919471126697912" />
+      <entry key="H1" value="2.264656246492273" />
+      <entry key="H2" value="5.329833662868657" />
+      <entry key="H4" value="11.681130120835347" />
+      <entry key="D1" value="123.61277271259362" />
+      <entry key="W1" value="941.9904712980443" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.170455426354969E-14" />
-      <entry key="MS500" value="0.00254974026987647" />
-      <entry key="S2" value="0.3205484218977122" />
-      <entry key="S5" value="1.1019597219927844" />
-      <entry key="S10" value="2.1151386808893404" />
-      <entry key="S30" value="4.384398564010682" />
-      <entry key="S60" value="6.482690768594053" />
-      <entry key="M2" value="9.067756832780365" />
-      <entry key="M5" value="12.113682443877558" />
-      <entry key="M10" value="14.451340443571118" />
-      <entry key="M15" value="17.20909586427729" />
-      <entry key="M30" value="26.983953803042162" />
-      <entry key="H1" value="45.045688406983864" />
-      <entry key="H2" value="83.62900460346935" />
-      <entry key="H4" value="158.9238134723303" />
-      <entry key="D1" value="595.726037615185" />
-      <entry key="W1" value="2844.436456608768" />
+      <entry key="MS100" value="5.500796280584199E-5" />
+      <entry key="MS500" value="0.1409836698830142" />
+      <entry key="S2" value="0.7855302498309303" />
+      <entry key="S5" value="1.5388287570785977" />
+      <entry key="S10" value="2.093801145524241" />
+      <entry key="S30" value="2.6482797997630527" />
+      <entry key="S60" value="2.8683926056189466" />
+      <entry key="M2" value="3.142596858011189" />
+      <entry key="M5" value="3.651070213128839" />
+      <entry key="M10" value="4.154571030892237" />
+      <entry key="M15" value="4.5543645272707085" />
+      <entry key="M30" value="5.677341530391047" />
+      <entry key="H1" value="8.003072282535204" />
+      <entry key="H2" value="14.136350683312074" />
+      <entry key="H4" value="27.003113817018402" />
+      <entry key="D1" value="341.05010826084595" />
+      <entry key="W1" value="2627.4179683866664" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -170,7 +168,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Spring Boot.DemoApplication.executor": "Run",
     "Spring Boot.TaskControllerApplication (1).executor": "Run",
-    "Spring Boot.TaskControllerApplication.executor": "Run",
+    "Spring Boot.TaskControllerApplication.executor": "Debug",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
@@ -450,14 +448,6 @@
       <workItem from="1782153515768" duration="921000" />
       <workItem from="1782154908664" duration="43037000" />
       <workItem from="1782394785478" duration="38663000" />
-    </task>
-    <task id="LOCAL-00224" summary="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Criador e responsavel">
-      <option name="closed" value="true" />
-      <created>1790951731877</created>
-      <option name="number" value="00224" />
-      <option name="presentableId" value="LOCAL-00224" />
-      <option name="project" value="LOCAL" />
-      <updated>1790951731877</updated>
     </task>
     <task id="LOCAL-00225" summary="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Criador e responsavel">
       <option name="closed" value="true" />
@@ -843,7 +833,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797255191073</updated>
     </task>
-    <option name="localTasksCounter" value="273" />
+    <task id="LOCAL-00273" summary="Relatorios OK">
+      <option name="closed" value="true" />
+      <created>1797273064320</created>
+      <option name="number" value="00273" />
+      <option name="presentableId" value="LOCAL-00273" />
+      <option name="project" value="LOCAL" />
+      <updated>1797273064320</updated>
+    </task>
+    <option name="localTasksCounter" value="274" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -897,7 +895,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Mover entre status" />
     <MESSAGE value="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Mover entre status - OK" />
     <MESSAGE value="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Registrar tempo gasto" />
     <MESSAGE value="Separação dos cadastros EPICOS/ESTÓRIAS/TAREFAS" />
@@ -922,7 +919,8 @@
     <MESSAGE value="Relatorios com totalização - OK" />
     <MESSAGE value="Relatorio analítico com custos" />
     <MESSAGE value="Relatorio analítico com custos -&gt; Tela OK" />
-    <option name="LAST_COMMIT_MESSAGE" value="Relatorio analítico com custos -&gt; Tela OK" />
+    <MESSAGE value="Relatorios OK" />
+    <option name="LAST_COMMIT_MESSAGE" value="Relatorios OK" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -35,21 +35,25 @@
                     </label>
                     <select id="comboEmpreendimento"
                             class="form-select"
-                            required onchange="carregaSprint(document.getElementById('comboEmpreendimento').value)"></select>
+                            required></select>
                 </div>
 
+
                 <div class="dropdown">
-                    <button class="btn btn-outline-secondary dropdown-toggle w-100"
+                    <button id="btnSelecionarSprints"
+                            class="btn btn-outline-secondary dropdown-toggle w-100 text-start"
                             type="button"
                             data-bs-toggle="dropdown"
                             data-bs-auto-close="outside">
-                        Selecionar Sprints
+                        Selecione as Sprints...
                     </button>
 
-                    <div class="dropdown-menu p-3 w-100" id="listaSprints" >
+                    <div id="listaSprints"
+                         class="dropdown-menu p-3 w-100 shadow"
+                         style="max-height:260px; overflow-y:auto;">
+                        Selecione um empreendimento.
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -245,9 +249,13 @@
 <div class="btn-group">
     <button type="button" class="btn btn-voltar" onclick="history.back()">Voltar</button>
 </div>
+
+<!-- Bootstrap JS Bundle (OBRIGATÓRIO para o Dropdown funcionar) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
     //--------------------- MANIPULAÇÃO DOS DADOS
-    const API = 'http://localhost:8080/sprints';
+    const API_SPRINT = 'http://localhost:8080/sprints';
     const API_TAREFA = 'http://localhost:8080/tarefas';
     const API_USUARIOS = 'http://localhost:8080/usuarios';
     const API_ESTORIA = 'http://localhost:8080/estoria';
@@ -301,82 +309,128 @@
         ATENCAO: "Atenção",
         CRITICA: "Crítica"
     };
-    function obterSprintsSelecionadas() {
-        return Array.from(
-            document.querySelectorAll(".sprint-check:checked")
-        ).map(item => Number(item.value));
-    }
-    async function carregarCheckboxSprints(sprints) {
-        const container = document.getElementById("listaSprints");
-        container.innerHTML = "";
-        const response = await fetch(`${API}/DTO/${sprints.idsprint}`);
-        if (!response.ok) {
-            throw new Error("Erro ao carregar Sprints");
-        }
-        const data = await response.json();
-        data.forEach(sprint => {
-            container.innerHTML += `
-            <div class="form-check mb-2">
-                <input
-                    class="form-check-input sprint-check"
-                    type="checkbox"
-                    value="${sprint.idsprint}"
-                    id="sprint_${sprint.idsprint}">
 
-                <label class="form-check-label"
-                       for="sprint_${sprint.idsprint}">
-                    ${sprint.idsprint} - ${sprint.descsprint}
-                </label>
-            </div>
-        `;
-        });
-    }
-    async function carregaSprint(idEmpreendimento) {
-        const listaSprints = document.getElementById("listaSprints");
-        listaSprints.innerHTML = "SEM SPRINT CADASTRADA!!!";
+    async function carregarSprintsRelatorio(idEmpreendimento) {
+        const lista = document.getElementById("listaSprints");
+
+        if (!idEmpreendimento) {
+            lista.innerHTML = `<span class="text-muted">Selecione um empreendimento.</span>`;
+            atualizarSelecaoSprints();
+            return;
+        }
+
+        lista.innerHTML = `<span class="text-muted">Carregando sprints...</span>`;
+
         try {
-            const response = await fetch(`${API}/carregaSprint/DTO/${idEmpreendimento}`);
+            const response = await fetch(`${API_SPRINT}/listar/DTO/${idEmpreendimento}`);
+
             if (!response.ok) {
-                throw new Error("Erro ao carregar Sprints");
+                throw new Error(`Erro ao carregar Sprints: ${response.status}`);
             }
-            const data = await response.json();
-            listaSprints.innerHTML = "";
-            if (data.length === 0) {
-                listaSprints.innerHTML = "SEM SPRINT CADASTRADA!!!";
+
+            const dados = await response.json();
+
+            if (!dados || dados.length === 0) {
+                lista.innerHTML = `<span class="text-muted">Nenhuma Sprint encontrada.</span>`;
+                atualizarSelecaoSprints();
                 return;
             }
-            data.forEach(a => {
-                alert(a.descsprint);
+
+            lista.innerHTML = "";
+
+            // Opção "Selecionar Todas"
+            const divTodos = document.createElement("div");
+            divTodos.className = "form-check border-bottom pb-2 mb-2";
+            divTodos.innerHTML = `
+                <input class="form-check-input" type="checkbox" id="checkTodasSprints">
+                <label class="form-check-label fw-semibold" for="checkTodasSprints">
+                    Selecionar todas
+                </label>
+            `;
+            lista.appendChild(divTodos);
+
+            for (const sprint of dados) {
                 const div = document.createElement("div");
                 div.className = "form-check mb-2";
-                // Identifica a Sprint corrente pelo período
-                const hoje = new Date().toISOString().slice(0, 10);
-                alert("hoje: " + hoje);
-                const sprintCorrente = hoje >= a.dtiniciosprint && hoje <= a.dtfinalsprint;
-                alert("sprintCorrente: " + sprintCorrente);
-                div.innerHTML = `<input
-                     class="form-check-input sprint-check"
-                     type="checkbox"
-                     id="sprint_${a.idsprint}"
-                     value="${a.idsprint}"
-                     ${sprintCorrente ? "checked" : ""}
-                     onchange="montarKAMBAM(${a.idsprint})">
 
-                <label class="form-check-label"
-                        for="sprint_${a.idsprint}">
-                     ${a.idsprint} - ${a.descsprint}
-                     - Período:
-                     ${a.dtiniciosprint}
-                     -
-                     ${a.dtfinalsprint}
-                </label>`;
-              listaSprints.appendChild(div);
-              carregarCheckboxSprints(a.idsprint);
+                const input = document.createElement("input");
+                input.className = "form-check-input sprint-check";
+                input.type = "checkbox";
+                input.name = "sprintSelecionada";
+                input.id = `sprint_${sprint.idsprint}`;
+                input.value = sprint.idsprint;
+
+                const label = document.createElement("label");
+                label.className = "form-check-label w-100";
+                label.setAttribute("for", `sprint_${sprint.idsprint}`);
+
+// Agrupa descrição e status na mesma linha
+                const linha = document.createElement("div");
+                linha.className = "d-flex align-items-center gap-2";
+
+                const strong = document.createElement("strong");
+                strong.textContent = sprint.descsprint;
+
+                const smallStatus = document.createElement("small");
+                smallStatus.style.color = sprint.cor || '#6c757d';
+                smallStatus.textContent = sprint.descstatus;
+
+                const smallDatas = document.createElement("small");
+                smallDatas.className = "d-block text-muted";
+                smallDatas.textContent = `${formatarData(sprint.dtiniciosprint)} até ${formatarData(sprint.dtfinalsprint)}`;
+
+// Montagem da linha
+                linha.appendChild(strong);
+                linha.appendChild(smallStatus);
+
+// Montagem do label
+                label.appendChild(linha);
+                label.appendChild(smallDatas);
+
+// Montagem do componente
+                div.appendChild(input);
+                div.appendChild(label);
+
+                lista.appendChild(div);
+            }
+
+            // Eventos individuais e do "Selecionar todas"
+            const checkTodas = document.getElementById("checkTodasSprints");
+            const checkboxes = lista.querySelectorAll(".sprint-check");
+
+            checkTodas.addEventListener("change", (e) => {
+                checkboxes.forEach(cb => cb.checked = e.target.checked);
+                atualizarSelecaoSprints();
             });
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener("change", () => {
+                    checkTodas.checked = Array.from(checkboxes).every(cb => cb.checked);
+                    atualizarSelecaoSprints();
+                });
+            });
+
+            // Reseta o texto do botão ao carregar novas sprints
+            atualizarSelecaoSprints();
+
         } catch (error) {
-            mostrarMensagemNaTela("resultado",error.message,"error");
+            console.error("Erro no carregamento:", error);
+            lista.innerHTML = `<span class="text-danger">Não foi possível carregar as Sprints.</span>`;
+            atualizarSelecaoSprints();
+            mostrarMensagemNaTela("resultadoRelatorio", error.message, "error");
         }
     }
+
+    function atualizarSelecaoSprints() {
+        const selecionadas = document.querySelectorAll(".sprint-check:checked");
+        const botao = document.getElementById("btnSelecionarSprints");
+        const quantidade = selecionadas.length;
+
+        botao.textContent = quantidade === 0
+            ? "Selecione as Sprints..."
+            : `${quantidade} Sprint${quantidade > 1 ? "s" : ""} selecionada${quantidade > 1 ? "s" : ""}`;
+    }
+
     async function carregarEmpreendimento() {
         const comboEmpreendimento = document.getElementById("comboEmpreendimento");
         try {
@@ -395,19 +449,44 @@
     // Inicializa os seletores assim que o HTML carregar completamente
     document.addEventListener('DOMContentLoaded', () => {
         carregarEmpreendimento();
-    });
-    // 2. Attach the 'change' event listener
-    comboEmpreendimento.addEventListener('change', (event) => {
-        // Get the selected option's value
-        const selectedValue = event.target.value;
-        carregaSprint(selectedValue);
+
+        const comboEmpreendimento =
+            document.getElementById("comboEmpreendimento");
+
+        comboEmpreendimento.addEventListener('change', (event) => {
+            carregarSprintsRelatorio(event.target.value);
+        });
+        listaSprints.forEach(checkbox => {
+
+            checkbox.addEventListener("change", async () => {
+
+                checkTodas.checked = Array.from(checkboxes)
+                    .every(cb => cb.checked);
+
+                atualizarSelecaoSprints();
+
+                await carregarQuadroSprint();
+            });
+        });
     });
 
 
     // =============================================================
     // MONTAR QUADRO DE AUSÊNCIAS DA SPRINT
     // =============================================================
-    async function listarAusenciasSprint(idSprint)    {
+    async function carregarQuadroSprint() {
+
+        const ids = obterSprintsSelecionadas();
+
+        if (ids.length === 1) {
+
+            await listarAusenciasSprint(ids[0]);
+
+            // Posteriormente:
+            // await montarKAMBAM(ids[0]);
+        }
+    }
+    async function listarAusenciasSprint(idSprint){
         await carregarIndicadores(idSprint);
 
         const url = `${API}/DTO/${idSprint}`;
