@@ -94,7 +94,9 @@ public interface SprintRepository extends JpaRepository<Sprint, Long> {
             DATEDIFF(s.dtfinalsprint,s.dtiniciosprint))
     from Sprint s
     JOIN StatusEntidades se on s.status.idstatus = se.idstatus
-   where s.empreendimento.idempreendimento = :idempreendimento
+   WHERE s.empreendimento.idempreendimento = :idempreendimento
+     and se.ativo = true
+      AND s.visivel = true
 ORDER BY s.idsprint
 """)
     List<SprintListagemDTO> listar(@Param("idempreendimento") Long idempreendimento);

@@ -348,7 +348,7 @@
                     descsprint: descsprint || null,
                     dtiniciosprint: dtiniciosprint,
                     dtfinalsprint: dtfinalsprint,
-                    visivel: visivel || true,
+                    visivel: visivel,
                     idempreendimento: idEmpreendimento
                 };
                 try {
@@ -611,17 +611,19 @@
                 }
             }
             async function mudarStatusSprint(idSprint, idStatus) {
-                const idUsuario = Number(sessionStorage.getItem("usuarioIdUsuario"));
+                try {
+                    const idUsuario = Number(sessionStorage.getItem("usuarioIdUsuario"));
 
-                const resposta = await fetch(
-                    `${API_SPRINT}/${idSprint}/status/${idStatus}/${idUsuario}`,
-                    {
-                        method: "PATCH"
-                    }
-                );
-
-                if (!resposta.ok) {
-                    throw new Error("Erro ao alterar status da Sprint");
+                    const resposta = await fetch(
+                        `${API_SPRINT}/${idSprint}/status/${idStatus}/${idUsuario}`,
+                        {
+                            method: "PATCH"
+                        }
+                    );
+                }
+                catch (error) {
+                    mostrarMensagemNaTela("resultadogeral",error.message || "Erro ao buscar sprints", "error");
+                    return false;
                 }
             }
 
