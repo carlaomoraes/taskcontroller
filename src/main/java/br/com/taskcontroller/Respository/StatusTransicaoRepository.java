@@ -58,9 +58,11 @@ public interface StatusTransicaoRepository
         o.idstatus,
         o.descstatus,
         o.cor,
+        o.ordem,
         d.idstatus,
         d.descstatus,
-        d.cor
+        d.cor,
+        d.ordem
     )
     FROM StatusTransicao st
     JOIN st.statusOrigem o

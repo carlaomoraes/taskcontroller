@@ -5,7 +5,9 @@ public record StatusTransicaoListagemDTO(
         Long idStatusOrigem,
         String statusOrigem,
         String corOrigem,
+        int ordemOrigem,
         Long idStatusDestino,
         String statusDestino,
-        String corDestino
+        String corDestino,
+        int ordemDestino
 ) {}

@@ -258,7 +258,7 @@
     const API_SPRINT = 'http://localhost:8080/sprints';
     const API_TAREFA = 'http://localhost:8080/tarefas';
     const API_USUARIOS = 'http://localhost:8080/usuarios';
-    const API_ESTORIA = 'http://localhost:8080/estoria';
+    const API_ESTORIA = 'http://localhost:8080/estorias';
     const API_STATUS = 'http://localhost:8080/status_entidades';
     const API_TRANSICAO = 'http://localhost:8080/status_transicao';
     const API_EMPREENDIMENTO ='http://localhost:8080/empreendimento';
@@ -588,12 +588,19 @@
         container.innerHTML = html;
     }
 
-    async function montarKAMBAM(idsSprints) {
+    async function montarKAMBAM() {
         const container = document.getElementById("estorias_tarefas");
         container.innerHTML = "";
 
+        const idsSprints = obterSprintsSelecionadas();
+        if (idsSprints.length === 0) {
+            return;
+        }
+        const params = new URLSearchParams();
+        idsSprints.forEach(id => params.append("idsSprints", id));
+
         try {
-            const responseQuadro = await fetch(`${API_SPRINT}/quadro?idsSprints=${idsSprints.join(",")}`);
+            const responseQuadro = await fetch(`${API_SPRINT}/quadro?${params}`);
             if (!responseQuadro.ok) {
                 throw new Error("Erro ao carregar tarefas");
             }
@@ -603,6 +610,7 @@
                 throw new Error("Erro ao carregar workflow");
             }
             const workflow = await responseWorkflow.json();
+
             const statusTarefa = montarStatusDoWorkflow(workflow);
             let html = `<div class="d-flex gap-3 overflow-auto w-100">`;
             statusTarefa.forEach(status => {
@@ -697,22 +705,12 @@
                 if (!statusEstorias.has(idEstoria)) {
                     const response = await fetch(`${API_ESTORIA}/${idEstoria}`);
                     if (!response.ok) {
-                        throw new Error("Erro ao carregar Estória");
+                        throw new Error("Erro ao carregar Estória. "+response.status);
                     }
-
-                    statusEstorias.set(
-                        idEstoria,
-                        await response.json()
-                    );
+                    statusEstorias.set(idEstoria, await response.json());
                 }
-
                 const estoria = statusEstorias.get(idEstoria);
-
-                await carregarStatus(
-                    estoria.idstatus,
-                    TIPO_ENTIDADE.ESTORIA,
-                    combo
-                );
+                await carregarStatus(estoria.status.idstatus, TIPO_ENTIDADE.ESTORIA, combo);
             }
 
         } catch (error) {
@@ -760,7 +758,7 @@
                 });
             }
         });
-        return Array.from(mapa.values()).sort((a, b) => a.ordem - b.ordem)
+        return Array.from(mapa.values()).sort((a, b) => a.ordem - b.ordem);
     }
     // --- CARREGAMENTO ASSÍNCRONO DOS COMBOS ---
     async function carregarGestor(comboUsuario, idSelecionado = null) {
@@ -784,7 +782,10 @@
     async function mudarStatus(idTarefa, idStatus) {
         if (!idStatus) return;
         try {
-            const linha = `${API_TAREFA}/${idTarefa}/status/${idStatus}`;
+            const idUsuario = Number(sessionStorage.getItem("usuarioIdUsuario"));
+
+            const linha = `${API_TAREFA}/${idTarefa}/status/${idStatus}/usuario/${idUsuario}`;
+
             const resposta = await fetch(linha,
                 {
                     method: "PATCH"
@@ -793,9 +794,8 @@
             if (!resposta.ok) {
                 throw new Error(`Erro ${resposta.status}`);
             }
-            // Remonta o quadro
-            await montarKAMBAM(document.getElementById("comboSprint").value);
 
+            await carregarQuadroSprint();
         } catch (error) {
             mostrarMensagemNaTela("resultado",error.message,"error");
         }
@@ -934,6 +934,7 @@
         let perc;
         try {
             const linha = `${API_SPRINT}/${encodeURIComponent(idSprint)}/indicadores`;
+            alert(linha);
             const resposta = await fetch(linha);
             if (!resposta.ok) {
                 throw new Error(`Erro ${resposta.status}`);
