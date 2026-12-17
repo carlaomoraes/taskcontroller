@@ -132,9 +132,8 @@ public interface TarefaRepository extends JpaRepository<Tarefa, Long> {
     JOIN SprintEstoria se
       ON se.estoria = t.estoria
     WHERE se.sprint.idsprint = :idSprint
-      AND t.data_conclusao is null
-      AND t.status.finalizado = false
       AND t.status.cancelado = false
+      AND t.status.ativo = true
 """)
     BigDecimal somarHorasEstimadasSprint(@Param("idSprint") Long idSprint);
 

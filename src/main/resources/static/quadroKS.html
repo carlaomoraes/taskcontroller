@@ -75,34 +75,7 @@
 
                 <div class="card-body">
 
-                    <div class="row g-2">
-
-                        <div class="col-12 col-md-4">
-                            <div class="card text-bg-success h-100">
-                                <div class="card-body p-3">
-                                    <div id="concluidas"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-4">
-                            <div class="card text-bg-primary h-100">
-                                <div class="card-body p-3">
-                                    <div id="Em_andamento"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-md-4">
-                            <div class="card text-bg-danger h-100">
-                                <div class="card-body p-3">
-                                    <div id="atrasadas"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
+                    <div class="row g-2 mb-3" id="indicadoresTarefas"></div>
                     <!-- RESUMO -->
                     <hr class="my-4">
 
@@ -479,6 +452,7 @@
             await montarKAMBAM(idSprint);
             await carregarIndicadores(idSprint);
             await carregarSaudeSprint(idSprint);
+            await montaRoadmap(idSprint);
         }
     }
     async function listarAusenciasSprint(idSprint){
@@ -534,6 +508,36 @@
             mostrarMensagemNaTela("resultado",MSG.erroCarregar("AUSÊNCIAS"),"error");
         }
     }
+
+    function montarIndicadoresTarefas(statusTarefas) {
+
+        const container = document.getElementById("indicadoresTarefas");
+
+        container.innerHTML = "";
+
+        statusTarefas.sprintIndicadoresTarefaDTO.forEach(status => {
+
+            const card = document.createElement("div");
+
+            card.className = "col";
+
+            const conteudo = document.createElement("div");
+            conteudo.className = "rounded p-2 h-100";
+            conteudo.style.borderTop = `4px solid ${status.cor}`;
+
+            const quantidade = document.createElement("h5");
+            quantidade.className = "mb-1";
+            quantidade.textContent = status.quantidade;
+
+            const descricao = document.createElement("small");
+            descricao.textContent = status.descstatus;
+
+            conteudo.append(quantidade, descricao);
+            card.appendChild(conteudo);
+            container.appendChild(card);
+        });
+    }
+
     async function montaRoadmap(idSprint) {
         const nomesDias = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
         const url = `${API_SPRINT}/DTO/${idSprint}`;
@@ -856,8 +860,9 @@
               `;
 
             // PROGRESSO DA SPRINT
+            // PROGRESSO DA SPRINT
             const esperado = Number(indicador.progressoEsperado ?? 0);
-            const real = Number(indicador.progressoReal ?? 0);
+            const real = Number(indicador.progressoReeal ?? 0);
             const desvio = Number(indicador.desvioPercentual ?? 0);
 
             const barraEsperado = Math.max(0, Math.min(100, esperado));
@@ -919,9 +924,6 @@
     async function carregarIndicadores(idSprint) {
         await carregarSaudeSprint(idSprint);
 
-        const concluidas = document.getElementById("concluidas");
-        const andamento = document.getElementById("Em_andamento");
-        const atrasadas = document.getElementById("atrasadas");
         const capacidade = document.getElementById("capacidade");
         const bruta = document.getElementById("bruta");
         const liquida = document.getElementById("liquida");
@@ -934,15 +936,14 @@
         let perc;
         try {
             const linha = `${API_SPRINT}/${encodeURIComponent(idSprint)}/indicadores`;
-            alert(linha);
             const resposta = await fetch(linha);
             if (!resposta.ok) {
                 throw new Error(`Erro ${resposta.status}`);
             }
             const indicador = await resposta.json();
-            concluidas.innerHTML = `<h5 class="mb-1">${indicador.concluidas}</h5> <small>Concluídas</small>`;
-            andamento.innerHTML = `<h5 class="mb-1">${indicador.emandamento}</h5><small>Em andamento</small>`;
-            atrasadas.innerHTML = `<h5 class="mb-1">${indicador.atrasadas}</h5><small>Atrasadas</small>`;
+
+            montarIndicadoresTarefas(indicador);
+
             totalTarefas.innerHTML = indicador.concluidas + indicador.emandamento + indicador.atrasadas;
             if((indicador.concluidas + indicador.emandamento + indicador.atrasadas) > 0) {
                 perc = indicador.concluidas / (indicador.concluidas + indicador.emandamento + indicador.atrasadas);
@@ -950,7 +951,7 @@
             else {
                 perc = 0;
             }
-            percentualConcluidas.innerHTML = perc.toString(2) + '% concluídas';
+            percentualConcluidas.textContent = Number(indicador.progressoReeal ?? 0).toFixed(2) + "% concluídas";
             if((indicador.concluidas + indicador.emandamento + indicador.atrasadas) > 0) {
                 perc = indicador.atrasadas / (indicador.concluidas + indicador.emandamento + indicador.atrasadas);
             }
@@ -987,6 +988,7 @@
             const corSaldo = saldoHoras < 0 ? "text-warning" : "text-white";
             saldo.innerHTML = `<small class="${corSaldo}"> Desvio de esforço: ${saldoHoras.toFixed(2)} h</small>`;
             ausencia.innerHTML = `<small>${indicador.ausencias} dias de ausência </small>`;
+
         } catch (error) {
             mostrarMensagemNaTela("resultado", "Erro ao carregar status: " + error.message, "error");
         }

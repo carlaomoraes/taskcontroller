@@ -4,10 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Ajustes no quadro kanbam - Sprint multipla">
+    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Ajustes no quadro kanbam - mudanças de status OK">
+      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Sprint/SprintIndicadoresTarefaDTO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Status/StatusTransicaoListagemDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Status/StatusTransicaoListagemDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/StatusTransicaoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/StatusTransicaoRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Sprint/SprintIndicadoresDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Sprint/SprintIndicadoresDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/SprintRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/SprintRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/TarefaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/TarefaRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/SprintIndicadoresService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/SprintIndicadoresService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/static/quadroKS.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/quadroKS.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -33,8 +36,8 @@
         <option value="Interface" />
         <option value="CSS File" />
         <option value="Enum" />
-        <option value="Class" />
         <option value="Record" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -77,61 +80,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.13981301095E-312" />
-      <entry key="S2" value="1.4264126486980697E-78" />
-      <entry key="S5" value="7.272740178612589E-32" />
-      <entry key="S10" value="2.696801842667086E-16" />
-      <entry key="S30" value="6.46075114444445E-6" />
-      <entry key="S60" value="0.002541928611392191" />
-      <entry key="M2" value="0.05077391036488186" />
-      <entry key="M5" value="0.3497446035828505" />
-      <entry key="M10" value="1.0426973454124715" />
-      <entry key="M15" value="2.2009613339919887" />
-      <entry key="M30" value="6.546136627364014" />
-      <entry key="H1" value="13.15888995336608" />
-      <entry key="H2" value="21.512896815271244" />
-      <entry key="H4" value="31.418370317253366" />
-      <entry key="D1" value="161.5497893001895" />
-      <entry key="W1" value="1588.222740565132" />
+      <entry key="MS100" value="2.7300990591409713E-98" />
+      <entry key="MS500" value="3.070689053878712E-20" />
+      <entry key="S2" value="1.3572073291825704E-5" />
+      <entry key="S5" value="0.014319995325223583" />
+      <entry key="S10" value="0.1804853130705316" />
+      <entry key="S30" value="1.1319716959902977" />
+      <entry key="S60" value="1.8338507836425118" />
+      <entry key="M2" value="2.3597452368855274" />
+      <entry key="M5" value="3.0346450401960388" />
+      <entry key="M10" value="4.091245188966479" />
+      <entry key="M15" value="5.36190084999383" />
+      <entry key="M30" value="9.986343696353686" />
+      <entry key="H1" value="17.814330638073653" />
+      <entry key="H2" value="26.284884608688092" />
+      <entry key="H4" value="34.2308345292672" />
+      <entry key="D1" value="134.8757041693117" />
+      <entry key="W1" value="1503.4369088490605" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000000000673281" />
-      <entry key="MS500" value="1.0092393046894073" />
-      <entry key="S2" value="1.3100343560871792" />
-      <entry key="S5" value="1.6259850032601642" />
-      <entry key="S10" value="1.7911921405449904" />
-      <entry key="S30" value="1.924898314819742" />
-      <entry key="S60" value="1.9617164661453625" />
-      <entry key="M2" value="1.9810921594682187" />
-      <entry key="M5" value="2.0556425037023853" />
-      <entry key="M10" value="2.36609037657815" />
-      <entry key="M15" value="2.7197944395921683" />
-      <entry key="M30" value="3.718185687996588" />
-      <entry key="H1" value="5.585566305176991" />
-      <entry key="H2" value="9.42606451593804" />
-      <entry key="H4" value="15.252823143379967" />
-      <entry key="D1" value="87.85823524454875" />
-      <entry key="W1" value="882.4341514440395" />
+      <entry key="MS100" value="1.000000017355883" />
+      <entry key="MS500" value="1.028047189083352" />
+      <entry key="S2" value="1.409234590795402" />
+      <entry key="S5" value="1.6995019576093746" />
+      <entry key="S10" value="1.836362336316847" />
+      <entry key="S30" value="1.9421748401125414" />
+      <entry key="S60" value="1.970945428313938" />
+      <entry key="M2" value="2.019405413976905" />
+      <entry key="M5" value="2.6588524198762746" />
+      <entry key="M10" value="3.8961731844536023" />
+      <entry key="M15" value="4.901547494270321" />
+      <entry key="M30" value="7.664117197898873" />
+      <entry key="H1" value="12.02948353735835" />
+      <entry key="H2" value="16.827952622292987" />
+      <entry key="H4" value="21.196621998317006" />
+      <entry key="D1" value="70.12137930321703" />
+      <entry key="W1" value="826.2082544683727" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.942760348156333E-5" />
-      <entry key="MS500" value="0.15141811635780342" />
-      <entry key="S2" value="0.7131688184584549" />
-      <entry key="S5" value="1.2086604778510261" />
-      <entry key="S10" value="1.5269373114018416" />
-      <entry key="S30" value="1.820363203713644" />
-      <entry key="S60" value="1.9096001408600443" />
-      <entry key="M2" value="2.0038218664740297" />
-      <entry key="M5" value="2.393425641032095" />
-      <entry key="M10" value="3.401658579935371" />
-      <entry key="M15" value="4.9150238871837075" />
-      <entry key="M30" value="10.259628360509572" />
-      <entry key="H1" value="18.73987200277146" />
-      <entry key="H2" value="30.934046470255986" />
-      <entry key="H4" value="46.66666069124054" />
-      <entry key="D1" value="249.4027679769008" />
-      <entry key="W1" value="2470.6501519085" />
+      <entry key="MS100" value="0.0030017093384531483" />
+      <entry key="MS500" value="0.3129914434894609" />
+      <entry key="S2" value="0.8286149593823342" />
+      <entry key="S5" value="1.2685324485225482" />
+      <entry key="S10" value="1.713001793043348" />
+      <entry key="S30" value="2.910269828086504" />
+      <entry key="S60" value="3.701199703030398" />
+      <entry key="M2" value="4.31745856601608" />
+      <entry key="M5" value="5.6551858416405665" />
+      <entry key="M10" value="7.958503550370548" />
+      <entry key="M15" value="10.23984695142874" />
+      <entry key="M30" value="17.63372713204222" />
+      <entry key="H1" value="29.83173892822669" />
+      <entry key="H2" value="43.10473078433189" />
+      <entry key="H4" value="55.42242875592454" />
+      <entry key="D1" value="204.99343828730787" />
+      <entry key="W1" value="2329.6389095486966" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -450,14 +453,6 @@
       <workItem from="1782153515768" duration="921000" />
       <workItem from="1782154908664" duration="43037000" />
       <workItem from="1782394785478" duration="38663000" />
-    </task>
-    <task id="LOCAL-00227" summary="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Mover entre status">
-      <option name="closed" value="true" />
-      <created>1791313436086</created>
-      <option name="number" value="00227" />
-      <option name="presentableId" value="LOCAL-00227" />
-      <option name="project" value="LOCAL" />
-      <updated>1791313436086</updated>
     </task>
     <task id="LOCAL-00228" summary="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Mover entre status - OK">
       <option name="closed" value="true" />
@@ -843,7 +838,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797427901102</updated>
     </task>
-    <option name="localTasksCounter" value="276" />
+    <task id="LOCAL-00276" summary="Ajustes no quadro kanbam - mudanças de status OK">
+      <option name="closed" value="true" />
+      <created>1797448497445</created>
+      <option name="number" value="00276" />
+      <option name="presentableId" value="LOCAL-00276" />
+      <option name="project" value="LOCAL" />
+      <updated>1797448497445</updated>
+    </task>
+    <option name="localTasksCounter" value="277" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -897,7 +900,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Separação dos cadastros EPICOS/ESTÓRIAS/TAREFAS" />
     <MESSAGE value="Cadastro de apontamentos" />
     <MESSAGE value="Integração com cadastro de tarefa/estoria/epico" />
     <MESSAGE value="Ajuste de horas/percentual de estórias/épicos" />
@@ -922,7 +924,8 @@
     <MESSAGE value="Relatorios OK" />
     <MESSAGE value="Ajustes no quadro kanbam" />
     <MESSAGE value="Ajustes no quadro kanbam - Sprint multipla" />
-    <option name="LAST_COMMIT_MESSAGE" value="Ajustes no quadro kanbam - Sprint multipla" />
+    <MESSAGE value="Ajustes no quadro kanbam - mudanças de status OK" />
+    <option name="LAST_COMMIT_MESSAGE" value="Ajustes no quadro kanbam - mudanças de status OK" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

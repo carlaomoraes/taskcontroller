@@ -3,6 +3,7 @@ package br.com.taskcontroller.Respository;
 import br.com.taskcontroller.Modelo.Sprint;
 import br.com.taskcontroller.Projection.CabecalhoProjection;
 import br.com.taskcontroller.Record.Sprint.SprintDataDTO;
+import br.com.taskcontroller.Record.Sprint.SprintIndicadoresTarefaDTO;
 import br.com.taskcontroller.Record.Sprint.SprintListagemDTO;
 import br.com.taskcontroller.Record.Sprint.TarefaQuadroDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -237,6 +238,32 @@ ORDER BY s.idsprint
 ORDER BY s.idsprint
 """)
     List<SprintListagemDTO> listarTodas();
+
+    @Query("""
+    SELECT new br.com.taskcontroller.Record.Sprint.SprintIndicadoresTarefaDTO(
+        se.idstatus,
+        se.descstatus,
+        se.cor,
+        COUNT(DISTINCT CASE
+            WHEN sp_es.sprint.idsprint = :idsprint
+            THEN t.idtarefa
+            ELSE NULL
+        END)
+    )
+    FROM StatusEntidades se
+    LEFT JOIN Tarefa t ON t.status.idstatus = se.idstatus
+    LEFT JOIN Estoria e ON e.idestoria = t.estoria.idestoria
+    LEFT JOIN SprintEstoria sp_es ON sp_es.estoria.idestoria = e.idestoria
+    WHERE se.tipoentidade.idtipo_entidade = 3
+      AND se.ativo = true
+    GROUP BY se.idstatus,
+             se.descstatus,
+             se.cor,
+             se.ordem
+    ORDER BY se.ordem
+""")
+    List<SprintIndicadoresTarefaDTO> carregaIndicadoresTarefa(
+            @Param("idsprint") Long idsprint);
 
 
 }

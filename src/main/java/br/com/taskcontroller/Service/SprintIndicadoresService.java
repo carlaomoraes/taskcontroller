@@ -3,7 +3,7 @@ package br.com.taskcontroller.Service;
 import br.com.taskcontroller.Modelo.Sprint;
 import br.com.taskcontroller.Record.Equipe.EquipeEmpreendimentoDTO;
 import br.com.taskcontroller.Record.Sprint.SprintIndicadoresDTO;
-import br.com.taskcontroller.Respository.EquipeRepository;
+import br.com.taskcontroller.Record.Sprint.SprintIndicadoresTarefaDTO;
 import br.com.taskcontroller.Respository.EquipeUsuarioRepository;
 import br.com.taskcontroller.Respository.SprintRepository;
 import br.com.taskcontroller.Respository.TarefaRepository;
@@ -46,7 +46,17 @@ public class SprintIndicadoresService {
 
         Long totalTarefa = concluidas + emandamento + atrasadas;
 
-        BigDecimal progressoReal = calcularProgressoReal(idSprint);
+        BigDecimal progressoReal = BigDecimal.ZERO;
+
+        if (totalTarefa > 0) {
+            progressoReal = BigDecimal.valueOf(concluidas)
+                    .multiply(BigDecimal.valueOf(100))
+                    .divide(
+                            BigDecimal.valueOf(totalTarefa),
+                            2,
+                            RoundingMode.HALF_UP
+                    );
+        }
 
         BigDecimal progessoEsperado = calcularProgressoEsperado(sprint);
 
@@ -80,9 +90,12 @@ public class SprintIndicadoresService {
             porcentagem = liquida.divide(bruta,4, RoundingMode.HALF_UP);
         }
         // TOTAL DE HORAS ESTIMADAS
-        BigDecimal horasEstimadas = tarefaRepository.somarHorasEstimadasSprint(idSprint);
+        BigDecimal horasEstimadas =
+                resolveTempo.transformarParaHorasDecimais(
+                        tarefaRepository.somarHorasEstimadasSprint(idSprint)
+                );
 
-        // OCUPAÇÃO DA SPRINT
+// OCUPAÇÃO DA SPRINT
         BigDecimal ocupacao = BigDecimal.ZERO;
 
         if (liquida.compareTo(BigDecimal.ZERO) > 0) {
@@ -90,11 +103,13 @@ public class SprintIndicadoresService {
                     .multiply(BigDecimal.valueOf(100))
                     .divide(liquida, 2, RoundingMode.HALF_UP);
         }
-        // SALDO DE HORAS
-        BigDecimal saldoHoras = liquida.subtract(horasEstimadas);
 
+// SALDO DE HORAS
+        BigDecimal saldoHoras = liquida.subtract(horasEstimadas);
         //SAÚDE DA SPRINT
         saude = sprintSaudeService.calcularSaude(totalTarefa, progessoEsperado,progressoReal,delta);
+
+        List<SprintIndicadoresTarefaDTO> sprintIndicadoresTarefaDTO = sprintRepository.carregaIndicadoresTarefa(idSprint);
 
         return new SprintIndicadoresDTO(
                 concluidas,
@@ -105,13 +120,14 @@ public class SprintIndicadoresService {
                 liquida,
                 porcentagem,
                 ausencias,
-                resolveTempo.transformarParaHorasDecimais(horasEstimadas),
-                resolveTempo.transformarParaHorasDecimais(ocupacao),
-                resolveTempo.transformarParaHorasDecimais(saldoHoras),
+                horasEstimadas,
+                ocupacao,
+                saldoHoras,
                 saude,
                 progessoEsperado,
                 progressoReal,
-                delta
+                delta,
+                sprintIndicadoresTarefaDTO
                 );
     }
     public BigDecimal calcularProgressoEsperado(Sprint sprint) {
@@ -142,20 +158,20 @@ public class SprintIndicadoresService {
                 .divide(diasTotais, 2, RoundingMode.HALF_UP);
     }
 
-    public BigDecimal calcularProgressoReal(Long idSprint) {
+    public BigDecimal calcularProgressoReal(Long idSprint, Long totalTarefa) {
         Long concluidas = tarefaRepository.contarConcluidas(idSprint);
-        Long total = tarefaRepository.contarTotalTarefas(idSprint);
 
-        if (total == 0) {
+        if (totalTarefa == 0) {
             return BigDecimal.ZERO;
         }
 
         return BigDecimal.valueOf(concluidas)
                 .multiply(BigDecimal.valueOf(100))
                 .divide(
-                        BigDecimal.valueOf(total),
+                        BigDecimal.valueOf(totalTarefa),
                         2,
                         RoundingMode.HALF_UP
                 );
     }
+
 }
