@@ -173,6 +173,32 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col-12 mt-3">
+
+                        <h6 class="border-bottom pb-2">
+                            Planejamento futuro
+                        </h6>
+
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover align-middle mb-0"
+                                   style="font-size: 18px; width: 100%;">
+
+                                <thead class="table-light">
+                                <tr>
+                                    <th>Sprint</th>
+                                    <th>Período</th>
+                                    <th class="text-center">Estórias</th>
+                                    <th class="text-end">Horas estimadas</th>
+                                </tr>
+                                </thead>
+
+                                <tbody id="planejamentoFuturo">
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
                 </div>
             </div>
         </div>
@@ -431,9 +457,9 @@
         const comboEmpreendimento = document.getElementById("comboEmpreendimento");
         comboEmpreendimento.addEventListener('change', (event) => {
             carregarSprintsRelatorio(event.target.value);
+            carregarPlanejamentoFuturo(event.target.value);
         });
     });
-
 
     // =============================================================
     // MONTAR QUADRO DE AUSÊNCIAS DA SPRINT
@@ -860,7 +886,6 @@
               `;
 
             // PROGRESSO DA SPRINT
-            // PROGRESSO DA SPRINT
             const esperado = Number(indicador.progressoEsperado ?? 0);
             const real = Number(indicador.progressoReeal ?? 0);
             const desvio = Number(indicador.desvioPercentual ?? 0);
@@ -914,11 +939,7 @@
         `;
 
         } catch (error) {
-            mostrarMensagemNaTela(
-                "resultado",
-                "Erro ao carregar saúde da Sprint: " + error.message,
-                "error"
-            );
+            mostrarMensagemNaTela("resultado","Erro ao carregar saúde da Sprint: " + error.message,"error");
         }
     }
     async function carregarIndicadores(idSprint) {
@@ -1055,13 +1076,66 @@
             html += `</div>`;
             return html;
         } catch (error) {
-//            mostrarMensagemNaTela("resultado", MSG.erroCarregar("ESTÓRIAS/TAREFAS"), "error");
-            mostrarMensagemNaTela("resultado", error.toString(), "error");
+            mostrarMensagemNaTela("resultado", MSG.erroCarregar("ESTÓRIAS/TAREFAS"), "error");
         }
     }
-    function montaComboEstoria(idEstoria){
+    async function carregarPlanejamentoFuturo(idEmpreendimento) {
+        const container = document.getElementById("planejamentoFuturo");
+        container.innerHTML = "";
+        try {
+            const response = await fetch(`${API_SPRINT}/${idEmpreendimento}/refinamento`);
 
+            if (!response.ok) {
+                throw new Error(`Erro ${response.status}`);
+            }
+            const dados = await response.json();
+            if (dados.length === 0) {
+                container.innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-warning text-center">
+                        ⚠️ Nenhuma Sprint futura planejada.
+                    </td>
+                </tr>`;
+                return;
+            }
+
+            dados.forEach(sprint => {
+                const quantidade = sprint.quantidade === 0 ? `<span class="text-warning fw-bold">⚠️ 0</span>`: sprint.quantidade;
+
+                container.innerHTML += `
+                <tr>
+                    <td>
+                        <strong>Sprint ${sprint.idsprint}</strong>
+                        <div class="text-muted small">
+                            ${sprint.descSprint}
+                        </div>
+                    </td>
+                    <td>
+                        ${formatarData(sprint.dataInicio)}
+                        →
+                        ${formatarData(sprint.dataFim)}
+                    </td>
+                    <td class="text-center">
+                        ${quantidade}
+                    </td>
+                    <td class="text-end">
+                        ${Number(sprint.horas_estimadas).toFixed(2)} h
+                    </td>
+                </tr>`;
+            });
+
+        } catch (error) {
+            console.error(error);
+
+            container.innerHTML = `
+            <tr>
+                <td colspan="4" class="text-danger text-center">
+                    Erro ao carregar planejamento futuro.
+                </td>
+            </tr>`;
+        }
     }
+
 </script>
 </body>
 </html>

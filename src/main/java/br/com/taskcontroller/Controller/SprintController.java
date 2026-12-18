@@ -1,6 +1,7 @@
 package br.com.taskcontroller.Controller;
 
 import br.com.taskcontroller.Modelo.*;
+import br.com.taskcontroller.Record.Estoria.RoadmapFuturoDTO;
 import br.com.taskcontroller.Record.Status.StatusTransicaoDTO;
 import br.com.taskcontroller.Service.*;
 import org.springframework.http.HttpStatus;
@@ -168,4 +169,10 @@ public class SprintController {
     public List<SprintListagemDTO> listarTodas() {
         return service.listarTodas();
     }
+    //MONTAR O QUADRO PARA PLANEJAMENTO PARA PRÓXIMAS SPRINTS
+    @GetMapping("/{idEmpreendimento}/refinamento")
+    public List<RoadmapFuturoDTO> refinarSprint(@PathVariable Long idEmpreendimento) {
+        return service.refinarSprint(idEmpreendimento);
+    }
+
 }

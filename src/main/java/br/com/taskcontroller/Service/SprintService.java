@@ -6,6 +6,7 @@ import br.com.taskcontroller.Excecoes.BusinessRuleException;
 import br.com.taskcontroller.Excecoes.ResourceNotFoundException;
 import br.com.taskcontroller.Modelo.*;
 import br.com.taskcontroller.Projection.CabecalhoProjection;
+import br.com.taskcontroller.Record.Estoria.RoadmapFuturoDTO;
 import br.com.taskcontroller.Record.Sprint.SprintDataDTO;
 import br.com.taskcontroller.Record.Sprint.SprintHistoricoDTO;
 import br.com.taskcontroller.Record.Sprint.SprintListagemDTO;
@@ -16,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -285,5 +287,8 @@ public class SprintService {
         return statusTransicaoRepository.buscarStatusDisponiveis(idTipoEntidade, idStatusOrigem);
     }
 
+    public List<RoadmapFuturoDTO> refinarSprint(Long idEmpreendimento) {
+        return sprintRepository.refinarSprint(idEmpreendimento);
+    }
 
 }

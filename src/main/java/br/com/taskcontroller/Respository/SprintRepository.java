@@ -1,15 +1,16 @@
 package br.com.taskcontroller.Respository;
 
 import br.com.taskcontroller.Modelo.Sprint;
-import br.com.taskcontroller.Projection.CabecalhoProjection;
-import br.com.taskcontroller.Record.Sprint.SprintDataDTO;
-import br.com.taskcontroller.Record.Sprint.SprintIndicadoresTarefaDTO;
-import br.com.taskcontroller.Record.Sprint.SprintListagemDTO;
-import br.com.taskcontroller.Record.Sprint.TarefaQuadroDTO;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
+import br.com.taskcontroller.Record.Estoria.RoadmapFuturoDTO;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.jpa.repository.Modifying;
+import br.com.taskcontroller.Record.Sprint.SprintDataDTO;
+import br.com.taskcontroller.Record.Sprint.TarefaQuadroDTO;
+import br.com.taskcontroller.Projection.CabecalhoProjection;
+import br.com.taskcontroller.Record.Sprint.SprintListagemDTO;
+import org.springframework.data.jpa.repository.JpaRepository;
+import br.com.taskcontroller.Record.Sprint.SprintIndicadoresTarefaDTO;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -265,5 +266,25 @@ ORDER BY s.idsprint
     List<SprintIndicadoresTarefaDTO> carregaIndicadoresTarefa(
             @Param("idsprint") Long idsprint);
 
-
+    @Query("""
+    SELECT new br.com.taskcontroller.Record.Estoria.RoadmapFuturoDTO(
+                            s.idsprint,
+                            s.descsprint,
+                            s.dtiniciosprint,
+                            s.dtfinalsprint,
+                            COUNT(e.idestoria) AS qtd_estorias,
+                            COALESCE(SUM(e.horas_estimadas), 0) AS horas_estimadas)
+                     FROM Sprint s
+                     LEFT JOIN SprintEstoria se ON se.sprint.idsprint = s.idsprint
+                     LEFT JOIN Estoria e ON e.idestoria = se.estoria.idestoria
+                     WHERE s.empreendimento.idempreendimento = :idEmpreendimento
+                       AND s.dtiniciosprint > CURRENT_DATE()
+                     GROUP BY s.empreendimento.idempreendimento,
+                              s.idsprint,
+                              s.descsprint,
+                              s.dtiniciosprint,
+                              s.dtfinalsprint
+                     ORDER BY s.dtiniciosprint
+""")
+    List<RoadmapFuturoDTO> refinarSprint(@Param("idEmpreendimento") Long idEmpreendimento);
 }
