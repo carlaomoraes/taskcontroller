@@ -68,12 +68,7 @@ public interface AusenciaProgramadaRepository  extends JpaRepository<AusenciaPro
     SELECT new br.com.taskcontroller.Record.Ausencia.AusenciaSprintDTO(
             idausencia,
             data_inicio,
-            data_fim
-            /*,
-            idusuario,
-            data_cadastro,
-            ,
-            data_fim*/)
+            data_fim)
       FROM AusenciaProgramada a
     WHERE a.data_inicio <= :data_fim
       AND a.data_fim >= :data_inicio

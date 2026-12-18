@@ -57,7 +57,7 @@ public interface EquipeUsuarioRepository extends JpaRepository<Equipe_Usuario, L
     List<EquipeUsuarioDTO> buscarUsuariosDisponiveis(@Param("idequipe") Long idequipe);
 
     @Query("""
-    SELECT new br.com.taskcontroller.Record.Equipe.EquipeEmpreendimentoDTO(
+    SELECT DISTINCT new br.com.taskcontroller.Record.Equipe.EquipeEmpreendimentoDTO(
                 eu.usuario.idusuario,
                 eu.usuario.nome,
                 ee.empreendimento.idempreendimento)

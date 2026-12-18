@@ -124,7 +124,7 @@
                 <div class="card-header bg-white">
                     <h6 class="mb-0 fw-bold">
                         <i class="bi bi-speedometer2 me-2"></i>
-                        Capacidade e Planejamento
+                        Capacidade e Planejamento futuro
                     </h6>
                 </div>
 
@@ -175,7 +175,8 @@
                     </div>
                     <div class="col-12 mt-3">
 
-                        <h6 class="border-bottom pb-2">
+                        <h6 class="mb-0 fw-bold">
+                            <i class="bi bi-speedometer2 me-2"></i>
                             Planejamento futuro
                         </h6>
 
@@ -962,9 +963,7 @@
                 throw new Error(`Erro ${resposta.status}`);
             }
             const indicador = await resposta.json();
-
             montarIndicadoresTarefas(indicador);
-
             totalTarefas.innerHTML = indicador.concluidas + indicador.emandamento + indicador.atrasadas;
             if((indicador.concluidas + indicador.emandamento + indicador.atrasadas) > 0) {
                 perc = indicador.concluidas / (indicador.concluidas + indicador.emandamento + indicador.atrasadas);
@@ -979,7 +978,7 @@
             else {
                 perc = 0;
             }
-            percentualAtrasadas.innerHTML = Number(perc*100).toFixed(2)  + '% Atrasadas';
+            percentualAtrasadas.innerHTML = Number(perc*100).toFixed(2)  + '% atrasadas';
 
             // CAPACIDADE
             const percentual = Number(indicador.porcentagem) * 100;
@@ -1007,8 +1006,8 @@
             // DESVIO DE ESFORÇO
             const saldoHoras = Number(indicador.saldoHoras ?? 0);
             const corSaldo = saldoHoras < 0 ? "text-warning" : "text-white";
-            saldo.innerHTML = `<small class="${corSaldo}"> Desvio de esforço: ${saldoHoras.toFixed(2)} h</small>`;
-            ausencia.innerHTML = `<small>${indicador.ausencias} dias de ausência </small>`;
+            saldo.innerHTML = `<small class="${corSaldo}"> Saldo de capacidade: ${saldoHoras.toFixed(2)} h</small>`;
+            ausencia.innerHTML = `<small>${indicador.ausencias} ${indicador.ausencias === 1 ? "dia" : "dias"} de ausência</small> `;
 
         } catch (error) {
             mostrarMensagemNaTela("resultado", "Erro ao carregar status: " + error.message, "error");

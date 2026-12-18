@@ -6,6 +6,7 @@ import br.com.taskcontroller.Record.Equipe.EquipeEmpreendimentoDTO;
 import br.com.taskcontroller.Respository.AusenciaProgramadaRepository;
 import br.com.taskcontroller.Respository.EquipeUsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -59,7 +60,13 @@ public class SprintCapacidadeService {
     }
     public BigDecimal calcularAusencias(Sprint sprint, List<EquipeEmpreendimentoDTO> usuarios) {
         long totalDiasAusentes = 0;
+        Set<Long> usuariosProcessados = new HashSet<>();
+
         for (EquipeEmpreendimentoDTO usuario : usuarios) {
+            // Evita contabilizar o mesmo usuário duas vezes
+            if (!usuariosProcessados.add(usuario.idusuario())) {
+                continue;
+            }
             List<AusenciaSprintDTO> ausencias  =
                     ausenciaProgramadaRepository.buscarAusenciasDaSprintPorUsuario(
                                     sprint.getDtiniciosprint(),
@@ -67,24 +74,30 @@ public class SprintCapacidadeService {
                                     usuario.idusuario()
                             );
 
-            Set<LocalDate> diasAusentes = new HashSet<>();
-
-            for (AusenciaSprintDTO ausencia : ausencias) {
-                LocalDate inicio = ausencia.data_inicio().isBefore(sprint.getDtiniciosprint()) ? sprint.getDtiniciosprint() : ausencia.data_inicio();
-
-                LocalDate fim = ausencia.data_fim().isAfter(sprint.getDtfinalsprint()) ? sprint.getDtfinalsprint() : ausencia.data_fim();
-
-                for (LocalDate data = inicio; !data.isAfter(fim); data = data.plusDays(1)) {
-                    DayOfWeek dia = data.getDayOfWeek();
-                    if (dia != DayOfWeek.SATURDAY && dia != DayOfWeek.SUNDAY) {
-                        diasAusentes.add(data);
-                    }
-                }
-            }
+            Set<LocalDate> diasAusentes = getLocalDates(sprint, ausencias);
 
             totalDiasAusentes += diasAusentes.size();
         }
 
         return BigDecimal.valueOf(totalDiasAusentes);
+    }
+
+    @NonNull
+    private static Set<LocalDate> getLocalDates(Sprint sprint, List<AusenciaSprintDTO> ausencias) {
+        Set<LocalDate> diasAusentes = new HashSet<>();
+
+        for (AusenciaSprintDTO ausencia : ausencias) {
+            LocalDate inicio = ausencia.data_inicio().isBefore(sprint.getDtiniciosprint()) ? sprint.getDtiniciosprint() : ausencia.data_inicio();
+
+            LocalDate fim = ausencia.data_fim().isAfter(sprint.getDtfinalsprint()) ? sprint.getDtfinalsprint() : ausencia.data_fim();
+
+            for (LocalDate data = inicio; !data.isAfter(fim); data = data.plusDays(1)) {
+                DayOfWeek dia = data.getDayOfWeek();
+                if (dia != DayOfWeek.SATURDAY && dia != DayOfWeek.SUNDAY) {
+                    diasAusentes.add(data);
+                }
+            }
+        }
+        return diasAusentes;
     }
 }
