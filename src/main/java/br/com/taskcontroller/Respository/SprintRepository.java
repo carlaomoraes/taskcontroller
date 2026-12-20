@@ -273,10 +273,12 @@ ORDER BY s.idsprint
                             s.dtiniciosprint,
                             s.dtfinalsprint,
                             COUNT(e.idestoria) AS qtd_estorias,
+                            COUNT(t.idtarefa) AS qtd_tarefas,
                             COALESCE(SUM(e.horas_estimadas), 0) AS horas_estimadas)
                      FROM Sprint s
                      LEFT JOIN SprintEstoria se ON se.sprint.idsprint = s.idsprint
                      LEFT JOIN Estoria e ON e.idestoria = se.estoria.idestoria
+                     LEFT JOIN Tarefa t ON t.estoria.idestoria = e.idestoria
                      WHERE s.empreendimento.idempreendimento = :idEmpreendimento
                        AND s.dtiniciosprint > CURRENT_DATE()
                      GROUP BY s.empreendimento.idempreendimento,

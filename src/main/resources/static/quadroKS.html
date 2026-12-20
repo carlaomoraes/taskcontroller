@@ -189,6 +189,7 @@
                                     <th>Sprint</th>
                                     <th>Período</th>
                                     <th class="text-center">Estórias</th>
+                                    <th class="text-center">Tarefas</th>
                                     <th class="text-end">Horas estimadas</th>
                                 </tr>
                                 </thead>
@@ -1091,7 +1092,7 @@
             if (dados.length === 0) {
                 container.innerHTML = `
                 <tr>
-                    <td colspan="4" class="text-warning text-center">
+                    <td colspan="5" class="text-warning text-center">
                         ⚠️ Nenhuma Sprint futura planejada.
                     </td>
                 </tr>`;
@@ -1100,7 +1101,7 @@
 
             dados.forEach(sprint => {
                 const quantidade = sprint.quantidade === 0 ? `<span class="text-warning fw-bold">⚠️ 0</span>`: sprint.quantidade;
-
+                const qtd_tarefas = sprint.qtd_tarefas === 0 ? `<span class="text-warning fw-bold">⚠️ 0</span>`: sprint.qtd_tarefas;
                 container.innerHTML += `
                 <tr>
                     <td>
@@ -1116,6 +1117,9 @@
                     </td>
                     <td class="text-center">
                         ${quantidade}
+                    </td>
+                    <td class="text-center">
+                        ${qtd_tarefas}
                     </td>
                     <td class="text-end">
                         ${Number(sprint.horas_estimadas).toFixed(2)} h

@@ -9,5 +9,6 @@ public record RoadmapFuturoDTO(
         LocalDate dataInicio,
         LocalDate dataFim,
         Long quantidade,
+        Long qtd_tarefas,
         BigDecimal horas_estimadas) {
 }

@@ -4,11 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Quadro &quot;Planejamento futuro&quot; -&gt; OK">
+    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Ajuste no cálculo de capacidade bruta e ausências">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/AusenciaProgramadaRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/AusenciaProgramadaRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EquipeUsuarioRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EquipeUsuarioRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/SprintCapacidadeService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/SprintCapacidadeService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Estoria/RoadmapFuturoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Estoria/RoadmapFuturoDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/SprintRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/SprintRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/static/quadroKS.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/quadroKS.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -22,7 +21,7 @@
     </colors>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="311" />
+    <option name="cachedIndexableFilesCount" value="312" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -78,61 +77,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000002417467784" />
-      <entry key="MS500" value="1.0474976517625474" />
-      <entry key="S2" value="1.4668399724576566" />
-      <entry key="S5" value="1.7373390140911231" />
-      <entry key="S10" value="1.85868446807123" />
-      <entry key="S30" value="1.9521827182220917" />
-      <entry key="S60" value="2.0704727179356803" />
-      <entry key="M2" value="2.8102561313715997" />
-      <entry key="M5" value="5.165458189682175" />
-      <entry key="M10" value="7.05364324207788" />
-      <entry key="M15" value="7.99066723381356" />
-      <entry key="M30" value="9.55706698406141" />
-      <entry key="H1" value="13.113038141421686" />
-      <entry key="H2" value="24.663337402067175" />
-      <entry key="H4" value="45.91140676027906" />
-      <entry key="D1" value="168.7466865459547" />
-      <entry key="W1" value="1526.5055519894322" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000000188123" />
+      <entry key="S5" value="1.0000776924518675" />
+      <entry key="S10" value="1.0124652750242646" />
+      <entry key="S30" value="1.36875316624528" />
+      <entry key="S60" value="1.8925181557354493" />
+      <entry key="M2" value="2.756994367149681" />
+      <entry key="M5" value="6.517445553552688" />
+      <entry key="M10" value="11.450839205403764" />
+      <entry key="M15" value="14.260983963905744" />
+      <entry key="M30" value="18.003153096126436" />
+      <entry key="H1" value="20.3205549838876" />
+      <entry key="H2" value="21.612169734806805" />
+      <entry key="H4" value="22.52625746470669" />
+      <entry key="D1" value="95.6417765218439" />
+      <entry key="W1" value="1373.1154844066202" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.5E-323" />
-      <entry key="S2" value="2.278607571985058E-81" />
-      <entry key="S5" value="7.700021729828511E-33" />
-      <entry key="S10" value="1.2203152572298624E-16" />
-      <entry key="S30" value="7.843422953214757E-6" />
-      <entry key="S60" value="0.003958743238108927" />
-      <entry key="M2" value="0.0889695695863028" />
-      <entry key="M5" value="0.579465552746147" />
-      <entry key="M10" value="1.1950856660368459" />
-      <entry key="M15" value="1.7248787188599304" />
-      <entry key="M30" value="3.0616418157167526" />
-      <entry key="H1" value="4.954879648303426" />
-      <entry key="H2" value="8.890021522371832" />
-      <entry key="H4" value="16.614795007074534" />
-      <entry key="D1" value="72.11149281153284" />
-      <entry key="W1" value="819.6160541126002" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="2.2735881156561611E-293" />
+      <entry key="M5" value="1.336643971874733E-117" />
+      <entry key="M10" value="5.739751598174737E-59" />
+      <entry key="M15" value="2.2790539403228404E-39" />
+      <entry key="M30" value="1.1128904122023635E-19" />
+      <entry key="H1" value="9.446743428469897E-10" />
+      <entry key="H2" value="1.2275164402849545E-4" />
+      <entry key="H4" value="0.061738665784389406" />
+      <entry key="D1" value="28.38016143918785" />
+      <entry key="W1" value="717.3891365279575" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9075193687077665" />
-      <entry key="MS500" value="1.0271060980448898" />
-      <entry key="S2" value="1.4590964600557241" />
-      <entry key="S5" value="1.7335624737676198" />
-      <entry key="S10" value="1.8566438502800857" />
-      <entry key="S30" value="1.9514475527134933" />
-      <entry key="S60" value="2.0729898247872387" />
-      <entry key="M2" value="2.8930900384257083" />
-      <entry key="M5" value="5.733800512887167" />
-      <entry key="M10" value="8.238923036453091" />
-      <entry key="M15" value="9.707120221813103" />
-      <entry key="M30" value="12.612433320193398" />
-      <entry key="H1" value="18.063227068193893" />
-      <entry key="H2" value="33.549109719391474" />
-      <entry key="H4" value="62.522163803192576" />
-      <entry key="D1" value="240.8545527959482" />
-      <entry key="W1" value="2346.11542236366" />
+      <entry key="MS100" value="0.63287829698514" />
+      <entry key="MS500" value="0.9125654885434519" />
+      <entry key="S2" value="0.977385766427657" />
+      <entry key="S5" value="0.9909664410438218" />
+      <entry key="S10" value="1.0076194752342327" />
+      <entry key="S30" value="1.364359605986127" />
+      <entry key="S60" value="1.8872351012469875" />
+      <entry key="M2" value="2.7501405166664683" />
+      <entry key="M5" value="6.511030728239905" />
+      <entry key="M10" value="11.446365840356602" />
+      <entry key="M15" value="14.2576313523197" />
+      <entry key="M30" value="18.001262216514455" />
+      <entry key="H1" value="20.319549506810823" />
+      <entry key="H2" value="21.611773789930698" />
+      <entry key="H4" value="22.58771769712421" />
+      <entry key="D1" value="124.02046591049474" />
+      <entry key="W1" value="2090.4992020012114" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -149,63 +148,63 @@
     <option name="showLibraryContents" value="true" />
     <option name="showMembers" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Conexao.executor": "Run",
-    "DefaultHtmlFileTemplate": "HTML File",
-    "HTTP Request.All in generated-requests.executor": "Run",
-    "HTTP Request.generated-requests | #2.executor": "Run",
-    "HTTP Request.generated-requests | #3.executor": "Run",
-    "JUnit.UsuarioControllerTest.deveRetornarSucessoAoBuscarUsuario.executor": "Run",
-    "JUnit.UsuarioDAOTest.executor": "Run",
-    "JUnit.UsuarioDAOTest.inserir.executor": "Debug",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RequestMappingsPanelOrder0": "0",
-    "RequestMappingsPanelOrder1": "1",
-    "RequestMappingsPanelWidth0": "75",
-    "RequestMappingsPanelWidth1": "75",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.DemoApplication.executor": "Run",
-    "Spring Boot.TaskControllerApplication (1).executor": "Run",
-    "Spring Boot.TaskControllerApplication.executor": "Run",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
-    "git-widget-placeholder": "master",
-    "git.auto.fetch.suggestion.counter": "3",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_directory_selection": "C:/Users/carla_4pl9r2a/IdeaProjects/taskboard/demo/src/main/java/br/com/taskcontroller",
-    "last_opened_file_path": "C:/Users/carla_4pl9r2a/IdeaProjects/taskboard/demo/src/main/resources/static",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "copyright",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Conexao.executor&quot;: &quot;Run&quot;,
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;HTTP Request.All in generated-requests.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.generated-requests | #2.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.generated-requests | #3.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UsuarioControllerTest.deveRetornarSucessoAoBuscarUsuario.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UsuarioDAOTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UsuarioDAOTest.inserir.executor&quot;: &quot;Debug&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.DemoApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.TaskControllerApplication (1).executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.TaskControllerApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;3&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_directory_selection&quot;: &quot;C:/Users/carla_4pl9r2a/IdeaProjects/taskboard/demo/src/main/java/br/com/taskcontroller&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/carla_4pl9r2a/IdeaProjects/taskboard/demo/src/main/resources/static&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;copyright&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mysql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
     ],
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "JavaScript",
-      "Flow JS"
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;JavaScript&quot;,
+      &quot;Flow JS&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\carla_4pl9r2a\IdeaProjects\taskboard\demo\src\main\resources\static" />
@@ -451,14 +450,6 @@
       <workItem from="1782153515768" duration="921000" />
       <workItem from="1782154908664" duration="43037000" />
       <workItem from="1782394785478" duration="38663000" />
-    </task>
-    <task id="LOCAL-00230" summary="Separação dos cadastros EPICOS/ESTÓRIAS/TAREFAS">
-      <option name="closed" value="true" />
-      <created>1791470620825</created>
-      <option name="number" value="00230" />
-      <option name="presentableId" value="LOCAL-00230" />
-      <option name="project" value="LOCAL" />
-      <updated>1791470620825</updated>
     </task>
     <task id="LOCAL-00231" summary="Cadastro de apontamentos">
       <option name="closed" value="true" />
@@ -844,7 +835,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797606617539</updated>
     </task>
-    <option name="localTasksCounter" value="279" />
+    <task id="LOCAL-00279" summary="Ajuste no cálculo de capacidade bruta e ausências">
+      <option name="closed" value="true" />
+      <created>1797622170803</created>
+      <option name="number" value="00279" />
+      <option name="presentableId" value="LOCAL-00279" />
+      <option name="project" value="LOCAL" />
+      <updated>1797622170803</updated>
+    </task>
+    <option name="localTasksCounter" value="280" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -898,7 +897,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Ajuste de horas/percentual de estórias/épicos" />
     <MESSAGE value="Indicadoes" />
     <MESSAGE value="Ajustes nos indicadores - a fazer" />
     <MESSAGE value="Ajustes nos indicadores - OK" />
@@ -923,7 +921,8 @@
     <MESSAGE value="Ajustes no quadro kanbam - mudanças de status OK" />
     <MESSAGE value="Os indicadores de situação das tarefas, saúde da Sprint, capacidade, planejamento e ausências estão funcionando no cenário testado." />
     <MESSAGE value="Quadro &quot;Planejamento futuro&quot; -&gt; OK" />
-    <option name="LAST_COMMIT_MESSAGE" value="Quadro &quot;Planejamento futuro&quot; -&gt; OK" />
+    <MESSAGE value="Ajuste no cálculo de capacidade bruta e ausências" />
+    <option name="LAST_COMMIT_MESSAGE" value="Ajuste no cálculo de capacidade bruta e ausências" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
