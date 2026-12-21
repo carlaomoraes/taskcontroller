@@ -12,7 +12,22 @@ import java.util.List;
 public interface EpicoRepository extends JpaRepository<Epico, Long> {
     @Query("""
     SELECT new br.com.taskcontroller.Record.Epico.EpicoListagemDTO(
-        e.percentual,
+        CAST(
+            (
+                SELECT COALESCE(
+                    100.0 * SUM(
+                        CASE
+                            WHEN t.status.finalizado = true THEN 1
+                            ELSE 0
+                        END
+                    ) / NULLIF(COUNT(t.idtarefa), 0),
+                    0.0
+                )
+                FROM Tarefa t
+                WHERE t.estoria.epico.idepico = e.idepico
+                  AND t.estoria.ativa = true
+            ) AS BigDecimal
+        ),
         e.idepico,
         e.codepico,
         e.nome,
@@ -37,7 +52,22 @@ public interface EpicoRepository extends JpaRepository<Epico, Long> {
     List<EpicoListagemDTO> listar();
     @Query("""
     SELECT new br.com.taskcontroller.Record.Epico.EpicoConsultaDTO(
-        e.percentual,
+        CAST(
+            (
+                SELECT COALESCE(
+                    100.0 * SUM(
+                        CASE
+                            WHEN t.status.finalizado = true THEN 1
+                            ELSE 0
+                        END
+                    ) / NULLIF(COUNT(t.idtarefa), 0),
+                    0.0
+                )
+                FROM Tarefa t
+                WHERE t.estoria.epico.idepico = e.idepico
+                  AND t.estoria.ativa = true
+            ) AS BigDecimal
+        ),
         e.idepico,
         e.codepico,
         e.nome,
