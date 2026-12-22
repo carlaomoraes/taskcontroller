@@ -151,9 +151,13 @@ public class SprintController {
         return ResponseEntity.ok(service.montaQuadro(idsSprints));
     }
 
-    @GetMapping("/{idSprint}/indicadores")
-    public ResponseEntity<SprintIndicadoresDTO> carregaIndicadores(@PathVariable Long idSprint) {
-        return ResponseEntity.ok(sprintIndicadoresService.carregaIndicadores(idSprint));
+    @GetMapping("/indicadores")
+    public ResponseEntity<List<SprintIndicadoresDTO>> carregaIndicadores(
+            @RequestParam List<Long> idsSprints) {
+
+        return ResponseEntity.ok(
+                sprintIndicadoresService.carregaIndicadores(idsSprints)
+        );
     }
     @GetMapping("/{idSprint}/historico")
     public List<SprintHistoricoDTO> listarHistorico(@PathVariable Long idSprint) {

@@ -17,7 +17,6 @@ public class EmpreendimentoMapper {
         e.setStatus(dto.getStatus());
         e.setGestor(dto.getGestor());
         e.setCor(dto.getCor());
-        e.setPercentual(dto.getPercentual());
         e.setBloqueado(dto.isBloqueado());
         e.setCodempreendimento(dto.getCodempreendimento());
         e.setPrioridade(dto.getPrioridade());
@@ -38,7 +37,6 @@ public class EmpreendimentoMapper {
         dto.setStatus(e.getStatus());
         dto.setIdgestor(e.getGestor());
         dto.setCor(e.getCor());
-        dto.setPercentual(e.getPercentual());
         dto.setBloqueado(e.isBloqueado());
         dto.setCodempreendimento(e.getCodempreendimento());
         dto.setPrioridade(e.getPrioridade());

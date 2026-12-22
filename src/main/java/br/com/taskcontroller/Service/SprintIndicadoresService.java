@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -27,108 +28,119 @@ public class SprintIndicadoresService {
     private final TarefaRepository tarefaRepository;
     private final SprintCapacidadeService  capacidadeService;
 
-    public SprintIndicadoresDTO carregaIndicadores(Long idSprint) {
+    public List<SprintIndicadoresDTO> carregaIndicadores(List<Long> idsSprints) {
         ResolveTempo resolveTempo = new ResolveTempo();
         String saude;
+        List<SprintIndicadoresDTO> listaSprintIndicadoresDTO = new ArrayList<>();
+                
+        for (Long idSprint : idsSprints) {
+            LocalDate hoje = LocalDate.now();
 
-        LocalDate hoje = LocalDate.now();
+            Sprint sprint = sprintRepository.findById(idSprint).orElseThrow();
 
-        Sprint sprint = sprintRepository.findById(idSprint).orElseThrow();
+            BigDecimal horasDia = BigDecimal.valueOf(sprint.getEmpreendimento().getHoras_trabalho_dia());
 
-        BigDecimal horasDia = BigDecimal.valueOf(sprint.getEmpreendimento().getHoras_trabalho_dia());
+            // INDICADORES DAS TAREFAS
+            Long concluidas = sprintRepository.contarConcluidas(idSprint);
 
-        // INDICADORES DAS TAREFAS
-        Long concluidas = sprintRepository.contarConcluidas(idSprint);
+            Long emandamento = sprintRepository.contarEmAndamento(idSprint, hoje);
 
-        Long emandamento = sprintRepository.contarEmAndamento(idSprint, hoje);
+            Long atrasadas = sprintRepository.contarAtrasadas(idSprint, hoje);
 
-        Long atrasadas = sprintRepository.contarAtrasadas(idSprint, hoje);
+            Long totalTarefa = concluidas + emandamento + atrasadas;
 
-        Long totalTarefa = concluidas + emandamento + atrasadas;
+            BigDecimal progressoReal = BigDecimal.ZERO;
 
-        BigDecimal progressoReal = BigDecimal.ZERO;
+            if (totalTarefa > 0) {
+                progressoReal = BigDecimal.valueOf(concluidas)
+                        .multiply(BigDecimal.valueOf(100))
+                        .divide(
+                                BigDecimal.valueOf(totalTarefa),
+                                2,
+                                RoundingMode.HALF_UP
+                        );
+            }
 
-        if (totalTarefa > 0) {
-            progressoReal = BigDecimal.valueOf(concluidas)
-                    .multiply(BigDecimal.valueOf(100))
-                    .divide(
-                            BigDecimal.valueOf(totalTarefa),
-                            2,
-                            RoundingMode.HALF_UP
+            BigDecimal progessoEsperado = calcularProgressoEsperado(sprint);
+
+            BigDecimal delta = progressoReal.subtract(progessoEsperado);
+
+            // USUÁRIOS DO EMPREENDIMENTO
+            List<EquipeEmpreendimentoDTO> usuarios = equipeUsuarioRepository.buscarUsuariosEmpreendimento(sprint.getEmpreendimento().getIdempreendimento());
+
+            // DIAS ÚTEIS DA SPRINT
+            BigDecimal diasUteis = sprintCapacidadeService.calcularDiasUteis(sprint.getDtiniciosprint(), sprint.getDtfinalsprint());
+
+            // CAPACIDADE POR USUÁRIO (HORAS)
+            BigDecimal capacidade = diasUteis.multiply(horasDia);
+
+            // CAPACIDADE BRUTA DA EQUIPE
+            BigDecimal bruta = capacidade.multiply(BigDecimal.valueOf(usuarios.size()));
+
+            // DIAS ÚTEIS DE AUSÊNCIA
+            BigDecimal ausencias = sprintCapacidadeService.calcularAusencias(sprint, usuarios);
+
+            // CONVERTER AUSÊNCIAS EM HORAS
+            BigDecimal horasAusentes = ausencias.multiply(horasDia);
+
+            // CAPACIDADE LÍQUIDA
+            BigDecimal liquida = bruta.subtract(horasAusentes).max(BigDecimal.ZERO);
+
+            // PERCENTUAL DE DISPONIBILIDADE
+            BigDecimal porcentagem = BigDecimal.ZERO;
+
+            if (bruta.compareTo(BigDecimal.ZERO) > 0) {
+                porcentagem = liquida.divide(bruta,4, RoundingMode.HALF_UP);
+            }
+            // TOTAL DE HORAS ESTIMADAS
+            BigDecimal horasEstimadas =
+                    resolveTempo.transformarParaHorasDecimais(
+                            tarefaRepository.somarHorasEstimadasSprint(idSprint)
                     );
+
+            // OCUPAÇÃO DA SPRINT
+            BigDecimal ocupacao = BigDecimal.ZERO;
+
+            if (liquida.compareTo(BigDecimal.ZERO) > 0) {
+                ocupacao = horasEstimadas
+                        .multiply(BigDecimal.valueOf(100))
+                        .divide(liquida, 2, RoundingMode.HALF_UP);
+            }
+
+            // SALDO DE HORAS
+            BigDecimal saldoHoras = liquida.subtract(horasEstimadas);
+            //SAÚDE DA SPRINT
+            saude = sprintSaudeService.calcularSaude(totalTarefa, progessoEsperado,progressoReal);
+
+            List<SprintIndicadoresTarefaDTO> sprintIndicadoresTarefaDTO =
+                    sprintRepository.carregaIndicadoresTarefa(idSprint);
+
+            listaSprintIndicadoresDTO.add(
+                    new SprintIndicadoresDTO(
+                            sprint.getIdsprint(),
+                            sprint.getDescsprint(),
+                            concluidas,
+                            emandamento,
+                            atrasadas,
+                            capacidade,
+                            bruta,
+                            liquida,
+                            porcentagem,
+                            ausencias,
+                            horasEstimadas,
+                            ocupacao,
+                            saldoHoras,
+                            saude,
+                            progessoEsperado,
+                            progressoReal,
+                            delta,
+                            sprintIndicadoresTarefaDTO
+                    )
+            );
+            
         }
-
-        BigDecimal progessoEsperado = calcularProgressoEsperado(sprint);
-
-        BigDecimal delta = progressoReal.subtract(progessoEsperado);
-
-        // USUÁRIOS DO EMPREENDIMENTO
-        List<EquipeEmpreendimentoDTO> usuarios = equipeUsuarioRepository.buscarUsuariosEmpreendimento(sprint.getEmpreendimento().getIdempreendimento());
-
-        // DIAS ÚTEIS DA SPRINT
-        BigDecimal diasUteis = sprintCapacidadeService.calcularDiasUteis(sprint.getDtiniciosprint(), sprint.getDtfinalsprint());
-
-        // CAPACIDADE POR USUÁRIO (HORAS)
-        BigDecimal capacidade = diasUteis.multiply(horasDia);
-
-        // CAPACIDADE BRUTA DA EQUIPE
-        BigDecimal bruta = capacidade.multiply(BigDecimal.valueOf(usuarios.size()));
-
-        // DIAS ÚTEIS DE AUSÊNCIA
-        BigDecimal ausencias = sprintCapacidadeService.calcularAusencias(sprint, usuarios);
-
-        // CONVERTER AUSÊNCIAS EM HORAS
-        BigDecimal horasAusentes = ausencias.multiply(horasDia);
-
-        // CAPACIDADE LÍQUIDA
-        BigDecimal liquida = bruta.subtract(horasAusentes).max(BigDecimal.ZERO);
-
-        // PERCENTUAL DE DISPONIBILIDADE
-        BigDecimal porcentagem = BigDecimal.ZERO;
-
-        if (bruta.compareTo(BigDecimal.ZERO) > 0) {
-            porcentagem = liquida.divide(bruta,4, RoundingMode.HALF_UP);
-        }
-        // TOTAL DE HORAS ESTIMADAS
-        BigDecimal horasEstimadas =
-                resolveTempo.transformarParaHorasDecimais(
-                        tarefaRepository.somarHorasEstimadasSprint(idSprint)
-                );
-
-// OCUPAÇÃO DA SPRINT
-        BigDecimal ocupacao = BigDecimal.ZERO;
-
-        if (liquida.compareTo(BigDecimal.ZERO) > 0) {
-            ocupacao = horasEstimadas
-                    .multiply(BigDecimal.valueOf(100))
-                    .divide(liquida, 2, RoundingMode.HALF_UP);
-        }
-
-// SALDO DE HORAS
-        BigDecimal saldoHoras = liquida.subtract(horasEstimadas);
-        //SAÚDE DA SPRINT
-        saude = sprintSaudeService.calcularSaude(totalTarefa, progessoEsperado,progressoReal,delta);
-
-        List<SprintIndicadoresTarefaDTO> sprintIndicadoresTarefaDTO = sprintRepository.carregaIndicadoresTarefa(idSprint);
-
-        return new SprintIndicadoresDTO(
-                concluidas,
-                emandamento,
-                atrasadas,
-                capacidade,
-                bruta,
-                liquida,
-                porcentagem,
-                ausencias,
-                horasEstimadas,
-                ocupacao,
-                saldoHoras,
-                saude,
-                progessoEsperado,
-                progressoReal,
-                delta,
-                sprintIndicadoresTarefaDTO
-                );
+        
+        return listaSprintIndicadoresDTO;
     }
     public BigDecimal calcularProgressoEsperado(Sprint sprint) {
         LocalDate inicio = sprint.getDtiniciosprint();

@@ -2,8 +2,9 @@ package br.com.taskcontroller.Record.Sprint;
 
 import java.math.BigDecimal;
 import java.util.List;
-
 public record SprintIndicadoresDTO(
+        Long idsprint,
+        String descsprint,
         Long concluidas,
         Long emandamento,
         Long atrasadas,
@@ -17,7 +18,7 @@ public record SprintIndicadoresDTO(
         BigDecimal saldoHoras,
         String saude,
         BigDecimal progressoEsperado,
-        BigDecimal progressoReeal,
+        BigDecimal progressoReal,
         BigDecimal desvioPercentual,
         List<SprintIndicadoresTarefaDTO> sprintIndicadoresTarefaDTO
 ) {}

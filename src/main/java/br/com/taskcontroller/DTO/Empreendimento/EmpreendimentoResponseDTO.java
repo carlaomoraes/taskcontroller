@@ -26,7 +26,6 @@ public class EmpreendimentoResponseDTO {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idprioridade")
     private Prioridades prioridade;
-    private Long percentual;
     private boolean bloqueado;
     private String codempreendimento;
     private int ativo;
@@ -121,14 +120,6 @@ public class EmpreendimentoResponseDTO {
 
     public void setPrioridade(Prioridades prioridade) {
         this.prioridade = prioridade;
-    }
-
-    public Long getPercentual() {
-        return percentual;
-    }
-
-    public void setPercentual(Long percentual) {
-        this.percentual = percentual;
     }
 
     public boolean isBloqueado() {

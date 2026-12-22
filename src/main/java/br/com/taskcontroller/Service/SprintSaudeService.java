@@ -8,29 +8,21 @@ import java.math.BigDecimal;
 public class SprintSaudeService {
 
     public String calcularSaude(
-            Long TotalTarefa,
+            Long totalTarefa,
             BigDecimal progressoEsperado,
-            BigDecimal progressoReal,
-            BigDecimal desvioPercentual) {
+            BigDecimal progressoReal) {
 
-        if (TotalTarefa == 0) {
+        if (totalTarefa == 0) {
             return "SEM_PLANEJAMENTO";
         }
 
-        BigDecimal atraso =
-                progressoEsperado.subtract(progressoReal);
+        BigDecimal atraso = progressoEsperado.subtract(progressoReal);
 
-        if (atraso.compareTo(
-                BigDecimal.valueOf(25)) > 0
-                || desvioPercentual.compareTo(
-                BigDecimal.valueOf(30)) > 0) {
+        if (atraso.compareTo(BigDecimal.valueOf(25)) > 0) {
             return "CRITICA";
         }
 
-        if (atraso.compareTo(
-                BigDecimal.valueOf(10)) > 0
-                || desvioPercentual.compareTo(
-                BigDecimal.valueOf(15)) > 0) {
+        if (atraso.compareTo(BigDecimal.valueOf(10)) > 0) {
             return "ATENCAO";
         }
 

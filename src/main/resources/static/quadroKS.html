@@ -95,12 +95,18 @@
                         <strong id="totalTarefas">0</strong>
                     </div>
 
-                    <div class="progress" style="height: 10px;">
+                    <div class="progress mt-2 mb-2" style="height: 8px;">
+
+                        <div id="barraConcluidas"
+                             class="progress-bar bg-success"
+                             style="width: 0%">
+                        </div>
+
                         <div id="barraAtrasadas"
                              class="progress-bar bg-danger"
-                             role="progressbar"
-                             style="width: 0">
+                             style="width: 0%">
                         </div>
+
                     </div>
 
                     <div class="d-flex justify-content-between mt-2">
@@ -311,13 +317,15 @@
     const coresSaude = {
         SAUDAVEL: "success",
         ATENCAO: "warning",
-        CRITICA: "danger"
+        CRITICA: "danger",
+        SEM_PLANEJAMENTO: "secondary"
     };
 
     const nomesSaude = {
         SAUDAVEL: "Saudável",
         ATENCAO: "Atenção",
-        CRITICA: "Crítica"
+        CRITICA: "Crítica",
+        SEM_PLANEJAMENTO: "Sem planejamento"
     };
 
     async function carregarSprintsRelatorio(idEmpreendimento) {
@@ -488,7 +496,6 @@
             await listarAusenciasSprint(idSprint);
             await montarKAMBAM(idSprint);
             await carregarIndicadores(idSprint);
-            await carregarSaudeSprint(idSprint);
             await montaRoadmap(idSprint);
         }
     }
@@ -860,102 +867,111 @@
         }
     }
 
-    async function carregarSaudeSprint(idSprint) {
+    function carregarSaudeSprint(indicadores) {
 
         const saude = document.getElementById("saude");
         const progressoSprint = document.getElementById("progressoSprint");
 
-        try {
-            const linha = `${API_SPRINT}/${encodeURIComponent(idSprint)}/indicadores`;
+        saude.innerHTML = "";
+        progressoSprint.innerHTML = "";
 
-            const resposta = await fetch(linha);
-
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-
-            const indicador = await resposta.json();
+        indicadores.forEach(indicador => {
 
             // SAÚDE DA SPRINT
             const estado = indicador.saude;
 
-            const cor = coresSaude[estado] ?? "secondary";
-            const nome = nomesSaude[estado] ?? "Não avaliada";
-            const situacao = configuracaoSaude[estado];
-
-            saude.innerHTML = situacao
-                ? `
-                <span class="badge bg-${cor} p-2">
-                    <i class="bi ${situacao.icone} me-1"></i>
-                    Saúde da Sprint: ${nome}
-                </span>
-              `
-                : `
-                <span class="badge bg-secondary p-2">
-                    Saúde não avaliada
-                </span>
-              `;
+            const situacao = configuracaoSaude[estado] ?? {
+                cor: "secondary",
+                icone: "bi-info-circle",
+                descricao: "Não avaliada"
+            };
 
             // PROGRESSO DA SPRINT
             const esperado = Number(indicador.progressoEsperado ?? 0);
-            const real = Number(indicador.progressoReeal ?? 0);
+            const real = Number(indicador.progressoReal ?? 0);
             const desvio = Number(indicador.desvioPercentual ?? 0);
 
             const barraEsperado = Math.max(0, Math.min(100, esperado));
             const barraReal = Math.max(0, Math.min(100, real));
 
-            progressoSprint.innerHTML = `
-            <div class="small fw-semibold mb-3">
-                Progresso da Sprint
-            </div>
+            // DESVIO
+            const semPlanejamento = estado === "SEM_PLANEJAMENTO";
 
-            <!-- PROGRESSO ESPERADO -->
-            <div class="d-flex justify-content-between mb-1">
-                <small>Esperado</small>
-                <small>${esperado.toFixed(2)}%</small>
-            </div>
+            const corDesvio = semPlanejamento
+                ? "text-secondary"
+                : desvio < 0 ? "text-danger" : "text-success";
 
-            <div class="progress mb-3" style="height: 8px;">
-                <div class="progress-bar bg-primary"
-                     role="progressbar"
-                     style="width: ${barraEsperado}%"
-                     aria-valuenow="${barraEsperado}"
-                     aria-valuemin="0"
-                     aria-valuemax="100">
+            const textoDesvio = semPlanejamento
+                ? "Não aplicável"
+                : `${desvio.toFixed(2)} p.p.`;
+
+            progressoSprint.innerHTML += `<div class="border-bottom pb-2 mb-3">
+                                                <!-- IDENTIFICAÇÃO E SAÚDE -->
+                                            <div class="d-flex align-items-center gap-2 mb-3">
+                                                    <small class="fw-semibold"> ${indicador.descsprint}  </small>
+                                                     <span class="badge bg-${situacao.cor} p-2">
+                                                             <i class="bi ${situacao.icone} me-1"></i>
+                                                                     ${situacao.descricao}
+                                                     </span>
+                                             </div>
+                                        <!-- PROGRESSO ESPERADO -->
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                             <small style="width: 65px;">Esperado</small>
+
+                    <div class="progress flex-grow-1" style="height: 8px;">
+                        <div class="progress-bar bg-primary"
+                             role="progressbar"
+                             style="width: ${barraEsperado}%"
+                             aria-valuenow="${barraEsperado}"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+                        </div>
+                    </div>
+
+                    <small class="text-end" style="width: 65px;">
+                        ${esperado.toFixed(2)}%
+                    </small>
+
                 </div>
-            </div>
 
-            <!-- PROGRESSO REAL -->
-            <div class="d-flex justify-content-between mb-1">
-                <small>Real</small>
-                <small>${real.toFixed(2)}%</small>
-            </div>
+                <!-- PROGRESSO REAL -->
+                <div class="d-flex align-items-center gap-2 mb-2">
 
-            <div class="progress mb-2" style="height: 8px;">
-                <div class="progress-bar bg-success"
-                     role="progressbar"
-                     style="width: ${barraReal}%"
-                     aria-valuenow="${barraReal}"
-                     aria-valuemin="0"
-                     aria-valuemax="100">
+                    <small style="width: 65px;">Real</small>
+
+                    <div class="progress flex-grow-1" style="height: 8px;">
+                        <div class="progress-bar bg-success"
+                             role="progressbar"
+                             style="width: ${barraReal}%"
+                             aria-valuenow="${barraReal}"
+                             aria-valuemin="0"
+                             aria-valuemax="100">
+                        </div>
+                    </div>
+
+                    <small class="text-end" style="width: 65px;">
+                        ${real.toFixed(2)}%
+                    </small>
+
                 </div>
-            </div>
 
-            <!-- DESVIO -->
-            <div class="text-end mt-2">
-                <small class="${desvio < 0 ? 'text-danger' : 'text-success'}">
-                    Desvio: ${desvio.toFixed(2)} p.p.
-                </small>
+                <!-- DESVIO -->
+                <div class="text-end">
+                    <small class="${corDesvio}">
+                        Desvio: ${textoDesvio}
+                    </small>
+                </div>
+
             </div>
         `;
-
-        } catch (error) {
-            mostrarMensagemNaTela("resultado","Erro ao carregar saúde da Sprint: " + error.message,"error");
-        }
+        });
     }
-    async function carregarIndicadores(idSprint) {
-        await carregarSaudeSprint(idSprint);
+    async function carregarIndicadores() {
+        const idsSprints = obterSprintsSelecionadas();
 
+        if (idsSprints.length === 0) {
+            return;
+        }
         const capacidade = document.getElementById("capacidade");
         const bruta = document.getElementById("bruta");
         const liquida = document.getElementById("liquida");
@@ -967,23 +983,49 @@
         const percentualAtrasadas = document.getElementById("percentualAtrasadas");
         let perc;
         try {
-            const linha = `${API_SPRINT}/${encodeURIComponent(idSprint)}/indicadores`;
+            const params = new URLSearchParams();
+
+            idsSprints.forEach(id => params.append("idsSprints", id));
+
+            const linha = `${API_SPRINT}/indicadores?${params}`;
+
             const resposta = await fetch(linha);
             if (!resposta.ok) {
                 throw new Error(`Erro ${resposta.status}`);
             }
-            const indicador = await resposta.json();
+            const indicadores = await resposta.json();
+            console.table(indicadores);
+
+            // SAÚDE E PROGRESSO INDIVIDUALIZADOS
+            carregarSaudeSprint(indicadores);
+
+            const indicador = consolidarIndicadores(indicadores);
+            // MONTAR CARDS DE TAREFAS POR STATUS
             montarIndicadoresTarefas(indicador);
-            totalTarefas.innerHTML = indicador.concluidas + indicador.emandamento + indicador.atrasadas;
-            if((indicador.concluidas + indicador.emandamento + indicador.atrasadas) > 0) {
-                perc = indicador.concluidas / (indicador.concluidas + indicador.emandamento + indicador.atrasadas);
+
+            console.log(indicador.descsprint, indicador.progressoReal);
+            console.log(indicador.descsprint, indicador.progressoReal);
+
+            const total = indicador.concluidas + indicador.emandamento + indicador.atrasadas;
+            const percConcluidas = total > 0 ? (indicador.concluidas / total) * 100 : 0;
+            const percAtrasadas = total > 0  ? (indicador.atrasadas / total) * 100 : 0;
+            // BARRA DE PROGRESSO DAS TAREFAS
+            document.getElementById("barraConcluidas").style.width =
+                `${percConcluidas}%`;
+
+            document.getElementById("barraAtrasadas").style.width =
+                `${percAtrasadas}%`;
+
+            totalTarefas.innerHTML = total;
+            if(total > 0) {
+                perc = indicador.concluidas / (total);
             }
             else {
                 perc = 0;
             }
-            percentualConcluidas.textContent = Number(indicador.progressoReeal ?? 0).toFixed(2) + "% concluídas";
-            if((indicador.concluidas + indicador.emandamento + indicador.atrasadas) > 0) {
-                perc = indicador.atrasadas / (indicador.concluidas + indicador.emandamento + indicador.atrasadas);
+            percentualConcluidas.textContent = Number(indicador.progressoReal ?? 0).toFixed(2) + "% concluídas";
+            if(total > 0) {
+                perc = indicador.atrasadas / total;
             }
             else {
                 perc = 0;
@@ -1022,6 +1064,89 @@
         } catch (error) {
             mostrarMensagemNaTela("resultado", "Erro ao carregar status: " + error.message, "error");
         }
+    }
+
+    function consolidarIndicadores(indicadores) {
+
+        const consolidado = {
+            concluidas: 0,
+            emandamento: 0,
+            atrasadas: 0,
+            capacidade: 0,
+            bruta: 0,
+            liquida: 0,
+            ausencias: 0,
+            horasEstimadas: 0,
+            saldoHoras: 0,
+            porcentagem: 0,
+            ocupacao: 0,
+            progressoReal: 0,
+            sprintIndicadoresTarefaDTO: []
+        };
+
+        const mapaStatus = new Map();
+
+        indicadores.forEach(indicador => {
+
+            consolidado.concluidas += Number(indicador.concluidas ?? 0);
+            consolidado.emandamento += Number(indicador.emandamento ?? 0);
+            consolidado.atrasadas += Number(indicador.atrasadas ?? 0);
+
+            consolidado.capacidade += Number(indicador.capacidade ?? 0);
+            consolidado.bruta += Number(indicador.bruta ?? 0);
+            consolidado.liquida += Number(indicador.liquida ?? 0);
+            consolidado.ausencias += Number(indicador.ausencias ?? 0);
+            consolidado.horasEstimadas += Number(indicador.horasEstimadas ?? 0);
+
+            // AGRUPAR TAREFAS POR STATUS
+            indicador.sprintIndicadoresTarefaDTO.forEach(status => {
+
+                if (!mapaStatus.has(status.idstatus)) {
+
+                    mapaStatus.set(status.idstatus, {
+                        idstatus: status.idstatus,
+                        descstatus: status.descstatus,
+                        cor: status.cor,
+                        quantidade: 0
+                    });
+
+                }
+
+                mapaStatus.get(status.idstatus).quantidade +=
+                    Number(status.quantidade ?? 0);
+            });
+
+        });
+
+        // TOTAL DE TAREFAS
+        const total = consolidado.concluidas +
+            consolidado.emandamento +
+            consolidado.atrasadas;
+
+        // PROGRESSO REAL
+        consolidado.progressoReal = total > 0
+            ? (consolidado.concluidas / total) * 100
+            : 0;
+
+        // DISPONIBILIDADE
+        consolidado.porcentagem = consolidado.bruta > 0
+            ? consolidado.liquida / consolidado.bruta
+            : 0;
+
+        // OCUPAÇÃO
+        consolidado.ocupacao = consolidado.liquida > 0
+            ? (consolidado.horasEstimadas / consolidado.liquida) * 100
+            : 0;
+
+        // SALDO DE CAPACIDADE
+        consolidado.saldoHoras =
+            consolidado.liquida - consolidado.horasEstimadas;
+
+        // STATUS DAS TAREFAS
+        consolidado.sprintIndicadoresTarefaDTO =
+            Array.from(mapaStatus.values());
+
+        return consolidado;
     }
 
     async function carregarStatus(idStatusAtual, ENTIDADE, comboStatus) {
