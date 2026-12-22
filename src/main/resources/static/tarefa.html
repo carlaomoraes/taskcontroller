@@ -413,6 +413,7 @@
                 <thead>
                     <tr>
                         <th class="table-header">&nbsp;</th>
+                        <th class="table-header">% Consumo de horas</th>
                         <th class="table-header">ID</th>
                         <th class="table-header">Descrição</th>
                         <th class="table-header">Status</th>
@@ -428,6 +429,7 @@
             data.forEach(tarefa => {
                 tabela += `<tr onclick="buscarPorLinha(${tarefa.idtarefa}, 'TAREFA')" style="cursor:pointer;">
             <td>${obterIconeTipo(tarefa.tipotarefa)}</td>
+            <td width="10px">${montarProgresso(tarefa.percentual)}</td>
             <td>${tarefa.idtarefa}</td>
             <td>${tarefa.desctarefa}</td>
             <td> <span class="badge" style="background-color:${tarefa.corstatus}; color:white;">${tarefa.descstatus}</span></td>

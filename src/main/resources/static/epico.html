@@ -690,6 +690,7 @@
             <table class="table" border="1" width="100%" cellspacing="0" cellpadding="10">
                 <thead>
                     <tr>
+                        <th class="table-header">% Concluída</th>
                         <th class="table-header">ID</th>
                         <th class="table-header">Descrição</th>
                         <th class="table-header">Status</th>
@@ -704,6 +705,7 @@
         `;
             data.forEach(estoria => {
                 tabela += `<tr onclick="buscarPorLinha(configuracao.idepico,${estoria.idestoria}, 0,'ESTORIA')" style="cursor:pointer;">
+                                <td width="10px">${montarProgresso(estoria.percentual)}</td>
                                 <td>${estoria.idestoria}</td>
                                 <td>${estoria.descestoria}</td>
                                 <td> <span class="badge" style="background-color:${estoria.corstatus}; color:white;">${estoria.descstatus}</span></td>
@@ -738,6 +740,7 @@
                 <thead>
                     <tr>
                         <th class="table-header">&nbsp;</th>
+                        <th class="table-header">% Consumo de horas</th>
                         <th class="table-header">ID</th>
                         <th class="table-header">Descrição</th>
                         <th class="table-header">Status</th>
@@ -754,13 +757,14 @@
                 tabela += `
         <tr onclick="buscarPorLinha(${configuracao.idepico}, ${configuracao.idestoria}, ${tarefa.idtarefa}, 'TAREFA')" style="cursor:pointer;">
             <td>${obterIconeTipo(tarefa.tipotarefa)}</td>
+            <td width="10px">${montarProgresso(tarefa.percentual)}</td>
             <td>${tarefa.idtarefa}</td>
             <td>${tarefa.desctarefa}</td>
             <td> <span class="badge" style="background-color:${tarefa.corstatus}; color:white;">${tarefa.descstatus}</span></td>
             <td>${formatarData(tarefa.data_inicio)}</td>
             <td>${formatarData(tarefa.data_conclusao)}</td>
-            <td>${tarefa.horas_estimadas ?? 0}</td>
-            <td>${tarefa.horas_realizadas ?? 0}</td>
+            <td>${formatarHora(tarefa.horas_estimadas ?? 0)}</td>
+            <td>${formatarHora(tarefa.horas_realizadas ?? 0)}</td>
             <td>
                 <button type="button"
                         class="btn"
@@ -1030,30 +1034,6 @@
         }
     }
 
-    function montarProgresso(percentual) {
-        percentual = Number(percentual) || 0;
-        const largura = Math.min(percentual, 100);
-        let cor = "#dc3545"; // vermelho
-        if (percentual >= 100) {
-            cor = "#198754";
-        } else if (percentual >= 75) {
-            cor = "#20c997";
-        } else if (percentual >= 50) {
-            cor = "#ffc107";
-        } else if (percentual >= 25) {
-            cor = "#fd7e14";
-        }
-        return `
-        <div class="progresso-grid">
-            <div class="barra">
-                <div class="preenchimento"
-                     style="width:${largura}%; background:${cor};">
-                </div>
-            </div>
-            <span>${percentual}%</span>
-        </div>
-    `;
-    }
     async function alterarResponsavelEpico(idEpico, idUsuario) {
         if (!idUsuario) return;
         try {

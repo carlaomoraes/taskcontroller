@@ -575,7 +575,7 @@
                 tabela += `<tr onclick="buscarPorLinha(${emp.idempreendimento})"
                                 style="cursor:pointer;">
                           <td width="10px">${montarProgresso(emp.percentual)}</td>
-                           <td style="border-left:8px solid ${cor};">
+                          <td style="border-left:8px solid ${cor};">
                               ${emp.idempreendimento}</td>
                                 <td>${emp.descempreendimento}</td>
                                 <td>${emp.descstatus}</td>
@@ -663,35 +663,6 @@
         return `${dia}/${mes}/${ano}`;
     }
 
-    function montarProgresso(percentual) {
-
-        percentual = Number(percentual) || 0;
-
-        const largura = Math.min(percentual, 100);
-
-        let cor = "#dc3545"; // vermelho
-
-        if (percentual >= 100) {
-            cor = "#198754";
-        } else if (percentual >= 75) {
-            cor = "#20c997";
-        } else if (percentual >= 50) {
-            cor = "#ffc107";
-        } else if (percentual >= 25) {
-            cor = "#fd7e14";
-        }
-
-        return `
-        <div class="progresso-grid">
-            <div class="barra">
-                <div class="preenchimento"
-                     style="width:${largura}%; background:${cor};">
-                </div>
-            </div>
-            <span>${percentual}%</span>
-        </div>
-    `;
-    }
     function validaEntrada() {
         if(Number(document.getElementById('horas_Trabalho_Dia').value) > 8) {
             mostrarMensagemNaTela("resultadoconfiguracao","Horas trabalhadas não devem exceder 8 h/dia!", "error");

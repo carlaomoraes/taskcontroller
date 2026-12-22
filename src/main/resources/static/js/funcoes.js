@@ -111,4 +111,51 @@ function obterIconeTipo(tipo) {
         default:
             return '<i class="bi bi-circle-fill text-secondary"></i>';
     }
+
+}
+function montarProgresso(percentual, tipo = "conclusao") {
+
+    percentual = Number(percentual) || 0;
+
+    const largura = Math.max(0, Math.min(percentual, 100));
+
+    let cor = "#dc3545";
+
+    if (tipo === "consumo") {
+
+        // CONSUMO DE HORAS
+        if (percentual > 100) {
+            cor = "#dc3545"; // Vermelho
+        } else if (percentual >= 100) {
+            cor = "#fd7e14"; // Laranja
+        } else if (percentual >= 75) {
+            cor = "#ffc107"; // Amarelo
+        } else {
+            cor = "#198754"; // Verde
+        }
+
+    } else {
+
+        // PERCENTUAL DE CONCLUSÃO
+        if (percentual >= 100) {
+            cor = "#198754";
+        } else if (percentual >= 75) {
+            cor = "#20c997";
+        } else if (percentual >= 50) {
+            cor = "#ffc107";
+        } else if (percentual >= 25) {
+            cor = "#fd7e14";
+        }
+    }
+
+    return `
+        <div class="progresso-grid">
+            <div class="barra">
+                <div class="preenchimento"
+                     style="width:${largura}%; background:${cor};">
+                </div>
+            </div>
+            <span>${percentual}%</span>
+        </div>
+    `;
 }

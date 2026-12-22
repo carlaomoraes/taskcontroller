@@ -32,7 +32,8 @@ public interface TarefaRepository extends JpaRepository<Tarefa, Long> {
                 t.bloqueada,
                 t.data_fim_prevista,
                 t.data_conclusao,
-                t.data_inicio
+                t.data_inicio,
+                CAST(COALESCE(100.0 * COALESCE(t.horas_realizadas, 0) / NULLIF(t.horas_estimadas, 0), 0.0) AS BigDecimal)
             )
             FROM Tarefa t
             JOIN t.status s
@@ -62,7 +63,8 @@ public interface TarefaRepository extends JpaRepository<Tarefa, Long> {
         t.bloqueada,
         t.data_fim_prevista,
         t.data_conclusao,
-        t.data_inicio
+        t.data_inicio,
+        CAST(COALESCE(100.0 * COALESCE(t.horas_realizadas, 0) / NULLIF(t.horas_estimadas, 0), 0.0) AS BigDecimal)
     )
     FROM Tarefa t
     JOIN t.status s
