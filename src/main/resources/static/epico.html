@@ -396,7 +396,8 @@
                 comboEmpreendimentoEP.appendChild(opcao);
             });
         } catch (error) {
-            mostrarMensagemNaTela("resultado_epico", MSG.erroCarregar("EMPREENDIMENTO"), "error");
+            //mostrarMensagemNaTela("resultado_epico", MSG.erroCarregar("EMPREENDIMENTO"), "error");
+            mostrarMensagemNaTela("resultado_epico", error.value, "error");
         }
     }
     async function carregarTipoTarefa() {

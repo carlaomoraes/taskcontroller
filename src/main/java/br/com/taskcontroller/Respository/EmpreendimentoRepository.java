@@ -25,7 +25,24 @@ public interface EmpreendimentoRepository extends JpaRepository<Empreendimento, 
         p.descprioridade,
         p.corprioridade,
         ee.cor,
-        ee.percentual,
+        CAST(
+            (
+                SELECT COALESCE(
+                    100.0 * SUM(
+                        CASE
+                            WHEN t.status.finalizado = true THEN 1
+                            ELSE 0
+                        END
+                    ) / NULLIF(COUNT(t.idtarefa), 0),
+                    0.0
+                )
+                FROM Tarefa t
+                WHERE t.estoria.epico.empreendimento.idempreendimento
+                      = ee.idempreendimento
+                  AND t.estoria.ativa = true
+                  AND t.estoria.epico.ativo = 1
+            ) AS BigDecimal
+        ),
         u.idusuario,
         u.nome,
         ee.duracao_sprint,
@@ -33,11 +50,11 @@ public interface EmpreendimentoRepository extends JpaRepository<Empreendimento, 
         ee.permitir_multiplas_sprint_ativas,
         ee.horas_trabalho_dia,
         ee.considerar_feriados
-        )
+    )
     FROM Empreendimento ee
-    JOIN StatusEntidades se on ee.status.idstatus = se.idstatus
-    JOIN Prioridades p on ee.prioridade.idprioridade = p.idprioridade
-    JOIN Usuario u on ee.gestor.idusuario = u.idusuario
+    JOIN StatusEntidades se ON ee.status.idstatus = se.idstatus
+    JOIN Prioridades p ON ee.prioridade.idprioridade = p.idprioridade
+    JOIN Usuario u ON ee.gestor.idusuario = u.idusuario
     WHERE ee.ativo = 1
     ORDER BY ee.prioridade.idprioridade DESC
 """)
@@ -73,7 +90,24 @@ public interface EmpreendimentoRepository extends JpaRepository<Empreendimento, 
         p.descprioridade,
         p.corprioridade,
         ee.cor,
-        ee.percentual,
+        CAST(
+            (
+                SELECT COALESCE(
+                    100.0 * SUM(
+                        CASE
+                            WHEN t.status.finalizado = true THEN 1
+                            ELSE 0
+                        END
+                    ) / NULLIF(COUNT(t.idtarefa), 0),
+                    0.0
+                )
+                FROM Tarefa t
+                WHERE t.estoria.epico.empreendimento.idempreendimento
+                      = ee.idempreendimento
+                  AND t.estoria.ativa = true
+                  AND t.estoria.epico.ativo = 1
+            ) AS BigDecimal
+        ),
         u.idusuario,
         u.nome,
         ee.duracao_sprint,
@@ -83,9 +117,9 @@ public interface EmpreendimentoRepository extends JpaRepository<Empreendimento, 
         ee.considerar_feriados
     )
     FROM Empreendimento ee
-    JOIN StatusEntidades se on ee.status.idstatus = se.idstatus
-    JOIN Prioridades p on ee.prioridade.idprioridade = p.idprioridade
-    JOIN Usuario u on ee.gestor.idusuario = u.idusuario
+    JOIN StatusEntidades se ON ee.status.idstatus = se.idstatus
+    JOIN Prioridades p ON ee.prioridade.idprioridade = p.idprioridade
+    JOIN Usuario u ON ee.gestor.idusuario = u.idusuario
     WHERE ee.idempreendimento = :idempreendimento
 """)
     EmpreendimentoDTO buscaPorIdDTO(Long idempreendimento);

@@ -69,10 +69,8 @@ public class EpicoController {
             epico.setData_fim_prevista(dto.data_fim_prevista());
             epico.setCodepico(dto.codepico());
             epico.setCor(dto.cor());
-            epico.setPercentual(dto.percentual());
             epico.setNome(dto.nome());
             epico.setCor(dto.cor());
-            epico.setPercentual(dto.percentual());
             epico.setAtivo(dto.ativo());
             epico.setBloqueado(dto.bloqueado());
         }

@@ -50,10 +50,7 @@ public class EstoriaService {
         estoria.setEpico(epico);
         estoria.setHoras_realizadas(horas_realizadas);
 
-        epicoService.atualizarPercentual(estoria.getEpico().getIdepico());
-
         return estoriaRepository.save(estoria);
-
     }
 
     public List<EstoriaComboDTO> listar() {

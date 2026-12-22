@@ -48,22 +48,6 @@ public class EpicoService {
 
 
     public Epico salvar(Epico epico) {
-        Long total = estoriaRepository.contarEstorias(epico.getIdepico());
-
-        Long concluidas = estoriaRepository.contarEstoriasConcluidas(epico.getIdepico());
-
-        BigDecimal percentual = BigDecimal.ZERO;
-
-        if(total > 0) {
-            percentual = BigDecimal.valueOf(concluidas)
-                    .multiply(BigDecimal.valueOf(100))
-                    .divide(
-                            BigDecimal.valueOf(total),
-                            2,
-                            RoundingMode.HALF_UP
-                    );
-        }
-        epico.setPercentual(percentual);
         alterarStatus(epico.getIdepico(), epico.getStatus().getIdstatus());
         return repository.save(epico);
     }
@@ -97,25 +81,6 @@ public class EpicoService {
         StatusEntidades novoStatus = statusEntidadesService.buscaStatusEntidades(idStatus);
 
         epico.setStatus(novoStatus);
-    }
-
-    @Transactional
-    public void atualizarPercentual(Long idEpico) {
-
-        long total = estoriaRepository.contarEstorias(idEpico);
-        long concluidas = estoriaRepository.contarEstoriasConcluidas(idEpico);
-
-        BigDecimal percentual = BigDecimal.ZERO;
-
-        if (total > 0) {
-            percentual = BigDecimal.valueOf(concluidas)
-                    .multiply(BigDecimal.valueOf(100))
-                    .divide(BigDecimal.valueOf(total), 2, RoundingMode.HALF_UP);
-        }
-
-        Epico epico = buscarPorId(idEpico);
-        epico.setPercentual(percentual);
-        repository.save(epico);
     }
 
     @Transactional

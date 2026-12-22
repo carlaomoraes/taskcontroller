@@ -26,7 +26,6 @@ public class EpicoMapper {
         e.setCodepico(dto.codepico());
         e.setNome(dto.nome());
         e.setCor(dto.cor());
-        e.setPercentual(dto.percentual());
         e.setAtivo(dto.ativo());
         return e;
     }
@@ -45,7 +44,6 @@ public class EpicoMapper {
         dto.setData_fim_prevista(e.getData_fim_prevista());
         dto.setCodepico(e.getCodepico());
         dto.setCor(e.getCor());
-        dto.setPercentual(e.getPercentual());
         dto.setAtivo(e.getAtivo());
         return dto;
     }

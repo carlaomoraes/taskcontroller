@@ -4,13 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Alinhamento dos combos">
+    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Ajuste do percentual concluido">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/EpicoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/EpicoController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Mapper/EpicoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Mapper/EpicoMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/Epico.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/Epico.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Empreendimento/EmpreendimentoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Empreendimento/EmpreendimentoDTO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/DashboardRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/DashboardRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Estoria/EstoriaConsultaDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Estoria/EstoriaConsultaDTO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EmpreendimentoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EmpreendimentoRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EpicoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EpicoRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EpicoEstoriasRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/EpicoEstoriasRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/EpicoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/EpicoService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/EstoriaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/EstoriaService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/static/epico.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/epico.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/estoria.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/estoria.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,61 +85,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000002931210679" />
-      <entry key="S2" value="1.0232681448392285" />
-      <entry key="S5" value="1.2221798675694744" />
-      <entry key="S10" value="1.4713686839654432" />
-      <entry key="S30" value="1.799138785473711" />
-      <entry key="S60" value="2.0342829465422296" />
-      <entry key="M2" value="2.533819160846477" />
-      <entry key="M5" value="4.968212579941029" />
-      <entry key="M10" value="8.625294611601223" />
-      <entry key="M15" value="10.997645472200015" />
-      <entry key="M30" value="15.172024072882657" />
-      <entry key="H1" value="21.600758199036402" />
-      <entry key="H2" value="31.92197164123289" />
-      <entry key="H4" value="42.9547124750741" />
-      <entry key="D1" value="123.47922889924423" />
-      <entry key="W1" value="1391.3805375476588" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="2.1772748507781885E-118" />
+      <entry key="S5" value="8.727867519678387E-48" />
+      <entry key="S10" value="3.567198569354403E-24" />
+      <entry key="S30" value="4.6176273092212944E-8" />
+      <entry key="S60" value="7.674191823266868E-4" />
+      <entry key="M2" value="0.11553586371249099" />
+      <entry key="M5" value="2.535963362507146" />
+      <entry key="M10" value="7.247200632359908" />
+      <entry key="M15" value="10.324040637551816" />
+      <entry key="M30" value="15.230462187096373" />
+      <entry key="H1" value="22.557654225117584" />
+      <entry key="H2" value="37.471684540330045" />
+      <entry key="H4" value="58.49739354587713" />
+      <entry key="D1" value="156.03941622835194" />
+      <entry key="W1" value="1417.753128117747" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.591791324445532E-180" />
-      <entry key="S2" value="1.4638464902804296E-45" />
-      <entry key="S5" value="1.1646574640036858E-18" />
-      <entry key="S10" value="1.0791929688446296E-9" />
-      <entry key="S30" value="0.0010257299480535879" />
-      <entry key="S60" value="0.03202701903164869" />
-      <entry key="M2" value="0.17896094275469357" />
-      <entry key="M5" value="0.5024622052804337" />
-      <entry key="M10" value="0.7091798107086421" />
-      <entry key="M15" value="0.7998170402885201" />
-      <entry key="M30" value="0.9610248522194704" />
-      <entry key="H1" value="1.2076928586881683" />
-      <entry key="H2" value="1.4850218745722628" />
-      <entry key="H4" value="1.7350086953002082" />
-      <entry key="D1" value="27.487643717512793" />
-      <entry key="W1" value="708.671666371958" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.000000013084821" />
+      <entry key="M10" value="1.0002304291907913" />
+      <entry key="M15" value="1.0063857264834635" />
+      <entry key="M30" value="1.1973787811811074" />
+      <entry key="H1" value="2.2161026277956726" />
+      <entry key="H2" value="4.195189026736173" />
+      <entry key="H4" value="6.3215125927274505" />
+      <entry key="D1" value="32.275903705314164" />
+      <entry key="W1" value="706.2672782178372" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8766057213160351" />
-      <entry key="MS500" value="0.9740045552342507" />
-      <entry key="S2" value="1.016576210640316" />
-      <entry key="S5" value="1.2190571095351361" />
-      <entry key="S10" value="1.4695300996538654" />
-      <entry key="S30" value="1.7993349520990491" />
-      <entry key="S60" value="2.064350095496241" />
-      <entry key="M2" value="2.7081319991462642" />
-      <entry key="M5" value="5.465489105354809" />
-      <entry key="M10" value="9.33076241925919" />
-      <entry key="M15" value="11.79462068435328" />
-      <entry key="M30" value="16.131052523189044" />
-      <entry key="H1" value="22.8066123222842" />
-      <entry key="H2" value="33.4053910924469" />
-      <entry key="H4" value="44.68858011560155" />
-      <entry key="D1" value="150.9653274282038" />
-      <entry key="W1" value="2100.046832762905" />
+      <entry key="MS100" value="3.985348006458595E-18" />
+      <entry key="MS500" value="3.312022283807793E-4" />
+      <entry key="S2" value="0.1349035295630534" />
+      <entry key="S5" value="0.44875502533363076" />
+      <entry key="S10" value="0.6698918012139204" />
+      <entry key="S30" value="0.8749869526065792" />
+      <entry key="S60" value="0.9361745673547185" />
+      <entry key="M2" value="1.0826857282028948" />
+      <entry key="M5" value="3.5225695902644607" />
+      <entry key="M10" value="8.2405915115416" />
+      <entry key="M15" value="11.325772203087947" />
+      <entry key="M30" value="16.424764275864252" />
+      <entry key="H1" value="24.769862981451332" />
+      <entry key="H2" value="41.66223618377737" />
+      <entry key="H4" value="64.81496642392405" />
+      <entry key="D1" value="188.31308987921562" />
+      <entry key="W1" value="2124.014985116831" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -946,7 +952,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/EpicoController.java</url>
-          <line>129</line>
+          <line>127</line>
           <option name="timeStamp" value="106" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -981,12 +987,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/EpicoService.java</url>
-          <line>122</line>
+          <line>87</line>
           <option name="timeStamp" value="173" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/EpicoService.java</url>
-          <line>159</line>
+          <line>124</line>
           <option name="timeStamp" value="174" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">

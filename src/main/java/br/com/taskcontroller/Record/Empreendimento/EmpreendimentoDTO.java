@@ -1,5 +1,6 @@
 package br.com.taskcontroller.Record.Empreendimento;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record EmpreendimentoDTO(
@@ -17,7 +18,7 @@ public record EmpreendimentoDTO(
         String descprioridade,
         String corprioridade,
         String cor,
-        Long percentual,
+        BigDecimal percentual,
         Long idusuario,
         String nomme,
         int duracao_sprint,
@@ -25,6 +26,5 @@ public record EmpreendimentoDTO(
         int permitir_multiplas_sprint_ativas,
         int horas_trabalho_dia,
         int considerar_feriados
-
 ) {
 }

@@ -541,6 +541,7 @@
             <table class="table" border="1" width="100%" cellspacing="0" cellpadding="10">
                 <thead>
                     <tr>
+                        <th class="table-header">% Concluído</th>
                         <th class="table-header">ID</th>
                         <th class="table-header">Descrição</th>
                         <th class="table-header">Status</th>
@@ -555,6 +556,7 @@
         `;
             data.forEach(estoria => {
                 tabela += `<tr onclick="buscarPorLinha(${estoria.idepico},${estoria.idestoria}, 0,'ESTORIA')" style="cursor:pointer;">
+                                <td width="10px">${montarProgresso(estoria.percentual)}</td>
                                 <td>${estoria.idestoria}</td>
                                 <td>${estoria.descestoria}</td>
                                 <td> <span class="badge" style="background-color:${estoria.corstatus}; color:white;">${estoria.descstatus}</span></td>
@@ -588,7 +590,7 @@
             <table class="table" border="1" width="100%" cellspacing="0" cellpadding="10">
                 <thead>
                     <tr>
-                        <th class="table-header">&nbsp;</th>
+                        <th class="table-header">% Concluído</th>
                         <th class="table-header">ID</th>
                         <th class="table-header">Descrição</th>
                         <th class="table-header">Status</th>
@@ -604,6 +606,7 @@
             data.forEach(tarefa => {
                 tabela += `
         <tr onclick="buscarPorLinha(${configuracao.idepico}, ${configuracao.idestoria}, ${tarefa.idtarefa}, 'TAREFA')" style="cursor:pointer;">
+            <td width="10px">${montarProgresso(tarefa.percentual)}</td>
             <td>${obterIconeTipo(tarefa.tipotarefa)}</td>
             <td>${tarefa.idtarefa}</td>
             <td>${tarefa.desctarefa}</td>
@@ -762,6 +765,36 @@
             mostrarMensagemNaTela("resultadohistorico",error.value,"error");
         }
     }
+    function montarProgresso(percentual) {
+
+        percentual = Number(percentual) || 0;
+
+        const largura = Math.min(percentual, 100);
+
+        let cor = "#dc3545"; // vermelho
+
+        if (percentual >= 100) {
+            cor = "#198754";
+        } else if (percentual >= 75) {
+            cor = "#20c997";
+        } else if (percentual >= 50) {
+            cor = "#ffc107";
+        } else if (percentual >= 25) {
+            cor = "#fd7e14";
+        }
+
+        return `
+        <div class="progresso-grid">
+            <div class="barra">
+                <div class="preenchimento"
+                     style="width:${largura}%; background:${cor};">
+                </div>
+            </div>
+            <span>${percentual}%</span>
+        </div>
+    `;
+    }
+
 </script>
 </body>
 </html>

@@ -62,10 +62,7 @@ public class Epico {
     @Column(length = 7)
     private String cor = "#2196F3";
 
-    @Column
-    private BigDecimal percentual;
-
-    private int ativo;
+   private int ativo;
 
     public Long getIdepico() {
         return idepico;
@@ -163,14 +160,6 @@ public class Epico {
         this.cor = cor;
     }
 
-    public BigDecimal getPercentual() {
-        return percentual;
-    }
-
-    public void setPercentual(BigDecimal percentual) {
-        this.percentual = percentual;
-    }
-
     public int getAtivo() {
         return ativo;
     }
@@ -194,7 +183,6 @@ public class Epico {
                 ", codepico='" + codepico + '\'' +
                 ", nome='" + nome + '\'' +
                 ", cor='" + cor + '\'' +
-                ", percentual=" + percentual +
                 ", ativo=" + ativo +
                 '}';
     }

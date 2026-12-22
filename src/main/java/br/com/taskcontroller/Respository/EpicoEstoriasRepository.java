@@ -37,7 +37,23 @@ public interface EpicoEstoriasRepository extends JpaRepository<Estoria, Long> {
         e.data_inicio,
         e.data_fim,
         e.bloqueada,
-        e.resumo
+        e.resumo,
+        CAST(
+            (
+                SELECT COALESCE(
+                    100.0 * SUM(
+                        CASE
+                            WHEN t.status.finalizado = true THEN 1
+                            ELSE 0
+                        END
+                    ) / NULLIF(COUNT(t.idtarefa), 0),
+                    0.0
+                )
+                FROM Tarefa t
+                WHERE t.estoria.idestoria = e.idestoria
+                  AND t.estoria.ativa = true
+            ) AS BigDecimal
+        )
     )
     FROM Estoria e
         JOIN e.epico ep
@@ -71,7 +87,23 @@ public interface EpicoEstoriasRepository extends JpaRepository<Estoria, Long> {
         e.data_inicio,
         e.data_fim,
         e.bloqueada,
-        e.resumo
+        e.resumo,
+        CAST(
+            (
+                SELECT COALESCE(
+                    100.0 * SUM(
+                        CASE
+                            WHEN t.status.finalizado = true THEN 1
+                            ELSE 0
+                        END
+                    ) / NULLIF(COUNT(t.idtarefa), 0),
+                    0.0
+                )
+                FROM Tarefa t
+                WHERE t.estoria.idestoria = e.idestoria
+                  AND t.estoria.ativa = true
+            ) AS BigDecimal
+        )
     )
     FROM Estoria e
         JOIN e.epico ep
