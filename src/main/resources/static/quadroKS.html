@@ -1087,7 +1087,6 @@
         const mapaStatus = new Map();
 
         indicadores.forEach(indicador => {
-
             consolidado.concluidas += Number(indicador.concluidas ?? 0);
             consolidado.emandamento += Number(indicador.emandamento ?? 0);
             consolidado.atrasadas += Number(indicador.atrasadas ?? 0);
@@ -1100,9 +1099,7 @@
 
             // AGRUPAR TAREFAS POR STATUS
             indicador.sprintIndicadoresTarefaDTO.forEach(status => {
-
                 if (!mapaStatus.has(status.idstatus)) {
-
                     mapaStatus.set(status.idstatus, {
                         idstatus: status.idstatus,
                         descstatus: status.descstatus,
@@ -1111,40 +1108,28 @@
                     });
 
                 }
-
-                mapaStatus.get(status.idstatus).quantidade +=
-                    Number(status.quantidade ?? 0);
+                mapaStatus.get(status.idstatus).quantidade += Number(status.quantidade ?? 0);
             });
 
         });
 
         // TOTAL DE TAREFAS
-        const total = consolidado.concluidas +
-            consolidado.emandamento +
-            consolidado.atrasadas;
+        const total = consolidado.concluidas + consolidado.emandamento + consolidado.atrasadas;
 
         // PROGRESSO REAL
-        consolidado.progressoReal = total > 0
-            ? (consolidado.concluidas / total) * 100
-            : 0;
+        consolidado.progressoReal = total > 0 ? (consolidado.concluidas / total) * 100 : 0;
 
         // DISPONIBILIDADE
-        consolidado.porcentagem = consolidado.bruta > 0
-            ? consolidado.liquida / consolidado.bruta
-            : 0;
+        consolidado.porcentagem = consolidado.bruta > 0 ? consolidado.liquida / consolidado.bruta : 0;
 
         // OCUPAÇÃO
-        consolidado.ocupacao = consolidado.liquida > 0
-            ? (consolidado.horasEstimadas / consolidado.liquida) * 100
-            : 0;
+        consolidado.ocupacao = consolidado.liquida > 0 ? (consolidado.horasEstimadas / consolidado.liquida) * 100: 0;
 
         // SALDO DE CAPACIDADE
-        consolidado.saldoHoras =
-            consolidado.liquida - consolidado.horasEstimadas;
+        consolidado.saldoHoras = consolidado.liquida - consolidado.horasEstimadas;
 
         // STATUS DAS TAREFAS
-        consolidado.sprintIndicadoresTarefaDTO =
-            Array.from(mapaStatus.values());
+        consolidado.sprintIndicadoresTarefaDTO = Array.from(mapaStatus.values());
 
         return consolidado;
     }
@@ -1172,11 +1157,8 @@
         }
     }
     function abrirTempoGasto(idTarefa) {
-
         document.getElementById("idTarefaTempoGasto").value = idTarefa;
-
         const modal = new bootstrap.Modal(document.getElementById("modalTempoGasto"));
-
         modal.show();
     }
 
