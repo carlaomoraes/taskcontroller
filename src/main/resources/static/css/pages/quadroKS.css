@@ -182,3 +182,78 @@
     transform: translateY(-2px);
     transition: 0.15s;
 }
+
+.kanban-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kanban-grid {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.kanban-header-estoria {
+    background-color: #e9ecef;
+    padding: 8px;
+    font-weight: bold;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.kanban-grid .kanban-header {
+    background-color: #f8f9fa;
+    padding: 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 0;
+}
+
+.kanban-estoria {
+    background-color: #e9ecef;
+    padding: 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    min-width: 0;
+}
+
+.kanban-celula {
+    background-color: #f8f9fa;
+    padding: 6px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    min-height: 100px;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kanban-celula .kanban-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.kanban-celula select {
+    width: 100%;
+    max-width: 100%;
+}
+
+.kanban-celula .kanban-body {
+    min-height: 0;
+    height: auto;
+}

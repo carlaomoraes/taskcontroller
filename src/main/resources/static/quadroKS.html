@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="css/style.css">
 
     <!-- CSS específico da tela -->
-    <link rel="stylesheet" href="css/pages/sprintatual.css">
+    <link rel="stylesheet" href="css/pages/quadroKS.css">
     <link rel="stylesheet" href="css/pages/funcoes.css">
 </head>
 <body>
@@ -637,133 +637,247 @@
     }
 
     async function montarKAMBAM() {
+
         const container = document.getElementById("estorias_tarefas");
         container.innerHTML = "";
 
         const idsSprints = obterSprintsSelecionadas();
+
         if (idsSprints.length === 0) {
             return;
         }
+
         const params = new URLSearchParams();
         idsSprints.forEach(id => params.append("idsSprints", id));
 
         try {
-            const responseQuadro = await fetch(`${API_SPRINT}/quadro?${params}`);
+
+            const responseQuadro = await fetch(
+                `${API_SPRINT}/quadro?${params}`
+            );
+
             if (!responseQuadro.ok) {
                 throw new Error("Erro ao carregar tarefas");
             }
+
             const tarefas = await responseQuadro.json();
-            const responseWorkflow = await fetch(`${API_TRANSICAO}/listar/${TIPO_ENTIDADE.TAREFA}`);
+
+            const responseWorkflow = await fetch(
+                `${API_TRANSICAO}/listar/${TIPO_ENTIDADE.TAREFA}`
+            );
+
             if (!responseWorkflow.ok) {
                 throw new Error("Erro ao carregar workflow");
             }
+
             const workflow = await responseWorkflow.json();
 
             const statusTarefa = montarStatusDoWorkflow(workflow);
-            let html = `<div class="d-flex gap-3 overflow-auto w-100">`;
-            statusTarefa.forEach(status => {
-                const tarefasDaColuna = tarefas.filter(
-                    tarefa => Number(tarefa.idstatus) === Number(status.idstatus)
-                );
-                html += `
-                <div class="kanban-coluna">
-                    <div class="kanban-header"
-                         style="border-top:4px solid ${status.cor}">
-                        <span class="badge"
-                              style="background-color:${status.cor};color:white;">
-                            ${status.descstatus}
-                        </span>
-                        <span class="badge bg-secondary">
-                            ${tarefasDaColuna.length}
-                        </span>
-                    </div>
-                    <div class="kanban-body"
-                         data-status="${status.idstatus}">
-            `;
-           // AGRUPA POR SPRINT + ESTÓRIA
+
+            // AGRUPA POR SPRINT + ESTÓRIA
             const grupos = new Map();
-            tarefasDaColuna.forEach(tarefa => {
+
+            tarefas.forEach(tarefa => {
+
                 const chave = `${tarefa.idsprint}_${tarefa.idestoria}`;
-                    if (!grupos.has(chave)) {
-                        grupos.set(chave, {
-                            idsprint: tarefa.idsprint,
-                            descsprint: tarefa.descsprint,
-                            idestoria: tarefa.idestoria,
-                            descestoria: tarefa.descestoria,
-                            tarefas: []
-                        });
-                    }
 
-                    grupos.get(chave).tarefas.push(tarefa);
-                });
+                if (!grupos.has(chave)) {
 
-                // MONTA OS GRUPOS
-                grupos.forEach(grupo => {
-                    html += `<div class="card shadow-sm mb-3">
-
-                        <div class="card-header bg-light">
-
-                            <span class="badge bg-secondary mb-2">
-                                ${grupo.idsprint} - ${grupo.descsprint}
-                            </span>
-
-                            <div class="fw-bold mb-2">
-                                #${grupo.idestoria} - ${grupo.descestoria}
-                            </div>
-
-                            <select
-                                class="form-select form-select-sm combo-status-estoria"
-                                data-idestoria="${grupo.idestoria}"
-                                onchange="mudarStatusEstoria(${grupo.idestoria}, this.value)">
-                            </select>
-
-                        </div>
-
-                        <div class="card-body p-2">
-                `;
-
-                    grupo.tarefas.forEach(tarefa => {
-                        html += montarCardTarefa(tarefa);
+                    grupos.set(chave, {
+                        idsprint: tarefa.idsprint,
+                        descsprint: tarefa.descsprint,
+                        idestoria: tarefa.idestoria,
+                        descestoria: tarefa.descestoria,
+                        tarefas: []
                     });
 
-                    html += `
-                        </div>
-                    </div>
-                `;
-                });
+                }
 
-                html += `</div></div>`;
+                grupos.get(chave).tarefas.push(tarefa);
+
             });
 
-            html += `</div>`;
+            // INICIA O QUADRO
+            let html = `
+            <div class="kanban-scroll">
+                <div class="kanban-grid"
+                     style="grid-template-columns: 200px repeat(${statusTarefa.length}, minmax(0, 1fr));">
+        `;
+
+            // CABEÇALHO DA ESTÓRIA
+            html += `
+            <div class="kanban-header-estoria">
+                ESTÓRIAS
+            </div>
+        `;
+
+            // CABEÇALHOS DOS STATUS
+            statusTarefa.forEach(status => {
+
+                const quantidade = tarefas.filter(
+                    tarefa => Number(tarefa.idstatus) ===
+                        Number(status.idstatus)
+                ).length;
+
+                html += `
+                <div class="kanban-header"
+                     style="border-top:4px solid ${status.cor}">
+
+                    <span class="badge"
+                          style="background-color:${status.cor};color:white;">
+                        ${status.descstatus}
+                    </span>
+
+                    <span class="badge bg-secondary">
+                        ${quantidade}
+                    </span>
+
+                </div>
+            `;
+
+            });
+
+            // MONTA UMA LINHA PARA CADA ESTÓRIA
+            grupos.forEach(grupo => {
+
+                // PRIMEIRA COLUNA: ESTÓRIA
+                html += `
+                <div class="kanban-estoria">
+
+                    <span class="badge bg-secondary mb-2">
+                        ${grupo.idsprint} - ${grupo.descsprint}
+                    </span>
+
+                    <div class="fw-bold mb-2">
+                        #${grupo.idestoria} - ${grupo.descestoria}
+                    </div>
+
+                    <div class="text-muted small mb-2">
+                        ${grupo.tarefas.length} tarefa(s)
+                    </div>
+
+                    <select
+                        class="form-select form-select-sm combo-status-estoria"
+                        data-idestoria="${grupo.idestoria}"
+                        onchange="mudarStatusEstoria(${grupo.idestoria}, this.value)">
+                    </select>
+
+                </div>
+            `;
+
+                // DEMAIS COLUNAS: STATUS DAS TAREFAS
+                statusTarefa.forEach(status => {
+
+                    const tarefasDaColuna = grupo.tarefas.filter(
+                        tarefa => Number(tarefa.idstatus) ===
+                            Number(status.idstatus)
+                    );
+
+                    html += `
+                    <div class="kanban-celula"
+                         data-status="${status.idstatus}"
+                         data-idestoria="${grupo.idestoria}"
+                         data-idsprint="${grupo.idsprint}">
+                `;
+
+                    tarefasDaColuna.forEach(tarefa => {
+
+                        html += montarCardTarefa(tarefa);
+
+                    });
+
+                    html += `</div>`;
+
+                });
+
+            });
+
+            html += `</div></div>`;
 
             container.innerHTML = html;
 
             // CARREGA COMBOS DAS TAREFAS
             for (const tarefa of tarefas) {
-                await carregarGestor(document.getElementById(`comboResponsavelTA_${tarefa.idtarefa}`),tarefa.idresponsavel);
-                await carregarStatus(tarefa.idstatus,TIPO_ENTIDADE.TAREFA, document.getElementById(`comboStatusTA_${tarefa.idtarefa}`));
+
+                const comboResponsavel = document.getElementById(
+                    `comboResponsavelTA_${tarefa.idtarefa}`
+                );
+
+                const comboStatus = document.getElementById(
+                    `comboStatusTA_${tarefa.idtarefa}`
+                );
+
+                if (comboResponsavel) {
+
+                    await carregarGestor(
+                        comboResponsavel,
+                        tarefa.idresponsavel
+                    );
+
+                }
+
+                if (comboStatus) {
+
+                    await carregarStatus(
+                        tarefa.idstatus,
+                        TIPO_ENTIDADE.TAREFA,
+                        comboStatus
+                    );
+
+                }
+
             }
 
             // CARREGA COMBOS DAS ESTÓRIAS
-            const combosEstorias = container.querySelectorAll(".combo-status-estoria");
+            const combosEstorias = container.querySelectorAll(
+                ".combo-status-estoria"
+            );
+
             const statusEstorias = new Map();
+
             for (const combo of combosEstorias) {
+
                 const idEstoria = Number(combo.dataset.idestoria);
+
                 if (!statusEstorias.has(idEstoria)) {
-                    const response = await fetch(`${API_ESTORIA}/${idEstoria}`);
+
+                    const response = await fetch(
+                        `${API_ESTORIA}/${idEstoria}`
+                    );
+
                     if (!response.ok) {
-                        throw new Error("Erro ao carregar Estória. "+response.status);
+                        throw new Error(
+                            "Erro ao carregar Estória. " + response.status
+                        );
                     }
-                    statusEstorias.set(idEstoria, await response.json());
+
+                    statusEstorias.set(
+                        idEstoria,
+                        await response.json()
+                    );
+
                 }
+
                 const estoria = statusEstorias.get(idEstoria);
-                await carregarStatus(estoria.status.idstatus, TIPO_ENTIDADE.ESTORIA, combo);
+
+                await carregarStatus(
+                    estoria.status.idstatus,
+                    TIPO_ENTIDADE.ESTORIA,
+                    combo
+                );
+
             }
 
         } catch (error) {
-            mostrarMensagemNaTela("resultado",error.message,"error");
+
+            mostrarMensagemNaTela(
+                "resultado",
+                error.message,
+                "error"
+            );
+
         }
+
     }
     async function mudarStatusEstoria(idEstoria, idStatus) {
         if ((!idStatus) || (!idEstoria)) {
