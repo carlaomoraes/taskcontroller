@@ -496,7 +496,7 @@
             await listarAusenciasSprint(idSprint);
             await montarKAMBAM(idSprint);
             await carregarIndicadores(idSprint);
-            await montaRoadmap(idSprint);
+            await montarRoadmap(idSprint);
         }
     }
     async function listarAusenciasSprint(idSprint){
@@ -582,7 +582,7 @@
         });
     }
 
-    async function montaRoadmap(idSprint) {
+    async function montarRoadmap(idSprint) {
         const nomesDias = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
         const url = `${API_SPRINT}/DTO/${idSprint}`;
         const response = await fetch(url);
