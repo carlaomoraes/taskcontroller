@@ -168,28 +168,6 @@
     document.addEventListener('DOMContentLoaded', () => {
         carregarEmpreendimento();
     });
-    function transformarToSexagesimal(segundos) {
-
-        const sinal = segundos < 0 ? "-" : "";
-
-        segundos = Math.abs(segundos);
-
-        const h = Math.floor(segundos / 3600);
-        const m = Math.floor((segundos % 3600) / 60);
-        const s = segundos % 60;
-
-        return sinal +
-            String(h).padStart(2, "0") + ":" +
-            String(m).padStart(2, "0") + ":" +
-            String(s).padStart(2, "0");
-    }
-    function formatarMoeda(valor) {
-        return Number(valor ?? 0).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-    }
-
 
     function filtrarRelatorio() {
         // Chame aqui o endpoint que monta o relatório em #resultadoRelatorio

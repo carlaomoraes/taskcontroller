@@ -773,23 +773,12 @@
                             Number(status.idstatus)
                     );
 
-                    html += `
-                    <div class="kanban-celula"
-                         data-status="${status.idstatus}"
-                         data-idestoria="${grupo.idestoria}"
-                         data-idsprint="${grupo.idsprint}">
-                `;
-
+                    html += `<div class="kanban-celula" data-status="${status.idstatus}"  data-idestoria="${grupo.idestoria}" data-idsprint="${grupo.idsprint}">`;
                     tarefasDaColuna.forEach(tarefa => {
-
                         html += montarCardTarefa(tarefa);
-
                     });
-
                     html += `</div>`;
-
                 });
-
             });
 
             html += `</div></div>`;
@@ -1277,38 +1266,153 @@
     }
 
     function montarCardTarefa(tarefa) {
-        let html = ``;
+
         try {
-            html += `<div class="kanban-coluna">`;
-            html += `<div class="kanban-header">`;
-            html += `<div class="kanban-body">`;
-            html += `<select id="comboStatusTA_${tarefa.idtarefa}" onload="carregarStatus(${tarefa.idtarefa}, ${tarefa.idstatus})" onchange="mudarStatus(${tarefa.idtarefa},document.getElementById('comboStatusTA_${tarefa.idtarefa}').value)"">`;
-            html += `<option value="">-- Mover para --</option>`;
-            html += `</select><br>`;
-            html += tarefa.idtarefa + ` - ` + tarefa.desctarefa;
-            html += `<div class="small mt-1">`;
-            html += `<i class="bi bi-person-check"></i>`;
-            html += `${tarefa.nomecriador}`;
-            html += `</div>`;
-            html += `<div class="small mt-1">`;
-            html += `<i class="bi bi-person-check"></i>`;
-            html += `<select id="comboResponsavelTA_${tarefa.idtarefa}" onchange="alterarResponsavelTarefa(${tarefa.idtarefa},this.value)">`;
-            html += `<option value="">-- Selecione o responsável --</option>`;
-            html += `</select>`;
-            html += `</div>`;
-            html += `<div class="small mt-1">`;
-            html += `⏱ Horas Estimadas: ` + formatarHora(tarefa.horas_estimadas) + '<br>';
-            html += `⏱ Horas Realizadas: ` + formatarHora(tarefa.horas_realizadas) + '<br>';
-            html += `<button type="button" class="btn btn-sm p-0 ms-1" onclick="abrirTempoGasto(${tarefa.idtarefa})" title="Registrar horas"><i class="bi bi-plus-circle"></i> </button>`;
-            html += `</div>`;
-            html += `</div>`;
-            html += `</div>`;
-            html += `</div>`;
-            return html;
+
+            const estimadas = Number(tarefa.horas_estimadas) || 0;
+            const realizadas = Number(tarefa.horas_realizadas) || 0;
+
+            const percentual = estimadas > 0
+                ? (realizadas / estimadas) * 100
+                : 0;
+
+            const largura = Math.min(percentual, 100);
+
+            const excedido = realizadas > estimadas;
+
+            const cor = excedido ? "#dc3545" : "#198754";
+
+            return `
+            <div class="kanban-card">
+
+                <!-- IDENTIFICAÇÃO -->
+                <div class="tarefa-identificacao">
+                    TAREFA #${tarefa.idtarefa}
+                </div>
+
+                <div class="tarefa-titulo">
+                    ${tarefa.desctarefa}
+                </div>
+
+                <!-- CRIADOR -->
+                <div class="tarefa-criador">
+                    <i class="bi bi-person-check"></i>
+                    Criador: ${tarefa.nomecriador ?? ""}
+                </div>
+
+                <!-- RESPONSÁVEL -->
+                <div class="mt-2">
+
+                    <label class="tarefa-label">
+                        Responsável
+                    </label>
+
+                    <select
+                        class="form-select form-select-sm"
+                        id="comboResponsavelTA_${tarefa.idtarefa}"
+                        onchange="alterarResponsavelTarefa(
+                            ${tarefa.idtarefa}, this.value)">
+
+                        <option value="">
+                            Selecione...
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <hr class="my-2">
+
+                <!-- HORAS -->
+                <div class="tarefa-horas">
+
+                    <div>
+                        <span>Estimadas</span>
+                        <strong>
+                            ${formatarHora(estimadas)}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Realizadas</span>
+                        <strong style="color:${cor}">
+                            ${formatarHora(realizadas)}
+                        </strong>
+                    </div>
+
+                </div>
+
+                <!-- CONSUMO DE HORAS -->
+                <div class="tarefa-barra">
+
+                    <div class="tarefa-barra-preenchimento"
+                         style="width:${largura}%;
+                                background-color:${cor};">
+                    </div>
+
+                </div>
+
+                <div class="tarefa-consumo">
+
+                    <span>Consumo de horas</span>
+
+                    <strong style="color:${cor}">
+                        ${estimadas > 0
+                ? percentual.toFixed(1) + "%"
+                : "Sem estimativa"}
+                    </strong>
+
+                </div>
+
+                ${excedido ? `
+                    <div class="text-danger small mt-1">
+                        Excedido:
+                        ${formatarHora(realizadas - estimadas)}
+                    </div>
+                ` : ""}
+
+                <!-- APONTAMENTO -->
+                <button
+                    type="button"
+                    class="btn btn-sm text-success p-0 mt-2"
+                    onclick="abrirTempoGasto(${tarefa.idtarefa})"
+                    title="Registrar horas">
+
+                    <i class="bi bi-plus-circle"></i>
+                    Registrar horas
+
+                </button>
+
+                <hr class="my-2">
+
+                <!-- ALTERAÇÃO DE STATUS -->
+                <select
+                    class="form-select form-select-sm"
+                    id="comboStatusTA_${tarefa.idtarefa}"
+                    onchange="mudarStatus(
+                        ${tarefa.idtarefa}, this.value)">
+
+                    <option value="">
+                        -- Mover para --
+                    </option>
+
+                </select>
+
+            </div>
+        `;
+
         } catch (error) {
-            mostrarMensagemNaTela("resultado", MSG.erroCarregar("ESTÓRIAS/TAREFAS"), "error");
+
+            mostrarMensagemNaTela(
+                "resultado",
+                MSG.erroCarregar("ESTÓRIAS/TAREFAS"),
+                "error"
+            );
+
+            return "";
         }
     }
+
     async function carregarPlanejamentoFuturo(idEmpreendimento) {
         const container = document.getElementById("planejamentoFuturo");
         container.innerHTML = "";

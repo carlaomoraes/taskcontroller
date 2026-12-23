@@ -49,8 +49,8 @@
         </div>
 
         <div class="btn-group" data-toggle="buttons-radio">
-            <button type="button" class="btn btn-salvar"  onclick="salvarTipoPapel()">Salvar</button>
-            <button type="button" class="btn btn-listar" onclick="listarTipoPapel()">Listar</button>
+            <button type="button" class="btn btn-salvar"  onclick="salvarPapel()">Salvar</button>
+            <button type="button" class="btn btn-listar" onclick="listarPapel()">Listar</button>
             <button type="button" class="btn btn-voltar" onclick="history.back()">Voltar</button>
         </div>
         <div id="resultado"></div>
@@ -60,14 +60,8 @@
 <script>
     //--------------------- MANIPULAÇÃO DOS DADOS
     const API_PAPEL = 'http://localhost:8080/papel';
-    const formatarMoeda = (valor) => {
-        return new Intl.NumberFormat('pt-BR', {
-            style: 'currency',
-            currency: 'BRL'
-        }).format(valor);
-    };
 
-    async function salvarTipoPapel() {
+    async function salvarPapel() {
         const idpapel = Number(document.getElementById("idPapel").value);
         const descpapel = document.getElementById('descpapel').value;
         const valorhora = document.getElementById('valorhora').value;
@@ -81,9 +75,6 @@
             tipopapel: tipopapel,
             ativo: ativo || false
         };
-
-        console.log(TipoPapel);
-
         try {
 
             const response = await fetch(`${API_PAPEL}/salvar`, {
@@ -103,7 +94,7 @@
             mostrarMensagemNaTela("resultado",MSG.salvo("PAPEL"),"success");
             setTimeout(() => {
                 limparFormulario();
-                listarTipoPapel();
+                listarPapel();
             }, 1000);
 
         } catch (error) {
@@ -139,7 +130,7 @@
             mostrarMensagemNaTela("resultado", MSG.erroCarregar("PAPEL"), "error");
         }
     }
-    async function listarTipoPapel() {
+    async function listarPapel() {
         try {
             const response = await fetch(`${API_PAPEL}/listar`);
             const data = await response.json();

@@ -257,3 +257,101 @@
     min-height: 0;
     height: auto;
 }
+/* =========================================================
+   CARD DA TAREFA
+   ========================================================= */
+
+.kanban-celula .kanban-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+
+    background-color: #fff;
+
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+
+    padding: 10px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+
+    cursor: default;
+}
+
+.tarefa-identificacao {
+    font-size: 10px;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.tarefa-titulo {
+    font-size: 13px;
+    font-weight: 600;
+    color: #212529;
+
+    margin-top: 4px;
+
+    overflow-wrap: anywhere;
+}
+
+.tarefa-criador {
+    font-size: 11px;
+    color: #6c757d;
+    margin-top: 6px;
+}
+
+.tarefa-label {
+    font-size: 11px;
+    color: #6c757d;
+    margin-bottom: 3px;
+}
+
+.tarefa-horas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.tarefa-horas span {
+    display: block;
+    font-size: 10px;
+    color: #6c757d;
+}
+
+.tarefa-horas strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tarefa-barra {
+    height: 6px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.tarefa-barra-preenchimento {
+    height: 100%;
+    border-radius: 4px;
+    transition: width .3s;
+}
+
+.tarefa-consumo {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+
+    font-size: 10px;
+    color: #6c757d;
+
+    margin-top: 4px;
+}
+
+.kanban-card:hover {
+    transform: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .10);
+}
