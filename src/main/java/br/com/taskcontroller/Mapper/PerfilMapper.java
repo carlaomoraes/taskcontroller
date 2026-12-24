@@ -2,7 +2,6 @@ package br.com.taskcontroller.Mapper;
 
 import br.com.taskcontroller.DTO.PerfilAcesso.PerfilRequestDTO;
 import br.com.taskcontroller.DTO.PerfilAcesso.PerfilResponseDTO;
-import br.com.taskcontroller.Modelo.PerfilAcesso;
 
 public class PerfilMapper {
 

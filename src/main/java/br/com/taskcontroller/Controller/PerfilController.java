@@ -3,11 +3,11 @@ package br.com.taskcontroller.Controller;
 
 import br.com.taskcontroller.DTO.PerfilAcesso.PerfilRequestDTO;
 import br.com.taskcontroller.Mapper.PerfilMapper;
-import br.com.taskcontroller.Modelo.PerfilAcesso;
+import br.com.taskcontroller.Modelo.Perfil;
 import br.com.taskcontroller.Record.Perfil.PerfilComboDTO;
 import br.com.taskcontroller.Record.Perfil.PerfilListagemDTO;
-import br.com.taskcontroller.Respository.PerfilAcessoRepository;
-import br.com.taskcontroller.Service.PerfilAcessoService;
+import br.com.taskcontroller.Respository.PerfilRepository;
+import br.com.taskcontroller.Service.PerfilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,15 +20,15 @@ import java.util.List;
 public class PerfilController {
 
     @Autowired
-    private PerfilAcessoService service;
+    private PerfilService service;
     @Autowired
-    private PerfilAcessoRepository perfilAcessoRepository;
+    private PerfilRepository papelRepository;
 
     // BUSCAR POR ID
     @GetMapping("/{idPerfil}")
     public ResponseEntity<?> buscarPorId(@PathVariable Long idPerfil) {
         try {
-            PerfilAcesso perfil = service.buscarPorId(idPerfil);
+            Perfil perfil = service.buscarPorId(idPerfil);
             return ResponseEntity.ok().body(perfil);
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Perfil não encontrado");
@@ -44,13 +44,13 @@ public class PerfilController {
     // SALVAR
     @PostMapping("/salvar")
     public ResponseEntity<?> salvar(@RequestBody PerfilRequestDTO dto) {
-        PerfilAcesso perfil = PerfilMapper.toEntity(dto);
+        Perfil perfil = PerfilMapper.toEntity(dto);
         return ResponseEntity.ok().body(service.salvar(perfil));
     }
 
     // LISTAR
     @GetMapping("/listar")
-    public List<PerfilAcesso> listar() {
+    public List<PerfilListagemDTO> listar() {
         return service.listar();
     }
 
@@ -68,3 +68,4 @@ public class PerfilController {
     }
 
 }
+
