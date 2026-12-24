@@ -34,13 +34,6 @@ public class PerfilController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Perfil não encontrado");
         }
     }
-
-    // BUSCAR POR ID
-    @GetMapping("/DTO/{idPerfil}")
-    public PerfilListagemDTO buscarID(@PathVariable Long idPerfil) {
-        return service.buscaPorIDDTO(idPerfil);
-    }
-
     // SALVAR
     @PostMapping("/salvar")
     public ResponseEntity<?> salvar(@RequestBody PerfilRequestDTO dto) {
@@ -50,7 +43,8 @@ public class PerfilController {
 
     // LISTAR
     @GetMapping("/listar")
-    public List<PerfilListagemDTO> listar() {
+    public List<Perfil> listar() {
+
         return service.listar();
     }
 
@@ -64,7 +58,7 @@ public class PerfilController {
     // LISTAR
     @GetMapping("/montacomboPerfil")
     public List<PerfilComboDTO> mostrarComboPerfil() {
-        return service.montaComboPerfil();
+        return service.mostrarComboPerfil();
     }
 
 }
