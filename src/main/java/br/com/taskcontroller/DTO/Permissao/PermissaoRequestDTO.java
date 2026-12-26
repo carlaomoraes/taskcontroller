@@ -4,7 +4,7 @@ public class PermissaoRequestDTO {
     private Long idpermissao;
     private String codigo_permissao;
     private String desc_permissao;
-    private String modulo;
+    private Long idmodulo;
     private boolean ativo;
 
     public Long getIdpermissao() {
@@ -31,12 +31,12 @@ public class PermissaoRequestDTO {
         this.desc_permissao = desc_permissao;
     }
 
-    public String getModulo() {
-        return modulo;
+    public Long getIdmodulo() {
+        return idmodulo;
     }
 
-    public void setModulo(String modulo) {
-        this.modulo = modulo;
+    public void setIdmodulo(Long idmodulo) {
+        this.idmodulo = idmodulo;
     }
 
     public boolean isAtivo() {

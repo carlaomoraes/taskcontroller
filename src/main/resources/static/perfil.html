@@ -24,7 +24,8 @@
     <h1>Perfil- TaskController 1.0</h1>
     <div id="TipoPerfil" >
         <input type="number" onblur="buscarPorLinha(document.getElementById('idPerfil').value)" name="idPerfil" id="idPerfil" placeholder="ID do perfil (Deixe vazio para novo)">
-        <input type="text" id="descperfil" placeholder="Descrição do perfil" oninput="converterMaiusculo(this)">
+        <label for="descperfil">Descrição</label>
+        <input type="text" id="descperfil" oninput="converterMaiusculo(this)">
         <label class="checkbox-group">
             <input type="checkbox" id="ativo" value="1"> Perfil Ativo
         </label>

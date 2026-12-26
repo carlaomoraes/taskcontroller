@@ -24,9 +24,14 @@
     <h1>Permissão - TaskController 1.0</h1>
     <div id="TipoPermissao" >
         <input type="number" onblur="buscarPorLinha(document.getElementById('idPermissao').value)" name="idPermissao" id="idPermissao" placeholder="ID do permissao (Deixe vazio para novo)">
-        <input type="text" id="descpermissao" placeholder="Descrição da permissão" oninput="converterMaiusculo(this)">
-        <input type="text" id="codigopermissao" placeholder="Código da permissão" oninput="converterMaiusculo(this)">
-        <input type="text" id="modulo" placeholder="Módulo" oninput="converterMaiusculo(this)">
+        <label for="descpermissao">Descrição</label>
+        <input type="text" id="descpermissao" oninput="converterMaiusculo(this)">
+        <label for="codigopermissao">Código</label>
+        <input type="text" id="codigopermissao" oninput="converterMaiusculo(this)">
+        <label>Módulo</label>
+            <select id="comboModulo">
+                <option value="">-- Selecione o módulo --</option>
+            </select>
         <label class="checkbox-group">
             <input type="checkbox" id="ativo" value="1"> Permissão Ativa
         </label>
@@ -43,19 +48,39 @@
 <script>
     //--------------------- MANIPULAÇÃO DOS DADOS
     const API_PERMISSAO = 'http://localhost:8080/permissao';
+    const API_MODULO = 'http://localhost:8080/modulo';
+
+    async function carregarModulo() {
+        const comboModulo = document.getElementById("comboModulo");
+        try {
+            const resposta = await fetch(`${API_MODULO}/montacombo`);
+            const modulos = await resposta.json();
+            modulos.forEach(modulo => {
+                const opcao = document.createElement('option');
+                opcao.value = modulo.idmodulo;
+                opcao.textContent = modulo.descmodulo;
+                comboModulo.appendChild(opcao);
+            });
+        } catch (error) {
+            mostrarMensagemNaTela("resultado_epico", MSG.erroCarregar("PRIORIDADES"), "error");
+        }
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+        await carregarModulo();
+    });
 
     async function salvarPermissao() {
         const idpermissao = Number(document.getElementById("idPermissao").value);
         const desc_permissao = document.getElementById('descpermissao').value;
         const codigo_permissao = document.getElementById('codigopermissao').value;
         const ativo = document.getElementById('ativo').checked;
-        const modulo = document.getElementById('modulo').value;
+        const idmodulo = document.getElementById('comboModulo').value;
         const TipoPermissao = {
             idpermissao: idpermissao || null,
             desc_permissao: desc_permissao || null,
             codigo_permissao: codigo_permissao || null,
             ativo: ativo || false,
-            modulo: modulo || null
+            idmodulo: idmodulo || null
         };
         try {
             const response = await fetch(`${API_PERMISSAO}/salvar`, {
@@ -87,7 +112,7 @@
         document.getElementById('descpermissao').value = "";
         document.getElementById('codigopermissao').value = "";
         document.getElementById('ativo').checked = false;
-        document.getElementById('modulo').value = "";
+        document.getElementById('comboModulo').value = "";
 
         mostrarMensagemNaTela("resultado", "", "error");
     }
@@ -103,7 +128,7 @@
             document.getElementById('descpermissao').value = TipoPermissao.desc_permissao;
             document.getElementById('codigopermissao').value = TipoPermissao.codigo_permissao;
             document.getElementById('ativo').checked = TipoPermissao.ativo;
-            document.getElementById('modulo').value = TipoPermissao.modulo;
+            document.getElementById('comboModulo').value = TipoPermissao.modulo.idmodulo;
             mostrarMensagemNaTela("resultado", "Permissão selecionado: " + TipoPermissao.desc_permissao, "success");
         } catch (error) {
             mostrarMensagemNaTela("resultado", MSG.erroCarregar("PERMISSÃO"), "error");
@@ -134,7 +159,7 @@
                                 <td style="border-left:8px">${TipoPermissao.idpermissao}</td>
                                 <td>${TipoPermissao.codigo_permissao}</td>
                                 <td>${TipoPermissao.desc_permissao}</td>
-                                <td>${TipoPermissao.modulo}</td>
+                                <td>${TipoPermissao.descmodulo}</td>
                                 <td>${TipoPermissao.ativo ? '<i class="bi bi-check-circle-fill text-success" title="Sim"></i>' : '<i class="bi bi-x-circle-fill text-danger" title="Não"></i>'}</td>
                             </tr>`;
             });

@@ -4,7 +4,8 @@ public record PermissaoListagemDTO(
         Long idpermissao,
         String codigo_permissao,
         String desc_permissao,
-        String modulo,
+        Long idmodulo,
+        String descmodulo,
         boolean ativo)
 {
 }

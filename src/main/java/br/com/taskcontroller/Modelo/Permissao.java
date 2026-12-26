@@ -15,7 +15,9 @@ public class Permissao {
     private Long idpermissao;
     private String codigo_permissao;
     private String desc_permissao;
-    private String modulo;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idmodulo")
+    private Modulo modulo;
     private boolean ativo;
 
     public Long getIdpermissao() {
@@ -42,11 +44,11 @@ public class Permissao {
         this.desc_permissao = desc_permissao;
     }
 
-    public String getModulo() {
+    public Modulo getModulo() {
         return modulo;
     }
 
-    public void setModulo(String modulo) {
+    public void setModulo(Modulo modulo) {
         this.modulo = modulo;
     }
 

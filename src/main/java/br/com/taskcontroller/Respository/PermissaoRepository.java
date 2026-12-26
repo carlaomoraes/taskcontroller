@@ -28,10 +28,12 @@ public interface PermissaoRepository extends JpaRepository<Permissao, Long> {
            p.idpermissao,
            p.codigo_permissao,
            p.desc_permissao,
-           p.modulo,
+           m.idmodulo,
+           m.descmodulo,
            p.ativo
     )
     from Permissao p
+    JOIN modulo m
     ORDER BY p.idpermissao
 """)
     List<PermissaoListagemDTO> listarPermissao();

@@ -1,8 +1,11 @@
 package br.com.taskcontroller.Controller;
 
+import br.com.taskcontroller.Excecoes.ResourceNotFoundException;
+import br.com.taskcontroller.Modelo.Modulo;
 import br.com.taskcontroller.Modelo.Permissao;
 import br.com.taskcontroller.Mapper.PermissaoMapper;
 import br.com.taskcontroller.Record.Permissao.PermissaoListagemDTO;
+import br.com.taskcontroller.Respository.ModuloRepository;
 import br.com.taskcontroller.Service.PermissaoService;
 import br.com.taskcontroller.Respository.PermissaoRepository;
 import br.com.taskcontroller.DTO.Permissao.PermissaoRequestDTO;
@@ -13,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/permissao")
@@ -22,6 +26,8 @@ public class PermissaoController {
     private PermissaoService service;
     @Autowired
     private PermissaoRepository permissaoRepository;
+    @Autowired
+    private ModuloRepository moduloRepository;
 
     // BUSCAR POR ID
     @GetMapping("/{idPermissao}")
@@ -36,16 +42,24 @@ public class PermissaoController {
     // SALVAR
     @PostMapping("/salvar")
     public ResponseEntity<?> salvar(@RequestBody PermissaoRequestDTO dto) {
+
+        Modulo modulo = moduloRepository.findById(dto.getIdmodulo())
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Módulo não encontrado"));
+
         Permissao permissao;
-        if(dto.getIdpermissao() == null) {
+
+        if (dto.getIdpermissao() == null) {
             permissao = PermissaoMapper.toEntity(dto);
         } else {
             permissao = service.buscarPorId(dto.getIdpermissao());
-            permissao.setDesc_permissao(dto.getDesc_permissao());
-            permissao.setCodigo_permissao(dto.getCodigo_permissao());
-            permissao.setModulo(dto.getModulo());
-            permissao.setAtivo(dto.isAtivo());
         }
+
+        permissao.setDesc_permissao(dto.getDesc_permissao());
+        permissao.setCodigo_permissao(dto.getCodigo_permissao());
+        permissao.setModulo(modulo);
+        permissao.setAtivo(dto.isAtivo());
+
         return ResponseEntity.ok(service.salvar(permissao));
     }
 
