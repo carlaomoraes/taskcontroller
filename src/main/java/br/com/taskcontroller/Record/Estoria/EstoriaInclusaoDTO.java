@@ -10,7 +10,6 @@ public class EstoriaInclusaoDTO {
     String descestoria;
     Long idcriador;
     Long idresponsavel;
-    Long idstatus;
     boolean bloqueada;
     Blob resumo;
     LocalDate data_inicio;
@@ -63,14 +62,6 @@ public class EstoriaInclusaoDTO {
 
     public void setIdresponsavel(Long idresponsavel) {
         this.idresponsavel = idresponsavel;
-    }
-
-    public Long getIdstatus() {
-        return idstatus;
-    }
-
-    public void setIdstatus(Long idstatus) {
-        this.idstatus = idstatus;
     }
 
     public boolean isBloqueada() {

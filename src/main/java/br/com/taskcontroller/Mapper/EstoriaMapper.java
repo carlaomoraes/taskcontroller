@@ -19,9 +19,6 @@ public class EstoriaMapper {
         Usuario responsavel = new Usuario();
         responsavel.setIdusuario(dto.getIdresponsavel());
         e.setResponsavel(responsavel);
-        StatusEntidades status = new StatusEntidades();
-        status.setIdstatus(dto.getIdstatus());
-        e.setStatus(status);
         e.setBloqueada(dto.isBloqueada());
         e.setResumo(dto.getResumo());
         e.setData_inicio(dto.getData_inicio());
@@ -44,7 +41,6 @@ public class EstoriaMapper {
         dto.setIdepico(e.getEpico().getIdepico());
         dto.setIdcriador(e.getCriador().getIdusuario());
         dto.setIdresponsavel(e.getResponsavel().getIdusuario());
-        dto.setIdstatus(e.getStatus().getIdstatus());
         dto.setBloqueada(e.isBloqueada());
         dto.setResumo(e.getResumo());
         dto.setData_inicio(e.getData_inicio());

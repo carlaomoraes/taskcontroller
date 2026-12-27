@@ -459,15 +459,8 @@
             data_inicio: data_inicio || hoje,
             data_fim: data_fim || hoje,
             resumo: resumo,
-            criador: {
-                idCriador: document.getElementById('comboCriadorES').value || null,
-            },
-            responsavel: {
-                idresponsavel: document.getElementById('comboResponsavelES').value || null,
-            },
-            status: {
-                idstatus: statusAtualEstoria || null,
-            },
+            idcriador: document.getElementById('comboCriadorES').value || null,
+            idresponsavel: document.getElementById('comboResponsavelES').value || null,
             pontos: document.getElementById('combostorypoints').value || 0,
             horas_estimadas: Number(document.getElementById('horas_estimadas').value) || 0.0,
             horas_realizadas: Number(document.getElementById('horas_realizadas').value) || 0.0,

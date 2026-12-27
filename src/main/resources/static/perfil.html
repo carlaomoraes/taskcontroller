@@ -42,8 +42,20 @@
 <script>
     //--------------------- MANIPULAÇÃO DOS DADOS
     const API_PERFIL = 'http://localhost:8080/perfil';
-
+    async function validaEntrada() {
+        if(document.getElementById('descperfil').value === "") {
+            mostrarMensagemNaTela("resultado", "Descrição não pode estar em branco", "warning");
+            setTimeout(() => {
+                limparFormulario();
+            }, 1000);
+            return false;
+        }
+        return true;
+    }
     async function salvarPerfil() {
+        if (! await validaEntrada()) {
+            return;
+        }
         const idperfil_acesso = Number(document.getElementById("idPerfil").value);
         const desc_perfil_acesso = document.getElementById('descperfil').value;
         const ativo = document.getElementById('ativo').checked;

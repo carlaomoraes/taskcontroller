@@ -68,8 +68,33 @@
     document.addEventListener('DOMContentLoaded', async () => {
         await carregarModulo();
     });
+    async function validaEntrada() {
+        if(document.getElementById('descpermissao').value === "") {
+            mostrarMensagemNaTela("resultado", "Descrição não pode estar em branco", "warning");
+            setTimeout(() => {
+                limparFormulario();
+            }, 1000);
+            return false;
+        } else if(document.getElementById('codigopermissao').value === "") {
+            mostrarMensagemNaTela("resultado", "Código não pode estar em branco", "warning");
+            setTimeout(() => {
+                limparFormulario();
+            }, 1000);
+            return false;
+        } else if(document.getElementById('comboModulo').value === "") {
+            mostrarMensagemNaTela("resultado", "Módulo não pode estar em branco", "warning");
+            setTimeout(() => {
+                limparFormulario();
+            }, 1000);
+            return false;
+        }
+        return true;
+    }
 
     async function salvarPermissao() {
+        if (! await validaEntrada()) {
+            return;
+        }
         const idpermissao = Number(document.getElementById("idPermissao").value);
         const desc_permissao = document.getElementById('descpermissao').value;
         const codigo_permissao = document.getElementById('codigopermissao').value;

@@ -69,13 +69,10 @@ public class EstoriaController {
         Epico epico = epicoRepository.findById(dto.getIdepico()).orElseThrow();
         estoria.setEpico(epico);
 
-        StatusEntidades status = statusEntidadesRepository.findById(dto.getIdstatus()).orElseThrow();
-
         Usuario criador = usuarioRepository.findById(dto.getIdcriador()).orElseThrow();
 
         Usuario responsavel = usuarioRepository.findById(dto.getIdresponsavel()).orElseThrow();
 
-        estoria.setStatus(status);
         estoria.setCriador(criador);
         estoria.setResponsavel(responsavel);
         return service.salvar(estoria);
