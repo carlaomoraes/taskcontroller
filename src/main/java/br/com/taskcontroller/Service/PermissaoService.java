@@ -3,9 +3,11 @@ package br.com.taskcontroller.Service;
 import br.com.taskcontroller.Modelo.Permissao;
 import br.com.taskcontroller.Record.Permissao.PermissaoComboDTO;
 import br.com.taskcontroller.Record.Permissao.PermissaoListagemDTO;
+import br.com.taskcontroller.Record.Permissao.PermissaoPapelDTO;
 import br.com.taskcontroller.Respository.PermissaoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -37,6 +39,12 @@ public class PermissaoService {
         return repository.findById(idPermissao).orElseThrow(() -> new RuntimeException("Permissao não encontrado"));
     }
     public List<PermissaoComboDTO> mostrarComboPermissao() {
+
         return repository.mostrarComboPermissao();
     }
+    public List<PermissaoPapelDTO> mostrarPermissaoPapel(Long idPapel) {
+
+        return repository.mostrarPermissaoPapel(idPapel);
+    }
+
 }

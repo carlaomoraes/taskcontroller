@@ -5,6 +5,7 @@ import br.com.taskcontroller.Modelo.Modulo;
 import br.com.taskcontroller.Modelo.Permissao;
 import br.com.taskcontroller.Mapper.PermissaoMapper;
 import br.com.taskcontroller.Record.Permissao.PermissaoListagemDTO;
+import br.com.taskcontroller.Record.Permissao.PermissaoPapelDTO;
 import br.com.taskcontroller.Respository.ModuloRepository;
 import br.com.taskcontroller.Service.PermissaoService;
 import br.com.taskcontroller.Respository.PermissaoRepository;
@@ -36,30 +37,25 @@ public class PermissaoController {
             Permissao permissao = service.buscarPorId(idPermissao);
             return ResponseEntity.ok().body(permissao);
         } catch (RuntimeException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Permissao não encontrado");
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Permissão não encontrada!");
         }
     }
     // SALVAR
     @PostMapping("/salvar")
     public ResponseEntity<?> salvar(@RequestBody PermissaoRequestDTO dto) {
-
         Modulo modulo = moduloRepository.findById(dto.getIdmodulo())
                 .orElseThrow(() -> new ResourceNotFoundException(
-                        "Módulo não encontrado"));
-
+                        "Módulo não encontrado !"));
         Permissao permissao;
-
         if (dto.getIdpermissao() == null) {
             permissao = PermissaoMapper.toEntity(dto);
         } else {
             permissao = service.buscarPorId(dto.getIdpermissao());
         }
-
         permissao.setDesc_permissao(dto.getDesc_permissao());
         permissao.setCodigo_permissao(dto.getCodigo_permissao());
         permissao.setModulo(modulo);
         permissao.setAtivo(dto.isAtivo());
-
         return ResponseEntity.ok(service.salvar(permissao));
     }
 
@@ -73,7 +69,7 @@ public class PermissaoController {
     @DeleteMapping("/excluir/{idPermissao}")
     public ResponseEntity<String> excluir(@PathVariable Long idPermissao) {
         service.excluir(idPermissao);
-        return ResponseEntity.ok().body("Permissao excluído com sucesso");
+        return ResponseEntity.ok().body("Permissão excluída com sucesso");
     }
 
     // LISTAR
@@ -82,5 +78,17 @@ public class PermissaoController {
         return service.mostrarComboPermissao();
     }
 
-}
+    //Buscar permissões concedidas
+    @GetMapping("/papel_permissao/{idPapel}")
+    public List<PermissaoPapelDTO> mostrarPermissaoPapel(@PathVariable Long idPapel) {
+        return service.mostrarPermissaoPapel(idPapel);
+    }
 
+    //Salvar associações
+    @PostMapping("/papel_permissao/salvar")
+    public ResponseEntity<?> salvar_papel(@RequestBody PermissaoRequestDTO dto) {
+        return ResponseEntity.ok().build();
+    }
+
+
+}

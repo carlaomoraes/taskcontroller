@@ -24,7 +24,8 @@
     <h1>Tipo ausências - TaskController 1.0</h1>
     <div id="TipoAusencias" >
         <input type="number" onblur="buscarPorLinha(document.getElementById('idTipoAusencias').value)" name="idTipoAusencias" id="idTipoAusencias" placeholder="ID do tipo de ausência (Deixe vazio para novo)">
-        <input type="text" id="descricao" placeholder="Descrição do tipo de ausência" oninput="converterMaiusculo(this)">
+        <label for="descricao">Descrição do tipo de ausência</label>
+        <input type="text" id="descricao"  oninput="converterMaiusculo(this)">
         <div>
             <label for="cor">Cor de identificação da ausência</label>
             <input type="color" id="cor" value="#2196F3">
@@ -46,7 +47,21 @@
     async function criarTipoAusencias() {
         await limparFormulario();
     }
+    async function validaEntrada() {
+        if(document.getElementById('descricao').value === "") {
+            mostrarMensagemNaTela("resultado", "Descrição não pode estar em branco", "warning");
+            setTimeout(() => {
+                limparFormulario();
+                listarTipoAusencias();
+            }, 1000);
+            return false;
+        }
+        return true;
+    }
     async function salvarTipoAusencias() {
+        if (! await validaEntrada()) {
+            return;
+        }
         const id_tipo_ausencia = document.getElementById("idTipoAusencias").value;
         const desc_tipo_ausencia = document.getElementById('descricao').value;
         const cor_tipo_ausencia = document.getElementById('cor').value;
@@ -67,7 +82,7 @@
             mostrarMensagemNaTela("resultado", MSG.salvo("TIPO DE AUSÊNCIAS"), "success");
             setTimeout(() => {
                 limparFormulario();
-                listarAusencias();
+                listarTipoAusencias();
             }, 1000);
         } catch (error) {
             mostrarMensagemNaTela("resultado", MSG.erroSalvar("TIPO DE AUSÊENCIAS"), "error");
@@ -90,6 +105,7 @@
             document.getElementById("idTipoAusencias").value = TipoAusencias.id_tipo_ausencia;
             document.getElementById('descricao').value = TipoAusencias.desc_tipo_ausencia;
             document.getElementById('cor').value = TipoAusencias.cor_tipo_ausencia;
+            mostrarMensagemNaTela("resultado","Tipo de ausência selecionada: " + TipoAusencias.desc_tipo_ausencia, "success");
         } catch (error) {
             mostrarMensagemNaTela("resultado", MSG.erroCarregar("TIPO DE AUSÊNCIA"), "error");
         }
@@ -132,7 +148,7 @@
             const texto = await response.text();
             setTimeout(() => {
                 limparFormulario();
-                listarAusencias();
+                listarTipoAusencias();
             }, 1000);
         } catch (error) {
             mostrarMensagemNaTela("resultado", MSG.erroExcluir("TIPO DE AUSÊNCIA"), "error");
