@@ -6,6 +6,7 @@ import br.com.taskcontroller.Record.Permissao.PermissaoComboDTO;
 import br.com.taskcontroller.Record.Permissao.PermissaoListagemDTO;
 import br.com.taskcontroller.Record.Permissao.PermissaoPapelDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -55,4 +56,13 @@ public interface PermissaoRepository extends JpaRepository<Permissao, Long> {
 """)
     List<PermissaoPapelDTO> mostrarPermissaoPapel(@Param("idPapel") Long idPapel);
 
+    @Modifying
+    @Query("""
+    DELETE FROM Papel_Permissao pp
+    WHERE pp.papel.idpapel = :idPapel
+      AND pp.permissao.idpermissao IN :idsPermissoes
+""")
+    int removerPermissoes(
+            @Param("idPapel") Long idPapel,
+            @Param("idsPermissoes") List<Long> idsPermissoes);
 }

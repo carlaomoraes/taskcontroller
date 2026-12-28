@@ -1,9 +1,9 @@
 package br.com.taskcontroller.Controller;
 
 import br.com.taskcontroller.Excecoes.ResourceNotFoundException;
-import br.com.taskcontroller.Modelo.Modulo;
-import br.com.taskcontroller.Modelo.Permissao;
+import br.com.taskcontroller.Modelo.*;
 import br.com.taskcontroller.Mapper.PermissaoMapper;
+import br.com.taskcontroller.Record.Permissao.PapelPermissaoRequestDTO;
 import br.com.taskcontroller.Record.Permissao.PermissaoListagemDTO;
 import br.com.taskcontroller.Record.Permissao.PermissaoPapelDTO;
 import br.com.taskcontroller.Respository.ModuloRepository;
@@ -90,5 +90,44 @@ public class PermissaoController {
         return ResponseEntity.ok().build();
     }
 
+    //Buscar permissões disponíveis
+    @GetMapping("/listar_disponiveis/{idPapel}")
+    public List<PermissaoListagemDTO> listarDisponiveis(@PathVariable Long idPapel){
+        return service.listarDisponiveis(idPapel);
+    }
 
+    //Buscar permissões vinculadas
+    @GetMapping("/listar_vinculadas/{idPapel}")
+    public List<PermissaoListagemDTO> listarVinculadas(@PathVariable Long idPapel){
+        return service.listarVinculadas(idPapel);
+    }
+
+    // ADICIONAR PERMISSÕES SELECIONADAS
+    @PostMapping("/adicionar")
+    public ResponseEntity<?> adicionarPermissao(
+            @RequestBody PapelPermissaoRequestDTO dto) {
+
+        int quantidade = service.adicionarPermissoes(dto);
+
+        if (quantidade == -1) {
+            return ResponseEntity.badRequest().body("Nenhuma permissão selecionada.");
+        }
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(quantidade);
+    }
+
+    // REMOVER PERMISSÕES SELECIONADAS
+    @DeleteMapping("/remover")
+    public ResponseEntity<?> removerPermissao(
+            @RequestBody PapelPermissaoRequestDTO dto) {
+
+        int quantidade = service.removerPermissoes(dto);
+
+        if (quantidade == -1) {
+            return ResponseEntity.badRequest().body("Nenhuma permissão selecionada.");
+        }
+
+        return ResponseEntity.ok(quantidade);
+    }
 }

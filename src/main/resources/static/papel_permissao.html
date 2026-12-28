@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - TaskController 1.0</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CSS específico da tela -->
+    <link rel="stylesheet" href="css/pages/perfil.css">
+    <link rel="stylesheet" href="css/pages/funcoes.css">
+</head>
+<body>
+<script src="js/funcoes.js"></script>
+<script src="js/mensagens.js"></script>
+<div class="container">
+    <h1>Papel x Permissão- TaskController 1.0</h1>
+    <div id="TipoPerfil" >
+        <div class="input-group">
+            <span class="input-group-text">
+                <i class="bi bi-buildings"></i>
+            </span>
+            <select class="form-select" id="comboPapel">
+                <option value="">Selecione o papel do usuário...</option>
+            </select>
+        </div>
+        <div class="membros-container">
+            <div class="membros-coluna">
+                <h2>Permissões disponíveis</h2>
+                <div id="permissoesDisponiveis" class="membros-lista-custom"></div>
+            </div>
+
+            <div class="membros-acoes">
+                <button type="button" class="btn btn-add" onclick="movimentarPermissoes('adicionar')">
+                    Adicionar <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button type="button" class="btn btn-remove" onclick="movimentarPermissoes('remover')">
+                    <i class="fa-solid fa-arrow-left"></i> Remover
+                </button>
+            </div>
+
+            <div class="membros-coluna">
+                <h2>Permissões vinculadas</h2>
+                <div id="permissoesVinculadas" class="membros-lista-custom"></div>
+            </div>
+        </div>
+        <div id="resultado"></div>
+        <div class="btn-group" data-toggle="buttons-radio">
+            <button type="button" class="btn btn-voltar" onclick="history.back()">Voltar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    //--------------------- MANIPULAÇÃO DOS DADOS
+    const API_PAPEL = 'http://localhost:8080/papel';
+    const API_PERMISSAO = 'http://localhost:8080/permissao';
+    const API_MODULO = 'http://localhost:8080/modulo';
+
+    async function carregarPapel() {
+        const comboPapel = document.getElementById("comboPapel");
+        try {
+            const resposta = await fetch(`${API_PAPEL}/montacomboPapel`);
+            const papel = await resposta.json();
+            papel.forEach(u => {
+                // Cria opção para o combo papel
+                const opt1 = document.createElement('option');
+                opt1.value = u.idpapel;
+                opt1.textContent = u.descpapel;
+                comboPapel.appendChild(opt1);
+            });
+        } catch (error) {
+            mostrarMensagemNaTela("resultado", MSG.erroCarregar("PAPEL"), "error");
+        }
+    }
+    // Inicializa os seletores assim que o HTML carregar completamente
+    document.addEventListener('DOMContentLoaded', () => {
+        carregarPapel();
+    });
+
+    // 2. Attach the 'change' event listener
+    comboPapel.addEventListener('change', (event) => {
+        // Get the selected option's value
+        const selectedValue = event.target.value;
+        carregarPermissoes(selectedValue);
+    });
+
+
+    async function carregarPermissoes(idPapel) {
+        try {
+            const [disponiveis, vinculadas] = await Promise.all([
+                fetch(`${API_PERMISSAO}/listar_disponiveis/${idPapel}`),
+                fetch(`${API_PERMISSAO}/listar_vinculadas/${idPapel}`)
+            ]);
+
+            if (!disponiveis.ok || !vinculadas.ok) {
+                throw new Error("Erro ao carregar permissões");
+            }
+
+            montarPermissoes(
+                await disponiveis.json(),
+                "permissoesDisponiveis"
+            );
+
+            montarPermissoes(
+                await vinculadas.json(),
+                "permissoesVinculadas"
+            );
+
+        } catch (error) {
+            console.error(error);
+        }
+
+    }
+    function montarPermissoes(dados, idContainer) {
+
+        const container = document.getElementById(idContainer);
+
+        container.innerHTML = "";
+
+        dados.forEach(permissao => {
+
+            const div = document.createElement("div");
+
+            div.className = "permissao-item d-flex align-items-center gap-3 p-3 border-bottom";
+
+            div.dataset.id = permissao.idpermissao;
+
+            div.innerHTML = `
+            <i class="bi bi-shield-check fs-4 text-secondary"></i>
+
+            <div>
+                <strong class="text-primary"></strong>
+                <br>
+                <small class="text-muted"></small>
+            </div>
+        `;
+
+            div.querySelector("strong").textContent =
+                permissao.desc_permissao;
+
+            div.querySelector("small").textContent =
+                permissao.descmodulo;
+
+            div.onclick = function () {
+                div.classList.toggle("selecionado");
+                div.classList.toggle("bg-primary-subtle");
+            };
+
+            container.appendChild(div);
+        });
+    }
+
+    function obterSelecionadas(idContainer) {
+
+        const itens = document.querySelectorAll(
+            `#${idContainer} .permissao-item.selecionado`
+        );
+
+        return Array.from(itens).map(
+            item => Number(item.dataset.id)
+        );
+    }
+    async function movimentarPermissoes(operacao) {
+        const idPapel = Number(document.getElementById("comboPapel").value);
+
+        if (!idPapel) {
+            alert("Selecione um papel.");
+            return;
+        }
+
+        // Identificar a operação
+        const adicionar = operacao === "adicionar";
+
+        // Identificar a lista de origem
+        const idContainer = adicionar
+            ? "permissoesDisponiveis"
+            : "permissoesVinculadas";
+
+        // Obter as permissões selecionadas
+        const permissoes = obterSelecionadas(idContainer);
+
+        if (permissoes.length === 0) {
+            mostrarMensagemNaTela("resultado","Selecione pelo menos uma permissão.","warnning");
+            return;
+        }
+
+        // Montar o JSON
+        const dados = {
+            idpapel: idPapel,
+            permissoes: permissoes
+        };
+
+        try {
+            const response = await fetch(`${API_PERMISSAO}/${operacao}`,{
+                    method: adicionar ? "POST" : "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(dados)
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(await response.text());
+            }
+
+            const quantidade = await response.json();
+
+            const mensagem = adicionar ? `${quantidade} permissão(ões) adicionada(s).` : `${quantidade} permissão(ões) removida(s).`;
+
+            mostrarMensagemNaTela("resultado",mensagem,"success");
+
+            // Recarregar as duas listas
+            await carregarPermissoes(idPapel);
+
+        } catch (error) {
+            console.error(error);
+            mostrarMensagemNaTela("resultado",error.toString(),"success");
+
+        }
+    }
+</script>
+</body>
+</html>

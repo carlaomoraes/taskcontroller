@@ -20,25 +20,98 @@
 <body>
 <script src="js/funcoes.js"></script>
 <script src="js/mensagens.js"></script>
-<div class="container">
-    <h1>Perfil- TaskController 1.0</h1>
-    <div id="TipoPerfil" >
-        <input type="number" onblur="buscarPorLinha(document.getElementById('idPerfil').value)" name="idPerfil" id="idPerfil" placeholder="ID do perfil (Deixe vazio para novo)">
-        <label for="descperfil">Descrição</label>
-        <input type="text" id="descperfil" oninput="converterMaiusculo(this)">
-        <label class="checkbox-group">
-            <input type="checkbox" id="ativo" value="1"> Perfil Ativo
-        </label>
-        
-        <div class="btn-group" data-toggle="buttons-radio">
-            <button type="button" class="btn btn-salvar"  onclick="salvarPerfil()">Salvar</button>
-            <button type="button" class="btn btn-listar" onclick="listarPerfil()">Listar</button>
-            <button type="button" class="btn btn-voltar" onclick="history.back()">Voltar</button>
-        </div>
-        <div id="resultado"></div>
-    </div>
-</div>
+<div class="container mt-4">
 
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h5 class="mb-0">
+                <i class="bi bi-shield-lock"></i>
+                Cadastro de Perfil
+            </h5>
+        </div>
+
+        <div class="card-body" id="TipoPerfil">
+
+            <!-- ID -->
+            <div class="mb-3">
+                <label for="idPerfil" class="form-label">
+                    ID
+                </label>
+
+                <input type="number"
+                       class="form-control"
+                       name="idPerfil"
+                       id="idPerfil"
+                       placeholder="Deixe vazio para novo"
+                       onblur="buscarPorLinha(this.value)">
+            </div>
+
+            <!-- DESCRIÇÃO -->
+            <div class="mb-3">
+                <label for="descperfil" class="form-label">
+                    Descrição
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="descperfil"
+                       oninput="converterMaiusculo(this)">
+            </div>
+
+            <!-- ATIVO -->
+            <div class="form-check mb-3">
+
+                <input type="checkbox"
+                       class="form-check-input"
+                       id="ativo"
+                       value="1">
+
+                <label class="form-check-label" for="ativo">
+                    Perfil Ativo
+                </label>
+
+            </div>
+
+            <!-- BOTÕES -->
+            <div class="row g-2">
+
+                <div class="col-md-4">
+                    <button type="button"
+                            class="btn btn-primary w-100"
+                            onclick="salvarPerfil()">
+                        Salvar
+                    </button>
+                </div>
+
+                <div class="col-md-4">
+                    <button type="button"
+                            class="btn btn-success w-100"
+                            onclick="listarPerfil()">
+                        Listar
+                    </button>
+                </div>
+
+                <div class="col-md-4">
+                    <button type="button"
+                            class="btn btn-secondary w-100"
+                            onclick="history.back()">
+                        Voltar
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- RESULTADO -->
+            <div id="resultado"
+                 class="table-responsive mt-4">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 <script>
     //--------------------- MANIPULAÇÃO DOS DADOS
     const API_PERFIL = 'http://localhost:8080/perfil';
