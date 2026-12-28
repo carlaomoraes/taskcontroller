@@ -26,7 +26,7 @@ public record EstoriaConsultaDTO(
         LocalDate data_inicio,
         LocalDate data_fim,
         Boolean bloqueada,
-        Blob resumo,
+        String resumo,
         BigDecimal percentual
 ) {
 }

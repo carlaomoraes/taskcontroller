@@ -34,11 +34,7 @@
                 <label class="form-label">
                     Épico *
                 </label>
-
-                <select id="comboEpico"
-                        class="form-select"
-                        required>
-                </select>
+                <select id="comboEpico" class="form-select" required></select>
             </div>
         </div>
 
@@ -437,86 +433,56 @@
         }
     }
     async function criarEstoria() {
+        const hoje = new Date();
         await limparFormulario("ES");
+        document.getElementById('data_inicialES').value = hoje;
         let ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA);
         await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA);
     }
-    async function salvarEstoria(idEpico) {
+    async function salvarEstoria() {
         const hoje = new Date();
         const descestoria = document.getElementById('descestoria').value;
         const resumo = document.getElementById('resumo_estoria').value;
         const campoBlooqueado = document.getElementById('bloqueada_estoria').checked;
         const data_inicio = document.getElementById('data_inicialES').value || hoje ;
         const data_fim = document.getElementById('data_fim_previstaES').value || hoje ;
-        if((document.getElementById('comboStatusES').value !== "") &&
-            (document.getElementById('comboStatusES').value !== statusAtualEstoria)) {
-            statusAtualEstoria = document.getElementById('comboStatusES').value;
-        }
         const estoria = {
-            idepico: idEpico || null,
-            descEstoria: descestoria || null,
-            bloqueada: campoBlooqueado,
-            data_inicio: data_inicio || hoje,
-            data_fim: data_fim || hoje,
-            resumo: resumo,
-            idcriador: document.getElementById('comboCriadorES').value || null,
-            idresponsavel: document.getElementById('comboResponsavelES').value || null,
-            pontos: document.getElementById('combostorypoints').value || 0,
-            horas_estimadas: Number(document.getElementById('horas_estimadas').value) || 0.0,
-            horas_realizadas: Number(document.getElementById('horas_realizadas').value) || 0.0,
+           idepico: document.getElementById('comboEpico').value || null,
+           descestoria: descestoria || null,
+           bloqueada: campoBlooqueado,
+           data_inicio: data_inicio || hoje,
+           data_fim: data_fim || hoje,
+           resumo: resumo,
+           idcriador: document.getElementById('comboCriadorES').value || null,
+           idresponsavel: document.getElementById('comboResponsavelES').value || null,
+           idstatus: document.getElementById('comboStatusES').value || null,
+           pontos: document.getElementById('combostorypoints').value || 0,
+           horas_estimadas: Number(document.getElementById('horas_estimadas').value) || 0.0,
+           horas_realizadas: Number(document.getElementById('horas_realizadas').value) || 0.0,
         };
-
+        console.log(JSON.stringify(estoria, null, 2));
         try {
             const response = await fetch(`${API_EPICO}/${configuracao.idepico}/adicionarEstoria`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(estoria)
+              method: 'POST',
+              headers: {
+                        'Content-Type': 'application/json'
+                    },
+                   body: JSON.stringify(estoria)
             });
             const data = await response.json();
+
             mostrarMensagemNaTela("resultado_estoria",MSG.salvo("ESTÓRIA"),"success");
-            await alterarResponsavelEstoria(Number(document.getElementById("idestoria").value), Number(sessionStorage.getItem("usuarioIdUsuario")));
-            await mudarStatusEstoria(Number(document.getElementById("idestoria").value),statusAtualEstoria);
             setTimeout(() => {
-                limparFormulario("ES");
-                listarEstoria(document.getElementById('comboEpico').value);
+                    limparFormulario("ES");
+                    listarEstoria(configuracao.idepico);
             }, 1000);
 
         } catch (error) {
-          mostrarMensagemNaTela("resultado_estoria",MSG.erroSalvar("ESTÓRIA"),"error");
+                mostrarMensagemNaTela("resultado_estoria",MSG.erroSalvar("ESTÓRIA"),"error");
         }
     }
-    async function alterarResponsavelEstoria(idEstoria, idUsuario) {
-        if (!idUsuario) return;
-        try {
-            const response = await fetch(`${API_ESTORIA}/${idEstoria}/responsavel/${idUsuario}`,
-                {
-                    method: "PATCH"
-                }
-            );
-            if (!response.ok) {
-                throw new Error("Erro ao alterar responsável.");
-            }
-        } catch (error) {
-            mostrarMensagemNaTela("resultado",error.message, "error");
-        }
-    }
-    async function mudarStatusEstoria(idEstoria,idStatus) {
-        const idUsuario = Number(sessionStorage.getItem("usuarioIdUsuario"));
-        const resposta = await fetch(`${API_ESTORIA}/${idEstoria}/status/${idStatus}`,{
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ idUsuario })
-            }
-        );
 
-        if (!resposta.ok) {
-            throw new Error("Erro ao alterar status da estória");
-        }
-    }
+
     async function listarEstoria(idEpico) {
         const cor = "6c757d";
         if(idEpico == null) {

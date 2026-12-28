@@ -10,8 +10,9 @@ public class EstoriaInclusaoDTO {
     String descestoria;
     Long idcriador;
     Long idresponsavel;
+    Long idstatus;
     boolean bloqueada;
-    Blob resumo;
+    String resumo;
     LocalDate data_inicio;
     LocalDate data_fim;
     int pontos;
@@ -22,7 +23,6 @@ public class EstoriaInclusaoDTO {
     private String tags;
     private String criterios;
     private int ordem;
-    public EstoriaInclusaoDTO() {}
 
     public Long getIdestoria() {
         return idestoria;
@@ -64,6 +64,14 @@ public class EstoriaInclusaoDTO {
         this.idresponsavel = idresponsavel;
     }
 
+    public Long getIdstatus() {
+        return idstatus;
+    }
+
+    public void setIdstatus(Long idstatus) {
+        this.idstatus = idstatus;
+    }
+
     public boolean isBloqueada() {
         return bloqueada;
     }
@@ -72,11 +80,11 @@ public class EstoriaInclusaoDTO {
         this.bloqueada = bloqueada;
     }
 
-    public Blob getResumo() {
+    public String getResumo() {
         return resumo;
     }
 
-    public void setResumo(Blob resumo) {
+    public void setResumo(String resumo) {
         this.resumo = resumo;
     }
 

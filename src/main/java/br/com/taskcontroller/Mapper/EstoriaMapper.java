@@ -8,8 +8,7 @@ public class EstoriaMapper {
 
     public static Estoria toEntity(EstoriaInclusaoDTO dto) {
         Estoria e = new Estoria();
-        e.setIdestoria(dto.getIdestoria());
-        e.setIdestoria(dto.getIdestoria());
+        e.setDescestoria(dto.getDescestoria());
         Epico epico = new Epico();
         epico.setIdepico(dto.getIdepico());
         e.setEpico(epico);
@@ -31,13 +30,16 @@ public class EstoriaMapper {
         empreendimento.setIdempreendimento_equipe(dto.getIdempreendiemnto_equipe());
         e.setTags(dto.getTags());
         e.setCriterios(dto.getCriterios());
+        StatusEntidades statusEntidades = new StatusEntidades();
+        statusEntidades.setIdstatus(dto.getIdstatus());
+        e.setStatus(statusEntidades);
         return e;
     }
 
     public static EstoriaInclusaoDTO toDTO(Estoria e) {
         EstoriaInclusaoDTO dto = new EstoriaInclusaoDTO();
-        dto.setIdestoria(e.getIdestoria());
-        dto.setIdestoria(e.getIdestoria());
+
+
         dto.setIdepico(e.getEpico().getIdepico());
         dto.setIdcriador(e.getCriador().getIdusuario());
         dto.setIdresponsavel(e.getResponsavel().getIdusuario());

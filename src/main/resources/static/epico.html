@@ -625,7 +625,8 @@
     }
     async function criarEstoria() {
         await limparFormulario("ES");
-        await carregarStatus(acharOrdem(TIPO_ENTIDADE.ESTORIA), TIPO_ENTIDADE.ESTORIA);
+        var ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA);
+        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA);
     }
     async function salvarEstoria() {
         const hoje = new Date();
@@ -636,24 +637,19 @@
         const data_fim = document.getElementById('data_fim_previstaES').value || hoje ;
         const estoria = {
             idepico: configuracao.idepico || null,
-            descEstoria: descestoria || null,
+            descestoria: descestoria || null,
             bloqueada: campoBlooqueado,
             data_inicio: data_inicio || hoje,
             data_fim: data_fim || hoje,
             resumo: resumo,
-            criador: {
-                idCriador: document.getElementById('comboCriadorES').value || null,
-            },
-            responsavel: {
-                idresponsavel: document.getElementById('comboResponsavelES').value || null,
-            },
-            status: {
-                idstatus: document.getElementById('comboStatusES').value || null,
-            },
+            idcriador: document.getElementById('comboCriadorES').value || null,
+            idresponsavel: document.getElementById('comboResponsavelES').value || null,
+            idstatus: document.getElementById('comboStatusES').value || null,
             pontos: document.getElementById('combostorypoints').value || 0,
             horas_estimadas: Number(document.getElementById('horas_estimadas').value) || 0.0,
             horas_realizadas: Number(document.getElementById('horas_realizadas').value) || 0.0,
         };
+        console.log(JSON.stringify(estoria, null, 2));
         try {
             const response = await fetch(`${API_EPICO}/${configuracao.idepico}/adicionarEstoria`, {
                 method: 'POST',

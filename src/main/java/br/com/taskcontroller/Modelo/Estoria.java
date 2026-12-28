@@ -42,7 +42,9 @@ public class Estoria {
 
     private boolean bloqueada;
 
-    private Blob resumo;
+    @Lob
+    @Column(name = "resumo", columnDefinition = "LONGTEXT")
+    private String resumo;
 
     @Column(name = "data_inicio")
     private LocalDate data_inicio;
@@ -61,6 +63,7 @@ public class Estoria {
     private String tags;
 
     private String criterios;
+
 
     public Long getIdestoria() {
         return idestoria;
@@ -126,6 +129,14 @@ public class Estoria {
         this.bloqueada = bloqueada;
     }
 
+    public String getResumo() {
+        return resumo;
+    }
+
+    public void setResumo(String resumo) {
+        this.resumo = resumo;
+    }
+
     public LocalDate getData_inicio() {
         return data_inicio;
     }
@@ -189,13 +200,4 @@ public class Estoria {
     public void setCriterios(String criterios) {
         this.criterios = criterios;
     }
-
-    public Blob getResumo() {
-        return resumo;
-    }
-
-    public void setResumo(Blob resumo) {
-        this.resumo = resumo;
-    }
-
 }
