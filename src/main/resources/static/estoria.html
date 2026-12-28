@@ -262,6 +262,13 @@
             mostrarMensagemNaTela("resultado_estoria", "Erro ao carregar gestor: "+error.message,"error");
         }
     }
+    comboEpico.addEventListener('change', (event) => {
+        // Get the selected option's value
+        const selectedValue = event.target.value;
+        configuracao.idepico = selectedValue;
+        listarEstoria(selectedValue);
+    });
+
     async function acharOrdem(ENTIDADE) {
         try {
             const linha = `${API_STATUS}/acharOrigem?idTipoEntidade=${ENTIDADE}`;
@@ -398,7 +405,7 @@
             mostrarMensagemNaTela("resultado_tarefa", MSG.salvo("TAREFA"), "success");
             setTimeout(() => {
                 limparFormulario("TA");
-                listarTarefas(idEpico, idEstoria);
+                listarTarefas(configuracao.idepico, configuracao.idestoria);
             }, 1000);
         } catch (error) {
             mostrarMensagemNaTela("resultado_tarefa", MSG.erroSalvar("TAREFA"), "error");
@@ -439,15 +446,17 @@
         let ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA);
         await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA);
     }
-    async function salvarEstoria() {
+    async function salvarEstoria(idEpico) {
         const hoje = new Date();
+        const idestoria = document.getElementById('idestoria').value || null;
         const descestoria = document.getElementById('descestoria').value;
         const resumo = document.getElementById('resumo_estoria').value;
         const campoBlooqueado = document.getElementById('bloqueada_estoria').checked;
         const data_inicio = document.getElementById('data_inicialES').value || hoje ;
         const data_fim = document.getElementById('data_fim_previstaES').value || hoje ;
         const estoria = {
-           idepico: document.getElementById('comboEpico').value || null,
+           idestoria: idestoria || null,
+           idepico: idEpico || null,
            descestoria: descestoria || null,
            bloqueada: campoBlooqueado,
            data_inicio: data_inicio || hoje,
@@ -462,7 +471,7 @@
         };
         console.log(JSON.stringify(estoria, null, 2));
         try {
-            const response = await fetch(`${API_EPICO}/${configuracao.idepico}/adicionarEstoria`, {
+            const response = await fetch(`${API_EPICO}/adicionarEstoria`, {
               method: 'POST',
               headers: {
                         'Content-Type': 'application/json'
@@ -474,7 +483,7 @@
             mostrarMensagemNaTela("resultado_estoria",MSG.salvo("ESTÓRIA"),"success");
             setTimeout(() => {
                     limparFormulario("ES");
-                    listarEstoria(configuracao.idepico);
+                    listarEstoria(idEpico);
             }, 1000);
 
         } catch (error) {

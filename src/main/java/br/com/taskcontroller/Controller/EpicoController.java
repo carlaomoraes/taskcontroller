@@ -78,6 +78,7 @@ public class EpicoController {
         epico.setEmpreendimento(empreendimento);
         Usuario usuario = usuarioRepository.findById(dto.idresponsavel()).orElse(null);
         epico.setResponsavel(usuario);
+
         StatusEntidades status = statusEntidadesRepository.findById(dto.idstatus()).orElse(null);
         epico.setStatus(status);
         Prioridades prioridades = prioridadesRepository.findById(dto.idprioridade()).orElse(null);
@@ -121,11 +122,32 @@ public class EpicoController {
         return epicoEstoriasRepository.listaEstoriasPorEpico(idEpico);
     }
 
-    @PostMapping("/{idEpico}/adicionarEstoria")
+    @PostMapping("/adicionarEstoria")
     public ResponseEntity<?> adicionarEstoria(
-            @PathVariable Long idEpico,
             @RequestBody EstoriaInclusaoDTO dto) {
-        Estoria estoria = EstoriaMapper.toEntity(dto);
+        Estoria estoria = new Estoria();
+        if(dto.getIdestoria() == null){
+            estoria = EstoriaMapper.toEntity(dto);
+        }
+        else {
+            estoria = epicoEstoriasRepository.findById(dto.getIdestoria()).orElse(null);
+            estoria.setIdestoria(dto.getIdestoria());
+            estoria.setDescestoria(dto.getDescestoria());
+            Usuario responsavel = usuarioRepository.findById(dto.getIdresponsavel()).orElse(null);
+            estoria.setResponsavel(responsavel);
+            Usuario criador = usuarioRepository.findById(dto.getIdresponsavel()).orElse(null);
+            estoria.setCriador(criador);
+            StatusEntidades status = statusEntidadesRepository.findById(dto.getIdstatus()).orElse(null);
+            estoria.setStatus(status);
+            estoria.setBloqueada(dto.isBloqueada());
+            estoria.setResumo(dto.getResumo());
+            estoria.setData_inicio(dto.getData_inicio());
+            estoria.setData_fim(dto.getData_fim());
+            estoria.setPontos(dto.getPontos());
+            estoria.setHoras_estimadas(dto.getHoras_estimadas());
+            estoria.setHoras_realizadas(dto.getHoras_realizadas());
+            estoria.setAtiva(dto.isAtiva());
+        }
         return ResponseEntity.ok(epicoEstoriasRepository.save(estoria));
     }
 
