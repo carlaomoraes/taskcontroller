@@ -362,3 +362,11 @@ select:focus {
     .dash {
         color: #999;
     }
+
+    #ordem, #cor {
+        height: 38px;
+    }
+
+    #cor {
+        width: 50px;
+    }

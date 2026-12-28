@@ -37,14 +37,20 @@
             <label for="descstatus" class="form-label">Descrição</label>
             <input type="text" id="descstatus" placeholder="Descrição do status" oninput="converterMaiusculo(this)">
         </div>
-        <div class="row">
-            <div class="col-md-3 mb-3">
-                <label for="txtOrdem" class="form-label">Ordem *</label>
-                <input type="text" id="txtOrdem" maxlength="10">
+        <div class="row align-items-start">
+            <div class="col-md-3">
+                <label class="form-label d-block">Ordem *</label>
+                <input type="number"
+                       class="form-control"
+                       id="ordem">
             </div>
-            <div class="col-md-3 mb-3">
-                <label for="cor">Cor do Status</label>
-                <input type="color" id="cor" value="#2196F3">
+
+            <div class="col-md-3">
+                <label class="form-label d-block">Cor do Status</label>
+                <input type="color"
+                       class="form-control form-control-color"
+                       id="cor"
+                       value="#2196F3">
             </div>
         </div>
         <label class="checkbox-group">
