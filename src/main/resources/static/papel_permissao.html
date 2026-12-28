@@ -83,6 +83,9 @@
     // Inicializa os seletores assim que o HTML carregar completamente
     document.addEventListener('DOMContentLoaded', () => {
         carregarPapel();
+        document.getElementById("permissoesDisponiveis").innerHTML = `<div style="padding: 20px; color: #ef4444; text-align:center; font-size:14px;">Selecione um papel.</div>`;
+        document.getElementById("permissoesVinculadas").innerHTML = `<div style="padding: 20px; color: #ef4444; text-align:center; font-size:14px;">Selecione um papel.</div>`;
+
     });
 
     // 2. Attach the 'change' event listener
@@ -172,7 +175,10 @@
         const idPapel = Number(document.getElementById("comboPapel").value);
 
         if (!idPapel) {
-            alert("Selecione um papel.");
+            mostrarMensagemNaTela("resultado","Selecione um papel.","warnning");
+            setTimeout(() => {
+                mostrarMensagemNaTela("resultado","","warnning");
+            }, 3000);
             return;
         }
 
@@ -189,6 +195,9 @@
 
         if (permissoes.length === 0) {
             mostrarMensagemNaTela("resultado","Selecione pelo menos uma permissão.","warnning");
+            setTimeout(() => {
+                mostrarMensagemNaTela("resultado","","warnning");
+            }, 3000);
             return;
         }
 
@@ -217,7 +226,9 @@
             const mensagem = adicionar ? `${quantidade} permissão(ões) adicionada(s).` : `${quantidade} permissão(ões) removida(s).`;
 
             mostrarMensagemNaTela("resultado",mensagem,"success");
-
+            setTimeout(() => {
+                mostrarMensagemNaTela("resultado","","success");
+            }, 3000);
             // Recarregar as duas listas
             await carregarPermissoes(idPapel);
 
