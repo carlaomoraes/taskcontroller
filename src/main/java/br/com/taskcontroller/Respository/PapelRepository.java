@@ -34,9 +34,12 @@ public interface PapelRepository extends JpaRepository<Papel, Long> {
         p.tipopapel,
         case when p.tipopapel = 1 then "Administrativo"
              else "Operacional"
-        end as desctipopapel
+        end as desctipopapel,
+        pf.idperfil_acesso,
+        pf.desc_perfil_acesso
     )
     FROM Papel p
+    JOIN p.perfil pf
     ORDER BY p.idpapel
     """)
     List<PapelListagemDTO> listaPapel();
@@ -50,9 +53,11 @@ public interface PapelRepository extends JpaRepository<Papel, Long> {
         p.tipopapel,
         case when p.tipopapel = 1 then "Administrativo"
              else "Operacional"
-        end as desctipopapel
-    )
+        end as desctipopapel,
+        pf.idperfil_acesso,
+        pf.desc_perfil_acesso)
     FROM Papel p
+    JOIN p.perfil pf
    WHERE p.idpapel = :ipdapel""")
     PapelListagemDTO buscaPapel(Long ipdapel);
 

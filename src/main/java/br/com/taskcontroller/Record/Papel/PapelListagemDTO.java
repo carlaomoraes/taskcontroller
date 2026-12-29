@@ -8,5 +8,7 @@ public record PapelListagemDTO(
         BigDecimal valorhora,
         boolean ativo,
         int tipopapel,
-        String desctipopapel   ) {
+        String desctipopapel,
+        Long tipoperfil,
+        String desctipoperfil) {
 }

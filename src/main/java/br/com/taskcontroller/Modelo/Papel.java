@@ -1,9 +1,6 @@
 package br.com.taskcontroller.Modelo;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,6 +17,10 @@ public class Papel {
     private BigDecimal valorhora;
     private boolean ativo;
     private int tipopapel;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idperfil")
+    private Perfil perfil;
 
     public Long getIdpapel() {
         return idpapel;
@@ -59,5 +60,13 @@ public class Papel {
 
     public void setTipopapel(int tipopapel) {
         this.tipopapel = tipopapel;
+    }
+
+    public Perfil getPerfil() {
+        return perfil;
+    }
+
+    public void setPerfil(Perfil perfil) {
+        this.perfil = perfil;
     }
 }

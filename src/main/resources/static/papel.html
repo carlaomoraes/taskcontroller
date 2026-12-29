@@ -24,7 +24,8 @@
     <h1>Papel- TaskController 1.0</h1>
     <div id="TipoPapel" >
         <input type="number" onblur="buscarPorLinha(document.getElementById('idPapel').value)" name="idPapel" id="idPapel" placeholder="ID do papel (Deixe vazio para novo)">
-        <input type="text" id="descpapel" placeholder="Descrição do papel" oninput="converterMaiusculo(this)">
+        <label>Descrição do papel:</label>
+        <input type="text" id="descpapel" oninput="converterMaiusculo(this)">
         <label>Valor hora:</label>
         <div class="input-group">
             <span class="input-group-text">R$</span>
@@ -42,12 +43,17 @@
         <div class="mb-3">
             <label class="form-label">Tipo do Papel</label>
             <select class="form-select" id="cmbtipoPapel">
+                <option value="">-- Selecione um tipo de papel</option>
                 <option value="0">Administrativo</option>
                 <option value="1">Operacional</option>
             </select>
-
         </div>
-
+        <div class="mb-3">
+            <label class="form-label">Perfil</label>
+            <select class="form-select" id="cmbPerfil">
+                <option value="">-- Selecione um perfil</option>
+            </select>
+        </div>
         <div class="btn-group" data-toggle="buttons-radio">
             <button type="button" class="btn btn-salvar"  onclick="salvarPapel()">Salvar</button>
             <button type="button" class="btn btn-listar" onclick="listarPapel()">Listar</button>
@@ -60,28 +66,53 @@
 <script>
     //--------------------- MANIPULAÇÃO DOS DADOS
     const API_PAPEL = 'http://localhost:8080/papel';
+    const API_PERFIL = 'http://localhost:8080/perfil';
+
+    async function carregarPerfil() {
+        const cmbPerfil = document.getElementById("cmbPerfil");
+        try {
+            const resposta = await fetch(`${API_PERFIL}/montacomboPerfil`);
+            const perfil = await resposta.json();
+            perfil.forEach(u => {
+                // Cria opção para o combo perfil
+                const opt1 = document.createElement('option');
+                opt1.value = u.idperfil_acesso;
+                opt1.textContent = u.desc_perfil_acesso;
+                cmbPerfil.appendChild(opt1);
+            });
+        } catch (error) {
+            mostrarMensagemNaTela("resultado", MSG.erroCarregar("PERFIL"), "error");
+        }
+    }
+    // Inicializa os seletores assim que o HTML carregar completamente
+    document.addEventListener('DOMContentLoaded', () => {
+        carregarPerfil();
+    });
 
     async function salvarPapel() {
         const idpapel = Number(document.getElementById("idPapel").value);
         const descpapel = document.getElementById('descpapel').value;
         const valorhora = document.getElementById('valorhora').value;
         const tipopapel = document.getElementById('cmbtipoPapel').value;
+        const tipoperfil = document.getElementById('cmbPerfil').value;
         const ativo = document.getElementById('ativo').checked;
 
-        const TipoPapel = {
+        const Papel = {
             idpapel: idpapel || null,
             descpapel: descpapel || null,
             valorhora: Number(valorhora) || 0,
             tipopapel: tipopapel,
+            idperfil_acesso: tipoperfil,
             ativo: ativo || false
         };
+        console.log(Papel);
         try {
             const response = await fetch(`${API_PAPEL}/salvar`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(TipoPapel)
+                body: JSON.stringify(Papel)
             });
 
             if (!response.ok) {
@@ -92,12 +123,11 @@
             const data = await response.json();
             mostrarMensagemNaTela("resultado",MSG.salvo("PAPEL"),"success");
             setTimeout(() => {
-                limparFormulario();
                 listarPapel();
+                limparFormulario();
             }, 1000);
 
         } catch (error) {
-            console.error("Erro ao salvar papel:", error);
             mostrarMensagemNaTela("resultado", MSG.erroSalvar("PAPEL"),"error");
         }
     }
@@ -123,10 +153,12 @@
             document.getElementById('valorhora').value = TipoPapel.valorhora;
             document.getElementById('ativo').checked = TipoPapel.ativo || true;
             document.getElementById('cmbtipoPapel').value = TipoPapel.tipopapel;
+            document.getElementById('cmbPerfil').value = TipoPapel.tipoperfil;
             mostrarMensagemNaTela("resultado", "Papel selecionado: " +  TipoPapel.descpapel, "success");
 
         } catch (error) {
-            mostrarMensagemNaTela("resultado", MSG.erroCarregar("PAPEL"), "error");
+            //mostrarMensagemNaTela("resultado", MSG.erroCarregar("PAPEL"), "error");
+            mostrarMensagemNaTela("resultado", error.message, "error");
         }
     }
     async function listarPapel() {
@@ -142,6 +174,7 @@
                         <th class="table-header">Valor Hora</th>
                         <th class="table-header">Ativo</th>
                         <th class="table-header">Tipo de papel</th>
+                        <th class="table-header">Perfil</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -152,8 +185,9 @@
                                 <td style="border-left:8px">${TipoPapel.idpapel}</td>
                                 <td>${TipoPapel.descpapel}</td>
                                 <td>${formatarMoeda(TipoPapel.valorhora)}</td>
-                               <td>${TipoPapel.ativo ? '<i class="bi bi-check-circle-fill text-success" title="Sim"></i>':'<i class="bi bi-x-circle-fill text-danger" title="Não"></i>'}</td>
+                                <td>${TipoPapel.ativo ? '<i class="bi bi-check-circle-fill text-success" title="Sim"></i>':'<i class="bi bi-x-circle-fill text-danger" title="Não"></i>'}</td>
                                 <td>${TipoPapel.desctipopapel}</td>
+                                <td>${TipoPapel.desctipoperfil}</td>
                             </tr>`;});
             tabela += `</tbody></table>`;
             document.getElementById('resultado').innerHTML = tabela;

@@ -8,6 +8,8 @@ public class PapelResponseDTO {
     private BigDecimal valorhora;
     int tipopapel;
     boolean ativo;
+    private Long idperfil_acesso;
+
 
     public Long getIdpapel() {
         return idpapel;
@@ -47,5 +49,13 @@ public class PapelResponseDTO {
 
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
+    }
+
+    public Long getIdperfil_acesso() {
+        return idperfil_acesso;
+    }
+
+    public void setIdperfil_acesso(Long idperfil_acesso) {
+        this.idperfil_acesso = idperfil_acesso;
     }
 }
