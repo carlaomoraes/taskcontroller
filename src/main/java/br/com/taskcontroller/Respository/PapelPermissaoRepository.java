@@ -49,4 +49,14 @@ public interface PapelPermissaoRepository
     ORDER BY m.descmodulo, p.desc_permissao
 """)
     List<PermissaoListagemDTO> listarVinculadas(@Param("idPapel") Long idPapel);
+
+    @Query("""
+    SELECT DISTINCT p.codigo_permissao
+    FROM Papel_Permissao pp
+    JOIN pp.permissao p
+    WHERE pp.papel.idpapel = :idPapel
+      AND p.ativo = true
+    ORDER BY p.codigo_permissao
+""")
+    List<String> listarCodigosPermissoes(@Param("idPapel") Long idPapel);
 }

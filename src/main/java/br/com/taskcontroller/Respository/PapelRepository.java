@@ -36,7 +36,8 @@ public interface PapelRepository extends JpaRepository<Papel, Long> {
              else "Operacional"
         end as desctipopapel,
         pf.idperfil_acesso,
-        pf.desc_perfil_acesso
+        pf.desc_perfil_acesso,
+        p.superadmin    
     )
     FROM Papel p
     JOIN p.perfil pf
@@ -55,7 +56,9 @@ public interface PapelRepository extends JpaRepository<Papel, Long> {
              else "Operacional"
         end as desctipopapel,
         pf.idperfil_acesso,
-        pf.desc_perfil_acesso)
+        pf.desc_perfil_acesso,
+        p.superadmin
+    )
     FROM Papel p
     JOIN p.perfil pf
    WHERE p.idpapel = :ipdapel""")

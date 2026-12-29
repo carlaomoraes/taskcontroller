@@ -10,5 +10,6 @@ public record PapelListagemDTO(
         int tipopapel,
         String desctipopapel,
         Long tipoperfil,
-        String desctipoperfil) {
+        String desctipoperfil,
+        boolean superadmim) {
 }

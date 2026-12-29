@@ -6,10 +6,10 @@ public class PapelResponseDTO {
     private Long idpapel;
     private String descpapel;
     private BigDecimal valorhora;
-    int tipopapel;
-    boolean ativo;
+    private int tipopapel;
+    private boolean ativo;
     private Long idperfil_acesso;
-
+    private boolean superadmim;
 
     public Long getIdpapel() {
         return idpapel;
@@ -57,5 +57,13 @@ public class PapelResponseDTO {
 
     public void setIdperfil_acesso(Long idperfil_acesso) {
         this.idperfil_acesso = idperfil_acesso;
+    }
+
+    public boolean isSuperadmim() {
+        return superadmim;
+    }
+
+    public void setSuperadmim(boolean superadmim) {
+        this.superadmim = superadmim;
     }
 }

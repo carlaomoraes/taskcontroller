@@ -17,6 +17,8 @@
 </head>
 
 <body>
+<script src="js/funcoes.js"></script>
+<script src="js/mensagens.js"></script>
 
 <div class="container vh-100 d-flex justify-content-center align-items-center">
 
@@ -91,7 +93,7 @@
 </div>
 
 <script>
-    const API_AUTH = "http://localhost:8080/taskboard/login";
+    const API_AUTH = "http://localhost:8080/taskcontroller/login";
     async function realizarLogin(event){
         event.preventDefault();
 
@@ -105,7 +107,8 @@
             nome: "",
             login: login,
             senha: senha,
-            idempreendimento: 0
+            idempreendimento: 0,
+            superadmin: false
         };
         try{
             const response = await fetch(API_AUTH,{
@@ -121,8 +124,14 @@
                 sessionStorage.setItem("usuarioIdUsuario", usuario.idusuario);
                 sessionStorage.setItem("usuarioLogin", usuario.login);
                 sessionStorage.setItem("idEmpreendimento",usuario.idEmpreendimento);
+                sessionStorage.setItem("superadmin", usuario.superadmin);
                 // Não grave a senha no navegador
                 // sessionStorage.setItem("usuarioSenha", usuario.senha);
+                // Perfil X Permissão
+                sessionStorage.setItem("idpapel", usuario.idpapel);
+                sessionStorage.setItem("idperfil", usuario.idperfil);
+                sessionStorage.setItem("descperfil", usuario.descperfil);
+                sessionStorage.setItem("permissoes", JSON.stringify(usuario.permissoes));
                 if(usuario.alterasenha === 1){
                     mensagem.className = "text-warning mt-3";
                     mensagem.innerHTML = "Redirecionando para alteração de senha...";

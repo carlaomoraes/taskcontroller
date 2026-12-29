@@ -159,3 +159,77 @@ function montarProgresso(percentual, tipo = "conclusao") {
         </div>
     `;
 }
+function possuiPermissao(codigo) {
+
+    const login = sessionStorage.getItem("usuarioLogin");
+
+    const superadmin =
+        sessionStorage.getItem("superadmin") === "true";
+
+    if (superadmin) {
+        return true;
+    }
+
+    const permissoes = JSON.parse(sessionStorage.getItem("permissoes") || "[]");
+
+    return permissoes.includes(codigo);
+}
+
+function aplicarPermissoesMenu() {
+
+    const superadmin =
+        sessionStorage.getItem("superadmin") === "true";
+
+    // 1. Superadministrador: liberar todos os menus
+    if (superadmin) {
+
+        document.querySelectorAll(
+            ".menu-principal li"
+        ).forEach(item => {
+            item.hidden = false;
+        });
+
+        return;
+    }
+
+    // 2. Verificar permissões individuais
+    document.querySelectorAll(
+        ".menu-principal [data-permissao]"
+    ).forEach(item => {
+
+        item.hidden = !possuiPermissao(
+            item.dataset.permissao
+        );
+
+    });
+
+    // 3. Ocultar submenus do terceiro nível
+    document.querySelectorAll(
+        ".menu-principal .item-submenu"
+    ).forEach(menu => {
+
+        const itens = menu.querySelectorAll(
+            ".menu-terceiro-nivel > li"
+        );
+
+        menu.hidden = ![...itens].some(
+            item => !item.hidden
+        );
+
+    });
+
+    // 4. Ocultar menus principais sem opções
+    document.querySelectorAll(
+        ".menu-principal .com-filho"
+    ).forEach(menu => {
+
+        const itens = menu.querySelectorAll(
+            ".menu-suspenso > li"
+        );
+
+        menu.hidden = ![...itens].some(
+            item => !item.hidden
+        );
+
+    });
+}

@@ -19,6 +19,8 @@ public class PapelMapper {
         p.setTipopapel(dto.getTipopapel());
         p.setAtivo(dto.isAtivo());
         p.setPerfil(perfil);
+        p.setSuperadmin(dto.isSuperadmim());
+
         return p;
     }
 
@@ -31,6 +33,7 @@ public class PapelMapper {
         dto.setTipopapel(p.getTipopapel());
         dto.setAtivo(p.isAtivo());
         dto.setIdperfil_acesso(p.getPerfil().getIdperfil_acesso());
+        dto.setSuperadmim(p.isSuperadmin());
         return dto;
     }
 }

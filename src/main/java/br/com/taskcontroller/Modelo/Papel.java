@@ -17,10 +17,13 @@ public class Papel {
     private BigDecimal valorhora;
     private boolean ativo;
     private int tipopapel;
+    @Column(nullable = false)
+    private boolean superadmin = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idperfil")
     private Perfil perfil;
+
 
     public Long getIdpapel() {
         return idpapel;
@@ -60,6 +63,14 @@ public class Papel {
 
     public void setTipopapel(int tipopapel) {
         this.tipopapel = tipopapel;
+    }
+
+    public boolean isSuperadmin() {
+        return superadmin;
+    }
+
+    public void setSuperadmin(boolean superadmin) {
+        this.superadmin = superadmin;
     }
 
     public Perfil getPerfil() {

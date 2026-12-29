@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import java.util.Optional;
 
 @Controller
-@RequestMapping("/taskboard")
+@RequestMapping("/taskcontroller")
 public class LoginController {
     private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 

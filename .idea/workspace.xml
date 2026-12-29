@@ -4,17 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="TaskController_2026-12-28_1915_Alinhamento_cor_status">
+    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="TaskController_2026-12-29_1045_Papel_e_perfil_prontos">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/css/pages/papel_permissao.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/LoginController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Papel/PapelRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Papel/PapelRequestDTO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Papel/PapelResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Papel/PapelResponseDTO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Mapper/PapelMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Mapper/PapelMapper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/Papel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/Papel.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Papel/PapelListagemDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Papel/PapelListagemDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Usuario/UsuarioAutenticacaoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Usuario/UsuarioAutenticacaoDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Usuario/UsuarioLoginDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Usuario/UsuarioLoginDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/LoginRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/LoginRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/PapelPermissaoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/PapelPermissaoRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/PapelPremissaoRepository.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/PapelRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/PapelRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/css/pages/perfil.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/css/pages/perfil.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/LoginService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/LoginService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/home.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/js/funcoes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/js/funcoes.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/static/papel.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/papel.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/perfil.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/perfil.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/papel_permissao.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/papel_permissao.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -87,57 +97,57 @@
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
       <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.00000000435222" />
-      <entry key="S30" value="1.0047269510942594" />
-      <entry key="S60" value="1.172822384752689" />
-      <entry key="M2" value="2.0918992017808433" />
-      <entry key="M5" value="4.591414856091156" />
-      <entry key="M10" value="6.976871411912179" />
-      <entry key="M15" value="9.166162524083497" />
-      <entry key="M30" value="17.92719285405488" />
-      <entry key="H1" value="36.264509424952635" />
-      <entry key="H2" value="65.2414147318078" />
-      <entry key="H4" value="105.20000005133352" />
-      <entry key="D1" value="266.17672342788154" />
-      <entry key="W1" value="1379.7604191672692" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0000052499685392" />
+      <entry key="S60" value="1.005971773931948" />
+      <entry key="M2" value="1.2583760690846368" />
+      <entry key="M5" value="4.273090964378477" />
+      <entry key="M10" value="10.161064434732697" />
+      <entry key="M15" value="14.792734251258272" />
+      <entry key="M30" value="24.752632973804793" />
+      <entry key="H1" value="39.9495192743653" />
+      <entry key="H2" value="67.63299838510758" />
+      <entry key="H4" value="114.80059543967393" />
+      <entry key="D1" value="312.4312525463903" />
+      <entry key="W1" value="1435.225984769506" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.4491028151773645E-136" />
-      <entry key="S2" value="1.390025893090116E-34" />
-      <entry key="S5" value="3.437395041738011E-14" />
-      <entry key="S10" value="2.457104407899736E-7" />
-      <entry key="S30" value="0.009780683659723633" />
-      <entry key="S60" value="0.13959712486377562" />
-      <entry key="M2" value="0.5345187120632345" />
-      <entry key="M5" value="1.380616822776052" />
-      <entry key="M10" value="2.4805486625930664" />
-      <entry key="M15" value="3.5698226643234365" />
-      <entry key="M30" value="6.9507485881948705" />
-      <entry key="H1" value="14.05492047578746" />
-      <entry key="H2" value="27.832911725123992" />
-      <entry key="H4" value="51.4630196266819" />
-      <entry key="D1" value="144.68773146599193" />
-      <entry key="W1" value="692.8763411444255" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.6485096619765582E-109" />
+      <entry key="S5" value="3.067867500623801E-44" />
+      <entry key="S10" value="1.75153290024082E-22" />
+      <entry key="S30" value="5.5959857171556144E-8" />
+      <entry key="S60" value="2.428250391040117E-4" />
+      <entry key="M2" value="0.021482318663841107" />
+      <entry key="M5" value="0.6663765522767245" />
+      <entry key="M10" value="2.749106685351441" />
+      <entry key="M15" value="4.688392402909682" />
+      <entry key="M30" value="8.624959445885496" />
+      <entry key="H1" value="13.511350064331193" />
+      <entry key="H2" value="23.421593611787436" />
+      <entry key="H4" value="45.308408013216315" />
+      <entry key="D1" value="152.56697950555753" />
+      <entry key="W1" value="706.1379121782202" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.6506709277209668" />
-      <entry key="MS500" value="0.9176398823113651" />
-      <entry key="S2" value="0.9787416503974358" />
-      <entry key="S5" value="0.9914418065903315" />
-      <entry key="S10" value="0.9957119333472719" />
-      <entry key="S30" value="1.0127080406678877" />
-      <entry key="S60" value="1.3088909663267196" />
-      <entry key="M2" value="2.620286377807808" />
-      <entry key="M5" value="5.964790011296231" />
-      <entry key="M10" value="9.44933541920547" />
-      <entry key="M15" value="12.727043583048351" />
-      <entry key="M30" value="24.866852518943645" />
-      <entry key="H1" value="50.30609499618647" />
-      <entry key="H2" value="93.05977972481725" />
-      <entry key="H4" value="156.64895406198417" />
-      <entry key="D1" value="410.8577070761437" />
-      <entry key="W1" value="2072.631688399265" />
+      <entry key="MS100" value="1.1703932291134938E-14" />
+      <entry key="MS500" value="0.001635559545914895" />
+      <entry key="S2" value="0.2011020927354789" />
+      <entry key="S5" value="0.5264615232495927" />
+      <entry key="S10" value="0.7255766832317537" />
+      <entry key="S30" value="0.8985942113159955" />
+      <entry key="S60" value="0.9540877688197579" />
+      <entry key="M2" value="1.2517889366694601" />
+      <entry key="M5" value="4.915329888364458" />
+      <entry key="M10" value="12.881848302845201" />
+      <entry key="M15" value="19.45344998768781" />
+      <entry key="M30" value="33.35562255529904" />
+      <entry key="H1" value="53.44507131520239" />
+      <entry key="H2" value="91.04160298798159" />
+      <entry key="H4" value="160.09654592032905" />
+      <entry key="D1" value="464.9911520269183" />
+      <entry key="W1" value="2141.3587501503466" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -176,7 +186,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Spring Boot.DemoApplication.executor": "Run",
     "Spring Boot.TaskControllerApplication (1).executor": "Run",
-    "Spring Boot.TaskControllerApplication.executor": "Run",
+    "Spring Boot.TaskControllerApplication.executor": "Debug",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
@@ -186,7 +196,7 @@
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_directory_selection": "C:/Users/carla_4pl9r2a/IdeaProjects/taskboard/demo/src/main/java/br/com/taskcontroller",
-    "last_opened_file_path": "C:/Users/carla_4pl9r2a/IdeaProjects/taskboard/demo/src/main/resources/static",
+    "last_opened_file_path": "C:/Users/carla_4pl9r2a/IdeaProjects/taskboard/demo/src/main/resources/static/css/pages",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -213,8 +223,8 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\carla_4pl9r2a\IdeaProjects\taskboard\demo\src\main\resources\static" />
       <recent name="C:\Users\carla_4pl9r2a\IdeaProjects\taskboard\demo\src\main\resources\static\css\pages" />
+      <recent name="C:\Users\carla_4pl9r2a\IdeaProjects\taskboard\demo\src\main\resources\static" />
       <recent name="C:\Users\carla_4pl9r2a\IdeaProjects\taskboard\demo\src\main\java\br\com\taskcontroller\Record\Permissao" />
       <recent name="C:\Users\carla_4pl9r2a\IdeaProjects\taskboard\demo\src\main\java\br\com\taskcontroller\Record\Perfil" />
       <recent name="C:\Users\carla_4pl9r2a\IdeaProjects\taskboard\demo\src\main\resources\static\css" />
@@ -456,14 +466,6 @@
       <workItem from="1782153515768" duration="921000" />
       <workItem from="1782154908664" duration="43037000" />
       <workItem from="1782394785478" duration="38663000" />
-    </task>
-    <task id="LOCAL-00251" summary="Montagem do histórico da Sprint">
-      <option name="closed" value="true" />
-      <created>1793294215373</created>
-      <option name="number" value="00251" />
-      <option name="presentableId" value="LOCAL-00251" />
-      <option name="project" value="LOCAL" />
-      <updated>1793294215373</updated>
     </task>
     <task id="LOCAL-00252" summary="Manutenção do quadro sprint">
       <option name="closed" value="true" />
@@ -849,7 +851,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798496201382</updated>
     </task>
-    <option name="localTasksCounter" value="300" />
+    <task id="LOCAL-00300" summary="TaskController_2026-12-29_1045_Papel_e_perfil_prontos">
+      <option name="closed" value="true" />
+      <created>1798552118205</created>
+      <option name="number" value="00300" />
+      <option name="presentableId" value="LOCAL-00300" />
+      <option name="project" value="LOCAL" />
+      <updated>1798552118207</updated>
+    </task>
+    <option name="localTasksCounter" value="301" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -903,7 +913,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Ajustes no quadro kanbam" />
     <MESSAGE value="Ajustes no quadro kanbam - Sprint multipla" />
     <MESSAGE value="Ajustes no quadro kanbam - mudanças de status OK" />
     <MESSAGE value="Os indicadores de situação das tarefas, saúde da Sprint, capacidade, planejamento e ausências estão funcionando no cenário testado." />
@@ -928,7 +937,8 @@
     <MESSAGE value="TaskController_2026-12-28_1714_Papel_Permissao" />
     <MESSAGE value="TaskController_2026-12-28_1734_Papel_Permissao" />
     <MESSAGE value="TaskController_2026-12-28_1915_Alinhamento_cor_status" />
-    <option name="LAST_COMMIT_MESSAGE" value="TaskController_2026-12-28_1915_Alinhamento_cor_status" />
+    <MESSAGE value="TaskController_2026-12-29_1045_Papel_e_perfil_prontos" />
+    <option name="LAST_COMMIT_MESSAGE" value="TaskController_2026-12-29_1045_Papel_e_perfil_prontos" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -1012,6 +1022,16 @@
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/EpicoController.java</url>
           <line>128</line>
           <option name="timeStamp" value="208" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/LoginController.java</url>
+          <line>41</line>
+          <option name="timeStamp" value="211" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/LoginService.java</url>
+          <line>29</line>
+          <option name="timeStamp" value="212" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskboard/demo/DTO/EquipeUsuarioDTO.java</url>

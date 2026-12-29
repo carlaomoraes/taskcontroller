@@ -155,10 +155,16 @@
             overflow: visible;
         }
 
+        .menu-principal [hidden] {
+            display: none !important;
+        }
+
     </style>
 </head>
 
 <body>
+<script src="js/funcoes.js"></script>
+<script src="js/mensagens.js"></script>
 
 <nav class="navbar">
     <ul class="menu-principal">
@@ -170,10 +176,10 @@
         <li class="item-menu com-filho">
             <a href="#">📋 Planejamento</a>
             <ul class="menu-suspenso">
-                <li>
+                <li data-permissao="BACKLOG_VISUALIZAR">
                     <a href="backlog.html">📋 Backlog / 🗺️ Roadmap</a>
                 </li>
-                <li>
+                <li data-permissao="SPRINT_VISUALIZAR">
                     <a href="sprint.html">🔄 Gestão de Sprints</a>
                 </li>
             </ul>
@@ -182,13 +188,13 @@
         <li class="item-menu com-filho">
             <a href="#">📖 Produto</a>
             <ul class="menu-suspenso">
-                <li>
+                <li data-permissao="EPICO_VISUALIZAR">
                     <a href="epico.html">🎯 Épicos</a>
                 </li>
-                <li>
+                <li data-permissao="ESTORIA_VISUALIZAR">
                     <a href="estoria.html">📖 Estórias</a>
                 </li>
-                <li>
+                <li data-permissao="TAREFA_VISUALIZAR">
                     <a href="tarefa.html">✅ Tarefas</a>
                 </li>
             </ul>
@@ -197,13 +203,13 @@
         <li class="item-menu com-filho">
             <a href="#">🔄 Execução</a>
             <ul class="menu-suspenso">
-                <li>
+                <li data-permissao="SPRINT_VISUALIZAR">
                     <a href="quadroKS.html">🎯 Sprint Atual</a>
                 </li>
-                <li>
+                <li data-permissao="KANBAN_VISUALIZAR">
                     <a href="#">📌 Kanban</a>
                 </li>
-                <li>
+                <li data-permissao="HORAS_VISUALIZAR">
                     <a href="#">⏱️ Apontar Horas</a>
                 </li>
             </ul>
@@ -216,27 +222,27 @@
                 <li class="item-submenu">
                     <a href="#">🔄 Sprints ▸</a>
                     <ul class="menu-terceiro-nivel">
-                        <li>
+                        <li data-permissao="RELATORIO_VISUALIZAR">
                             <a href="relatorios_sprint_emp.html">
                                 📊 Por Empreendimento
                             </a>
                         </li>
-                        <li>
+                        <li data-permissao="RELATORIO_VISUALIZAR">
                             <a href="relatorios_sprint_periodo_periodo.html">
                                 ⏱️ Por Período
                             </a>
                         </li>
-                        <li>
+                        <li data-permissao="RELATORIO_VISUALIZAR">
                             <a href="relatorios_sprint_sprint.html">
                                 🔄 Por Sprint
                             </a>
                         </li>
                     </ul>
                 </li>
-                <li>
+                <li data-permissao="RELATORIO_VISUALIZAR">
                     <a href="#">📖 Estórias</a>
                 </li>
-                <li>
+                <li data-permissao="RELATORIO_VISUALIZAR">
                     <a href="#">✅ Tarefas</a>
                 </li>
                 <!-- SUBMENU SPRINTS -->
@@ -244,24 +250,24 @@
                     <a href="#">🔄 Custos ▸</a>
 
                     <ul class="menu-terceiro-nivel">
-                        <li>
+                        <li data-permissao="RELATORIO_VISUALIZAR">
                             <a href="relatorios_custo_emp.html">
                                 📊 Custos Por Empreendimento
                             </a>
                         </li>
-                        <li>
+                        <li data-permissao="RELATORIO_VISUALIZAR">
                             <a href="#">
                                 ⏱️ Horas Por Sprint
                             </a>
                         </li>
-                        <li>
+                        <li data-permissao="RELATORIO_VISUALIZAR">
                             <a href="#">
                                 🔄 Horas e Custos por Usuários
                             </a>
                         </li>
                     </ul>
                 </li>
-                <li>
+                <li data-permissao="RELATORIO_VISUALIZAR">
                     <a href="#">👥 Desempenho</a>
                 </li>
 
@@ -274,23 +280,23 @@
 
             <ul class="menu-suspenso">
 
-                <li>
+                <li data-permissao="EMPREENDIMENTO_VISUALIZAR">
                     <a href="empreendimento.html">🎯 Empreendimentos</a>
                 </li>
 
-                <li>
+                <li data-permissao="USUARIO_VISUALIZAR">
                     <a href="usuario.html">👤 Usuários</a>
                 </li>
 
-                <li>
+                <li data-permissao="EQUIPE_VISUALIZAR">
                     <a href="equipe.html">👥 Equipes</a>
                 </li>
 
-                <li>
+                <li data-permissao="STATUS_VISUALIZAR">
                     <a href="status.html">🔄 Status</a>
                 </li>
 
-                <li>
+                <li data-permissao="PAPEL_VISUALIZAR">
                     <a href="papel.html">🎨 Papel</a>
                 </li>
 
@@ -301,39 +307,34 @@
 
                     <ul class="menu-terceiro-nivel">
 
-                        <li>
+                        <li data-permissao="PERFIL_VISUALIZAR">
                             <a href="perfil.html">
                                 👤 Perfis de Acesso
                             </a>
                         </li>
 
-                        <li>
+                        <li data-permissao="PERMISSAO_VISUALIZAR">
                             <a href="permissao.html">
                                 🔑 Permissões
                             </a>
                         </li>
 
-                        <li>
+                        <li data-permissao="PERMISSAO_PAPEL_VISUALIZAR">
                             <a href="papel_permissao.html">
-                                📋 Permissões por Perfil
+                                📋 Permissões por Papel
                             </a>
                         </li>
 
-                        <li>
-                            <a href="#">
-                                👥 Perfis por Usuário
-                            </a>
-                        </li>
 
                     </ul>
 
                 </li>
 
-                <li>
+                <li data-permissao="TIPO_AUSENCIA_VISUALIZAR">
                     <a href="tipo_ausencia.html">🏖️ Tipos de Ausência</a>
                 </li>
 
-                <li>
+                <li data-permissao="CONFIGURACAO_VISUALIZAR">
                     <a href="configuracao.html">⚙️ Configurações</a>
                 </li>
 
@@ -351,5 +352,11 @@
     <img src="imagens/logo_taskmanager.jpg" alt="TaskController" class="logo-principal">
 </div>
 <div style="padding: 40px;"> <h2>TaskController 1.0</h2> <p> Sistema de gerenciamento ágil de produtos, sprints, estórias e tarefas. </p> </div>
+<script>
+    // Inicializa os seletores assim que o HTML carregar completamente
+    document.addEventListener('DOMContentLoaded', function () {
+        aplicarPermissoesMenu();
+    });
+</script>
 </body>
 </html>

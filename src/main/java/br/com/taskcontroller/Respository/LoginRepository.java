@@ -16,7 +16,8 @@ SELECT new br.com.taskcontroller.Record.Usuario.UsuarioAutenticacaoDTO(
       u.nome,
       u.login,
       u.senha,
-      u.papel.idpapel
+      u.papel.idpapel,
+      u.papel.superadmin
 )
 FROM Usuario u
 WHERE u.login = :login
