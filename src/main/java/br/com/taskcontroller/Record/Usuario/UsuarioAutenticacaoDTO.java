@@ -6,6 +6,8 @@ public record UsuarioAutenticacaoDTO(
         String login,
         String senha,
         Long idPapel,
-        boolean superadmim
+        boolean superadmim,
+        Long idperfil_acesso,
+        String desc_perfil_acesso
 )
 {}

@@ -88,6 +88,9 @@
     }
     // Inicializa os seletores assim que o HTML carregar completamente
     document.addEventListener('DOMContentLoaded', () => {
+        if(!verificarAcessoFormulario("PAPEL_VISUALIZAR")) {
+            return;
+        }
         carregarPerfil();
     });
 

@@ -233,3 +233,16 @@ function aplicarPermissoesMenu() {
 
     });
 }
+function verificarAcessoFormulario(codigo) {
+
+    if (!possuiPermissao(codigo)) {
+
+        alert("Você não possui permissão para acessar este formulário.");
+
+        window.location.replace("home.html");
+
+        return false;
+    }
+
+    return true;
+}
