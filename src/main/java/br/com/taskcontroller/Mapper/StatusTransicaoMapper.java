@@ -4,12 +4,8 @@ import br.com.taskcontroller.DTO.Status.StatusTransicaoRequestDTO;
 import br.com.taskcontroller.DTO.Status.StatusTransicaoResponseDTO;
 import br.com.taskcontroller.Modelo.StatusEntidades;
 import br.com.taskcontroller.Modelo.StatusTransicao;
-import br.com.taskcontroller.Service.StatusEntidadesService;
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class StatusTransicaoMapper {
-    @Autowired
-    private static StatusEntidadesService statusEntidadesService;
 
     public static StatusTransicao toEntity(StatusTransicaoRequestDTO dto) {
         StatusTransicao s = new StatusTransicao();
@@ -20,6 +16,7 @@ public class StatusTransicaoMapper {
         StatusEntidades destino = new StatusEntidades();
         destino.setIdstatus(dto.getStatusDestino());
         s.setStatusDestino(destino);
+        s.setRestringir_papel(dto.isRestringir_papel());
         return s;
     }
 
@@ -28,6 +25,7 @@ public class StatusTransicaoMapper {
         dto.setIdtransicao(s.getIdtransicao());
         dto.setStatusDestino(s.getStatusDestino().getIdstatus());
         dto.setStatusOrigem(s.getStatusOrigem().getIdstatus());
+        dto.setRestringir_papel(s.isRestringir_papel());
         return dto;
     }
 }

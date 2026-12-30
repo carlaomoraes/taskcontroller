@@ -28,7 +28,7 @@
     </div>
     <div id="status" class="conteudo-aba ativo">
         <div class="col-md-12 mb-12">
-            <label class="form-label">Aplicável a: </label>
+            <label for="comboTipoS" class="form-label">Aplicável a: </label>
             <select id="comboTipoS" class="form-select" required></select>
         </div>
         <div class="col-md-12 mb-12">
@@ -39,14 +39,14 @@
         </div>
         <div class="row align-items-start">
             <div class="col-md-3">
-                <label class="form-label d-block">Ordem *</label>
+                <label for="txtOrdem" class="form-label d-block">Ordem *</label>
                 <input type="number"
                        class="form-control"
-                       id="ordem">
+                       id="txtOrdem">
             </div>
 
             <div class="col-md-3">
-                <label class="form-label d-block">Cor do Status</label>
+                <label for="cor" class="form-label d-block">Cor do Status</label>
                 <input type="color"
                        class="form-control form-control-color"
                        id="cor"
@@ -69,19 +69,27 @@
     </div>
     <div id="workflow" class="conteudo-aba">
         <div class="col-md-12 mb-12">
-            <label class="form-label">Aplicável à</label>
+            <label for="comboTipoW" class="form-label">Aplicável à</label>
             <select id="comboTipoW"  class="form-select"   required>  </select>
         </div>
         <div class="col-md-12 mb-12">
-            <label class="form-label">Status Origem</label>
+            <label for="comboStatusW" class="form-label">Status Origem</label>
             <select id="comboStatusW"  class="form-select"   required>  </select>
         </div>
         <div class="col-md-12 mb-12">
             <label class="form-label">Pode ir para:</label>
         </div>
-        <div id="containerStatusDestino" class="col-md-12 mb-12">
-
+        <div id="containerStatusDestino" class="col-md-12 mb-12"></div>
+        <div class="col-md-12 mb-12">
+            <label class="form-label">Disponível para:</label>
         </div>
+        <div class="mb-3">
+            <label class="form-label">Papel</label>
+            <select class="form-select" id="cmbPapel">
+                <option value="">-- Selecione um papel</option>
+            </select>
+        </div>
+
         <div class="btn-group" data-toggle="buttons-radio">
             <button type="button" class="btn"  onclick="salvarWorkflow();">Salvar</button>
             <button type="button" class="btn" onclick="cancelarWorkflow();">Cancelar</button>
@@ -93,6 +101,7 @@
 
 <script>
     //--------------------- MANIPULAÇÃO DOS DADOS
+    const API_PAPEL = 'http://localhost:8080/papel';
     const API = 'http://localhost:8080/status_entidades';
     const API_TRANSICAO = 'http://localhost:8080/status_transicao';
 
@@ -143,7 +152,7 @@
     // ==============================================================
     document.addEventListener('DOMContentLoaded',() => {
             carregarTipoTarefa();
-            habilitaCampos("C");
+            carregarPapel();
         }
     );
     // ==============================================================
@@ -151,7 +160,7 @@
     // ==============================================================
     document.getElementById('comboTipoS').addEventListener('change',() => {
             listarTipostatus();
-            habilitaCampos("C");
+
         }
     );
     document.getElementById('comboTipoS').addEventListener('change',() => {
@@ -169,6 +178,47 @@
 
         }
     );
+    // ==============================================================
+    // ALTERAÇÃO: COLOCAR ESCOLHA DE PAPEIS
+    // ==============================================================
+
+    function atualizarSelecaoPapeis() {
+        const selecionadas = document.querySelectorAll(".sprint-check:checked");
+        const botao = document.getElementById("btnSelecionarPapeis");
+        const quantidade = selecionadas.length;
+
+        botao.textContent = quantidade === 0
+            ? "Selecione as Papeis..."
+            : `${quantidade} Papel${quantidade > 1 ? "s" : ""} selecionado${quantidade > 1 ? "s" : ""}`;
+    }
+    async function carregarPapel() {
+
+        try {
+            const resposta = await fetch(`${API_PAPEL}/montacomboPapel`);
+            const perfil = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(`Erro ao carregar perfis: ${resposta.status}`);
+            }
+
+            if (!perfil || perfil.length === 0) {
+                return;
+            }
+            const cmbPapel = document.getElementById("cmbPapel");
+            perfil.forEach(u => {
+                    // Cria opção para o combo perfil
+                    const opt1 = document.createElement('option');
+                    opt1.value = u.idpapel;
+                    opt1.textContent = u.descpapel;
+                    cmbPapel.appendChild(opt1);
+            });
+
+        } catch (error) {
+            console.error("Erro no carregamento:", error);
+            mostrarMensagemNaTela("listagemworkflow", error.message, "error");
+        }
+    }
+    // ==============================================================
     async function montarCheckboxStatus(idTipoEntidade,idStatusOrigem) {
         const container = document.getElementById("containerStatusDestino");
         container.innerHTML = "";
@@ -201,13 +251,13 @@
             const resposta = await fetch(linha);
             const tipos = await resposta.json();
             comboStatusW.innerHTML = '<option value="">Selecione...</option>';
-            for (t = 0; t < tipos.length; t++ ) {
+            tipos.forEach(t => {
                 const opcao = document.createElement('option');
-                opcao.value = tipos[t].idtipo_entidade;
-                opcao.textContent = tipos[t].desctipo_entidade;
-                opcao.tabIndex = tipos[t].ordem;
-                comboStatusW.add(opcao.cloneNode(true))
-            }
+                opcao.value = t.idtipo_entidade;
+                opcao.textContent = t.desctipo_entidade;
+                opcao.tabIndex = t.ordem;
+                comboStatusW.add(opcao.cloneNode(true));
+            });
         } catch (error) {
             mostrarMensagemNaTela("resultado", MSG.erroCarregar("TIPO ENTIDADES"), "error");
         }
@@ -222,12 +272,10 @@
             const linha =`${API}/proximaordem/${idStatus}`;
             const response = await fetch(linha);
             if (!response.ok) {
-                const msg = await response.text();
-                mostrarMensagemNaTela("resultadogeral",msg || "Erro ao buscar ordem!","error");
+                mostrarMensagemNaTela("resultadogeral",await response.text() || "Erro ao buscar ordem!","error");
                 return false;
             }
-            const ordem = await response.json();
-            document.getElementById("txtOrdem").value = ordem;
+            document.getElementById("txtOrdem").value = await response.json();
         } catch (error) {
             mostrarMensagemNaTela("resultadogeral",error.message || "Erro ao buscar ordem", "error");
             return false;
@@ -235,7 +283,6 @@
     }
 
     async function criarTipostatus() {
-        habilitaCampos("E");
     }
     function montarDTOTransicao() {
         const idStatusOrigem = Number(document.getElementById("comboStatusW").value);
@@ -250,11 +297,15 @@
         const transicao = montarDTOTransicao(); // { statusOrigem: 1, statusDestino: [2, 3] }
         try {
             // Percorre cada destino selecionado
+            const idpapel = Number(document.getElementById("cmbPapel").value) || null;
             for (let i = 0; i < transicao.statusDestino.length; i++) {
                 const dto = {
                     statusOrigem: transicao.statusOrigem,
-                    statusDestino: transicao.statusDestino[i] // Envia um destino individual por chamada
+                    statusDestino: transicao.statusDestino[i],// Envia um destino individual por chamada
+                    idpapel: idpapel,
+                    restringir_papel: idpapel !== null
                 };
+                console.log(dto);
                 const response = await fetch(`${API_TRANSICAO}/salvar`, {
                     method: "POST",
                     headers: {
@@ -291,10 +342,9 @@
         const ativo = document.getElementById('ativo').checked;
         const cancelado = document.getElementById('cancelado').checked;
         const finalizado = document.getElementById('finalizado').checked;
+        let cor = "6c757d";
         if(corHexValida(document.getElementById('cor').value)) {
             cor = document.getElementById('cor').value;
-        } else {
-            cor = "6c757d";
         }
         const ordem = document.getElementById('txtOrdem').value;
 
@@ -328,8 +378,7 @@
             mostrarMensagemNaTela("resultado", MSG.salvo("status"), "success");
             setTimeout(() => {
                 limparFormulario();
-                listarTipostatus();
-                habilitaCampos("C");
+                listarTipostatus();;
                 buscaMaiorOrdem(document.getElementById('comboTipoS').value);
             }, 1000);
 
@@ -355,23 +404,16 @@
                 return;
             }
             const Tipostatus = await response.json();
-          //  if((Tipostatus.finalizado === 0) || (Tipostatus.cancelado === 0))  {
-                document.getElementById("idstatus").value = Tipostatus.idstatus;
-                document.getElementById('descstatus').value = Tipostatus.descstatus;
-                document.getElementById('inicial').checked = Tipostatus.inicial && 1;
-                document.getElementById('finalizado').checked = Tipostatus.finalizado && 1;
-                document.getElementById('cancelado').checked = Tipostatus.cancelado && 1;
-                document.getElementById('ativo').checked = Tipostatus.ativo && 1;
-                document.getElementById('cor').value = corHexValida(Tipostatus.cor) ? Tipostatus.cor : "#6c757d";
-                document.getElementById('txtOrdem').value = Tipostatus.ordem;
-                document.getElementById('comboTipoS').value = Tipostatus.idtipo_entidade;
-                mostrarMensagemNaTela("resultado", "status selecionado: " +  Tipostatus.descstatus, "success");
-           /* } else if (Tipostatus.finalizado === 1)  {
-                mostrarMensagemNaTela("resultado", "status: " +  Tipostatus.descstatus + "finalizado!", "success");
-            } else if (Tipostatus.cancelado === 1)  {
-                mostrarMensagemNaTela("resultado", "status: " +  Tipostatus.descstatus + "cancelado!", "success");
-            }*/
-
+            document.getElementById("idstatus").value = Tipostatus.idstatus;
+            document.getElementById('descstatus').value = Tipostatus.descstatus;
+            document.getElementById('inicial').checked = Tipostatus.inicial && 1;
+            document.getElementById('finalizado').checked = Tipostatus.finalizado && 1;
+            document.getElementById('cancelado').checked = Tipostatus.cancelado && 1;
+            document.getElementById('ativo').checked = Tipostatus.ativo && 1;
+            document.getElementById('cor').value = corHexValida(Tipostatus.cor) ? Tipostatus.cor : "#6c757d";
+            document.getElementById('txtOrdem').value = Tipostatus.ordem;
+            document.getElementById('comboTipoS').value = Tipostatus.idtipo_entidade;
+            mostrarMensagemNaTela("resultado", "status selecionado: " +  Tipostatus.descstatus, "success");
         } catch (error) {
             mostrarMensagemNaTela("resultado", MSG.erroCarregar("status"), "error");
         }
@@ -389,11 +431,15 @@
                     <th>ID</th>
                     <th>Status origem</th>
                     <th>Pode ir para</th>
+                    <th>Disponível para</th>
                     <th>Ação</th>
+
                 </tr>
             </thead>
             <tbody>`;
         dados.forEach(item => {
+            const disponivelPara = item.restringir_papel ? (item.papeis?.join(", ") || "Nenhum papel autorizado")
+                : "Todos";
             html += `<tr> <td> ${item.idTransicao} </td>
                           <td> <span class="d-inline-flex align-items-center gap-2">
                                <span style="width: 10px;height: 10px; border-radius: 50%; background-color: ${item.corOrigem}; display: inline-block;"> </span>
@@ -401,7 +447,8 @@
                           </td>
                           <td> <span class="d-inline-flex align-items-center gap-2">
                                <span style="width: 9px;height: 9px; border-radius: 50%; background-color: ${item.corDestino}; display: inline-block;"> </span>${item.statusDestino}</span>
-                </td>
+                          </td>
+                          <td>${disponivelPara}</td>
                 <td>
                     <button type="button" class="btn btn-excluir" onclick="event.stopPropagation(); excluirWorkflow(${item.idTransicao});">Excluir </button>
                 </td>
@@ -464,25 +511,6 @@
             document.getElementById('resultado').innerHTML = tabela;
         } catch (error) {
             mostrarMensagemNaTela("resultado", MSG.errolistar("status"), "error");
-        }
-    }
-    function habilitaCampos(operacao) {
-        if (operacao === "C") {
-            // document.getElementById('comboTipo').disabled = true;
-            // document.getElementById('descstatus').disabled = true;
-            // document.getElementById('inicial').disabled = true;
-            // document.getElementById('ativo').disabled = true;
-            // document.getElementById('cancelado').disabled = true;
-            // document.getElementById('finalizado').disabled = true;
-            // document.getElementById('cor').disabled = true;
-        } else if (operacao === "E") {
-            // document.getElementById('comboTipo').disabled = false;
-            // document.getElementById('descstatus').disabled = false;
-            // document.getElementById('inicial').disabled = false;
-            // document.getElementById('ativo').disabled = false;
-            // document.getElementById('cancelado').disabled = false;
-            // document.getElementById('finalizado').disabled = true;
-            // document.getElementById('cor').disabled = true;
         }
     }
 

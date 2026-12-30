@@ -51,7 +51,7 @@ public class StatusController {
     @PostMapping("/salvartransicao")
     public ResponseEntity<?> salvarTransicao(@RequestBody StatusTransicaoRequestDTO dto) {
         StatusTransicao status = StatusTransicaoMapper.toEntity(dto);
-        return ResponseEntity.ok(statusTransicaoService.salvar(status));
+        return ResponseEntity.ok(statusTransicaoService.salvar(status, dto.getIdpapel()));
     }
 
     @GetMapping("{idStatusAtual}/proximo/{idTipoEntidade}")

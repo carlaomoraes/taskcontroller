@@ -39,7 +39,7 @@
         </div>
         <label class="checkbox-group">
             <input type="checkbox" id="ativo" value="1"> Papel Ativo
-            <input type="checkbox" id="admin" value="1"> Perfil administrador
+            <input type="checkbox" id="superadmim" value="0"> Perfil admimistrador
         </label>
         <div class="mb-3">
             <label class="form-label">Tipo do Papel</label>
@@ -101,7 +101,7 @@
         const tipopapel = document.getElementById('cmbtipoPapel').value;
         const tipoperfil = document.getElementById('cmbPerfil').value;
         const ativo = document.getElementById('ativo').checked;
-        const admin = document.getElementById('admin').checked;
+        const superadmim = document.getElementById('superadmim').checked;
 
         const Papel = {
             idpapel: idpapel || null,
@@ -110,7 +110,7 @@
             tipopapel: tipopapel,
             idperfil_acesso: tipoperfil,
             ativo: ativo || false,
-            admin: admin || false
+            superadmim: superadmim || false
         };
         console.log(Papel);
         try {
@@ -143,7 +143,7 @@
         document.getElementById('descpapel').value = "";
         document.getElementById('valorhora').value = 0;
         document.getElementById('ativo').checked = false;
-        document.getElementById('admin').checked = false;
+        document.getElementById('superadmim').checked = false;
         document.getElementById('cmbtipoPapel').value = 0;
         mostrarMensagemNaTela("resultado", "", "error");
     }
@@ -155,12 +155,13 @@
                 return;
             }
             const TipoPapel = await response.json();
+            console.log(TipoPapel);
 
             document.getElementById("idPapel").value = TipoPapel.idpapel;
             document.getElementById('descpapel').value = TipoPapel.descpapel;
             document.getElementById('valorhora').value = TipoPapel.valorhora;
-            document.getElementById('ativo').checked = TipoPapel.ativo || true;
-            document.getElementById('admin').checked = TipoPapel.admin || true;
+            document.getElementById('ativo').checked = TipoPapel.ativo;
+            document.getElementById('superadmim').checked = TipoPapel.superadmim;
             document.getElementById('cmbtipoPapel').value = TipoPapel.tipopapel;
             document.getElementById('cmbPerfil').value = TipoPapel.tipoperfil;
             mostrarMensagemNaTela("resultado", "Papel selecionado: " +  TipoPapel.descpapel, "success");
@@ -196,7 +197,7 @@
                                 <td>${TipoPapel.descpapel}</td>
                                 <td>${formatarMoeda(TipoPapel.valorhora)}</td>
                                 <td>${TipoPapel.ativo ? '<i class="bi bi-check-circle-fill text-success" title="Sim"></i>':'<i class="bi bi-x-circle-fill text-danger" title="Não"></i>'}</td>
-                                <td>${TipoPapel.admin ? '<i class="bi bi-check-circle-fill text-success" title="Sim"></i>':'<i class="bi bi-x-circle-fill text-danger" title="Não"></i>'}</td>
+                                <td>${TipoPapel.superadmim ? '<i class="bi bi-check-circle-fill text-success" title="Sim"></i>':'<i class="bi bi-x-circle-fill text-danger" title="Não"></i>'}</td>
                                 <td>${TipoPapel.desctipopapel}</td>
                                 <td>${TipoPapel.desctipoperfil}</td>
                             </tr>`;});

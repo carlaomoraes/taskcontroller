@@ -21,7 +21,8 @@ public class StatusTransicaoController {
     @PostMapping("/salvar")
     public ResponseEntity<?> salvar(@RequestBody StatusTransicaoRequestDTO dto) {
         StatusTransicao status = StatusTransicaoMapper.toEntity(dto);
-        return ResponseEntity.ok(service.salvar(status));
+        return ResponseEntity.ok(
+                service.salvar(status, dto.getIdpapel()));
     }
 
     // LISTAR

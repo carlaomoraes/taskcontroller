@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import java.util.List;
+import java.util.Optional;
 
 public interface StatusTransicaoRepository
         extends JpaRepository<StatusTransicao, Long> {
@@ -62,17 +63,35 @@ public interface StatusTransicaoRepository
         d.idstatus,
         d.descstatus,
         d.cor,
-        d.ordem
+        d.ordem,
+        st.restringir_papel
     )
     FROM StatusTransicao st
     JOIN st.statusOrigem o
     JOIN st.statusDestino d
-   WHERE o.tipoentidade.idtipo_entidade = :idTipoEntidade
-    ORDER BY o.idstatus,d.idstatus
+    WHERE o.tipoentidade.idtipo_entidade = :idTipoEntidade
+    ORDER BY o.idstatus, d.idstatus
 """)
-    List<StatusTransicaoListagemDTO> listarWorkflow(Long idTipoEntidade);
+    List<StatusTransicaoListagemDTO> listarWorkflow(@Param("idTipoEntidade") Long idTipoEntidade);
 
     boolean existsByStatusOrigemIdstatusAndStatusDestinoIdstatus(Long idStatusOrigem, Long idStatusDestino);
 
     boolean existsByStatusOrigemAndStatusDestino(StatusEntidades origem, StatusEntidades destino);
+
+    @Query("""
+    SELECT stp.papel.descpapel
+    FROM StatusTransicaoPapel stp
+    WHERE stp.status_transicao.idtransicao = :idTransicao
+    ORDER BY stp.papel.descpapel
+""")
+    List<String> listarNomePapeis(
+            @Param("idTransicao") Long idTransicao);
+
+    @Query("""
+    SELECT st
+    FROM StatusTransicao st
+    WHERE st.statusOrigem.idstatus = :idOrigem
+      AND st.statusDestino.idstatus = :idDestino
+""")
+    Optional<StatusTransicao> buscarTransicao(@Param("idOrigem") Long idOrigem, @Param("idDestino") Long idDestino);
 }
