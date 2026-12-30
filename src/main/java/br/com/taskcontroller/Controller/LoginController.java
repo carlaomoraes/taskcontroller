@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.Optional;
 
@@ -37,20 +38,40 @@ public class LoginController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> efetuarLogin(@RequestBody Usuario dadosLogin) {
-        // Procura no banco de dados um usuário com o mesmo login E senha passados
-        Optional<UsuarioLoginDTO> usuarioOp = loginService.autenticar(dadosLogin.getLogin(), dadosLogin.getSenha());
+    public ResponseEntity<?> efetuarLogin(
+            @RequestBody Usuario dadosLogin,
+            HttpServletRequest request) {
+
+        Optional<UsuarioLoginDTO> usuarioOp =
+                loginService.autenticar(
+                        dadosLogin.getLogin(),
+                        dadosLogin.getSenha()
+                );
 
         if (usuarioOp.isPresent()) {
-            // Se achou, retorna o objeto do usuário com o status 200 OK
-            return ResponseEntity.ok(usuarioOp.get());
+
+            UsuarioLoginDTO usuario = usuarioOp.get();
+
+            // Invalida eventual sessão anterior
+            HttpSession sessaoAnterior = request.getSession(false);
+
+            if (sessaoAnterior != null) {
+                sessaoAnterior.invalidate();
+            }
+
+            // Cria uma sessão autenticada no servidor
+            HttpSession session = request.getSession(true);
+
+            session.setAttribute("login", dadosLogin.getLogin());
+
+            return ResponseEntity.ok(usuario);
+
         } else {
-            // Se não achou, retorna status 401 Unauthorized com uma mensagem de erro
+
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body("Login ou senha incorretos.");
         }
     }
-
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();

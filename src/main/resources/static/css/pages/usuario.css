@@ -22,7 +22,7 @@ body {
     border-radius: 10px;
     box-shadow: 0 8px 24px rgba(0,0,0,.05);
     width: 100%;
-    max-width: 750px;   /* antes era 1500 */
+    max-width: 1500px;   /* antes era 1500 */
     margin: auto;
 }
 
@@ -310,11 +310,32 @@ select:focus {
     display:flex;
     flex-direction:column;
 }
-
-    .badge-prioridade {
+.badge-prioridade {
         color: white;
         padding: 4px 10px;
         border-radius: 12px;
         font-size: 12px;
         font-weight: bold;
+}
+    #usuarios {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    #usuarios #resultado table {
+        width: 100%;
+        font-size: 12px;
+    }
+
+    #usuarios #resultado th,
+    #usuarios #resultado td {
+        padding: 6px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .container.container-usuarios {
+        width: 95%;
+        max-width: 1200px;
+        margin: 20px auto;
     }

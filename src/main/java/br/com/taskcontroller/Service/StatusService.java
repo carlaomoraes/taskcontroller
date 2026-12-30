@@ -18,8 +18,8 @@ public class StatusService {
     @Autowired
     private StatusEntidadesRepository statusEntidadesRepository;
 
-  public List<StatusTransicaoDTO> buscarProximosStatus(Long idStatus, Long idTipo_Entidade) {
-      return statusTransicaoRepository.buscarProximoStatus(idStatus,idTipo_Entidade);
+  public List<StatusTransicaoDTO> buscarProximosStatus(Long idStatus, Long idTipo_Entidade, Long idPapel) {
+      return statusTransicaoRepository.buscarProximoStatus(idStatus,idTipo_Entidade, idPapel);
   }
     public StatusEntidades buscarPorId(Long idStatus) {
         return statusEntidadesRepository.findById(idStatus).orElseThrow(() -> new RuntimeException("Status não encontrado"));

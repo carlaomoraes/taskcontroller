@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UsuarioRepository  extends JpaRepository<Usuario, Long> {
     @Query("""
@@ -57,4 +58,14 @@ public interface UsuarioRepository  extends JpaRepository<Usuario, Long> {
     ORDER BY u.nome
     """)
     List<UsuarioComboDTO> montaCombo();
+
+    @Query("""
+    SELECT u
+    FROM Usuario u
+    JOIN FETCH u.papel
+    WHERE u.login = :login
+      AND u.ativo = true
+""")
+    Optional<Usuario> buscarPorLogin(
+            @Param("login") String login);
 }

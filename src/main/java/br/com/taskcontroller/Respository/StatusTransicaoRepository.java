@@ -27,9 +27,21 @@ public interface StatusTransicaoRepository
     WHERE origem.idstatus = :idStatus
       AND origem.tipoentidade.idtipo_entidade = :idTipoEntidade
       AND destino.ativo = true
+      AND (
+          st.restringir_papel = false
+          OR EXISTS (
+              SELECT 1
+              FROM StatusTransicaoPapel stp
+              WHERE stp.status_transicao.idtransicao = st.idtransicao
+                AND stp.papel.idpapel = :idPapel
+          )
+      )
     ORDER BY destino.ordem
 """)
-    List<StatusTransicaoDTO> buscarProximoStatus(Long idStatus, Long idTipoEntidade);
+    List<StatusTransicaoDTO> buscarProximoStatus(
+            @Param("idStatus") Long idStatus,
+            @Param("idTipoEntidade") Long idTipoEntidade,
+            @Param("idPapel") Long idPapel);
 
     @Query("""
     SELECT new br.com.taskcontroller.Record.Status.StatusTransicaoDTO(

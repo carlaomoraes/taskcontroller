@@ -20,7 +20,7 @@
 <body>
 <script src="js/funcoes.js"></script>
 <script src="js/mensagens.js"></script>
-<div class="container">
+<div class="container container-usuario">
     <h1>Usuários - TaskController 1.0</h1>
     <div class="abas-container">
         <button class="aba-botao ativa" onclick="alternarAba(event, 'usuarios')">Usuários</button>
@@ -52,7 +52,7 @@
             <button type="button" class="btn btn-listar" onclick="listarUsuarios()">Listar</button>
             <button type="button" class="btn btn-voltar" onclick="history.back()">Voltar</button>
         </div>
-        <div id="resultado"></div>
+        <div id="resultado" class="table-responsive"></div>
     </div>
     <div id="ausencias" class="conteudo-aba">
         <h3>Ausências programadas</h3>

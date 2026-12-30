@@ -1,5 +1,6 @@
 package br.com.taskcontroller.Service;
 
+import br.com.taskcontroller.Excecoes.ResourceNotFoundException;
 import br.com.taskcontroller.Record.Usuario.UsuarioListagemDTO;
 import br.com.taskcontroller.Modelo.Usuario;
 import br.com.taskcontroller.Respository.UsuarioRepository;
@@ -40,5 +41,9 @@ public class UsuarioService {
     }
     public UsuarioListagemDTO buscarPorLinha(Long idusuaro) {
         return repository.buscarPorLinha(idusuaro);
+    }
+
+    public Usuario buscarPorLogin(String login) {
+        return repository.buscarPorLogin(login).orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado"));
     }
 }

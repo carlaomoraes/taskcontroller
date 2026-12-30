@@ -10,10 +10,14 @@ import br.com.taskcontroller.Record.Status.StatusEntidadesListagemDTO;
 import br.com.taskcontroller.Record.Status.StatusTransicaoDTO;
 import br.com.taskcontroller.Record.Status.TipoEntidadeDTO;
 import br.com.taskcontroller.Service.*;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -25,6 +29,7 @@ public class StatusController {
     private final TipoEntidadeService tipoEntidadeService;
     private final StatusTransicaoService statusTransicaoService;
     private final StatusEntidadesService statusEntidadesService;
+    private final UsuarioService usuarioService;
 
     // SALVAR
     @PostMapping("/salvar")
@@ -54,12 +59,33 @@ public class StatusController {
         return ResponseEntity.ok(statusTransicaoService.salvar(status, dto.getIdpapel()));
     }
 
-    @GetMapping("{idStatusAtual}/proximo/{idTipoEntidade}")
-    public List<StatusTransicaoDTO> buscarProximoStatus(@PathVariable("idStatusAtual") Long idStatusAtual,
-                                               @PathVariable("idTipoEntidade") Long idTipoEntidade) {
-          return service.buscarProximosStatus(idStatusAtual, idTipoEntidade);
-    }
+    @GetMapping("/{idStatusAtual}/proximo/{idTipoEntidade}")
+    public ResponseEntity<?> buscarProximoStatus(
+            @PathVariable("idStatusAtual") Long idStatusAtual,
+            @PathVariable("idTipoEntidade") Long idTipoEntidade,
+            HttpServletRequest request) {
 
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("login") == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Usuário não autenticado.");
+        }
+
+        String login = (String) session.getAttribute("login");
+
+        Usuario usuario = usuarioService.buscarPorLogin(login);
+
+        Long idPapel = usuario.getPapel().getIdpapel();
+
+        return ResponseEntity.ok(
+                service.buscarProximosStatus(
+                        idStatusAtual,
+                        idTipoEntidade,
+                        idPapel
+                )
+        );
+    }
     @GetMapping("/DTO/montaComboTipoEntidades")
     public List<TipoEntidadeDTO> montaComboTipoEntidade() {
 
