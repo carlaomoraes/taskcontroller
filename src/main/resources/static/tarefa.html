@@ -208,47 +208,6 @@
             mostrarMensagemNaTela("resultado_tarefa", "Erro ao carregar gestor: "+error.message,"error");
         }
     }
-    //------------------
-    async function acharOrdem(ENTIDADE) {
-        try {
-            const linha = `${API_STATUS}/acharOrigem?idTipoEntidade=${ENTIDADE}`;
-            console.log(linha);
-            const resposta = await fetch(linha);
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-            const vetor = await resposta.json();
-            console.log(vetor);
-            return vetor;
-        } catch (error) {
-            mostrarMensagemNaTela("resultado","Erro ao carregar status: " + error.message, "error");
-        }
-    }
-
-    async function carregarStatus(idStatusAtual, ENTIDADE) {
-        const comboStatusTA = document.getElementById("comboStatusTA");
-        comboStatusTA.innerHTML = '<option value="">Selecione...</option>';
-        try {
-            const linha = `${API_STATUS}/${encodeURIComponent(idStatusAtual)}/proximo/${ENTIDADE}`;
-            const resposta = await fetch(linha);
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-            const vetor = await resposta.json();
-            const opcaoPadrao = document.createElement("option");
-            opcaoPadrao.value = "";
-            opcaoPadrao.textContent = "Selecione...";
-            vetor.forEach(status => {
-                const opcao = document.createElement("option");
-                opcao.value = status.idstatus;
-                opcao.textContent = status.descstatus;
-                comboStatusTA.appendChild(opcao);
-            });
-        } catch (error) {
-            mostrarMensagemNaTela("resultado_tarefa","Erro ao carregar status: " + error.message, "error");
-        }
-    }
-
     async function carregarTipoTarefa() {
         const comboTipoTarefa = document.getElementById("comboTipoTarefa");
         try {
@@ -266,6 +225,10 @@
     }
     // Inicializa os seletores assim que o HTML carregar completamente
     document.addEventListener('DOMContentLoaded', async () => {
+        if (!(await verificarSessao())) {
+            return;
+        }
+        let ordem;
         await carregarGestor();
         await carregarTipoTarefa();
         await carregarEstoria();
@@ -280,10 +243,8 @@
         4 - SPRINT
         5 - EMPREENDIMENTO
          */
-        let ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA);
-        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA);
-        ordem = await acharOrdem(TIPO_ENTIDADE.TAREFA);
-        await carregarStatus(ordem, TIPO_ENTIDADE.TAREFA);
+        ordem = await acharOrdem(TIPO_ENTIDADE.TAREFA, "resultado_tarefa");
+        await carregarStatus(ordem, TIPO_ENTIDADE.TAREFA, "comboStatusTA", "resultado_tarefa");
     });
 
     async function criarTarefa() {
@@ -523,7 +484,7 @@
                 // MONTA O COMBO PARA PROXIMO STATUS
                 configuracao.idtarefa = tarefa.idtarefa;
                 statusAtualTarefa = tarefa.idstatus;
-                await carregarStatus(statusAtualTarefa, TIPO_ENTIDADE.TAREFA);
+                await carregarStatus(statusAtualTarefa, TIPO_ENTIDADE.TAREFA, "comboStatusTA", "resultado_tarefa");
                 await listarApontamentos(tarefa.idtarefa);
                 await listarHistorico(tarefa.idtarefa);
                 mostrarMensagemNaTela("resultado_tarefa","Tarefa selecionada: " + tarefa.desctarefa, "success");

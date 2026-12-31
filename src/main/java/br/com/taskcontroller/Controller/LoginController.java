@@ -102,4 +102,18 @@ public class LoginController {
 
         return ResponseEntity.ok().body("{\"value\": \"Senha alterada com sucesso!\"}");
     }
+    @GetMapping("/sessao")
+    public ResponseEntity<?> verificarSessao(
+            HttpServletRequest request) {
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("login") == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Sessão inválida ou expirada.");
+        }
+
+        return ResponseEntity.ok().build();
+    }
+
 }

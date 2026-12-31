@@ -76,15 +76,11 @@ public class StatusController {
 
         Usuario usuario = usuarioService.buscarPorLogin(login);
 
-        Long idPapel = usuario.getPapel().getIdpapel();
-
-        return ResponseEntity.ok(
-                service.buscarProximosStatus(
-                        idStatusAtual,
-                        idTipoEntidade,
-                        idPapel
-                )
-        );
+        return ResponseEntity.ok(service.buscarProximosStatus(
+                idStatusAtual,
+                idTipoEntidade,
+                usuario.getPapel().getIdpapel()
+        ));
     }
     @GetMapping("/DTO/montaComboTipoEntidades")
     public List<TipoEntidadeDTO> montaComboTipoEntidade() {

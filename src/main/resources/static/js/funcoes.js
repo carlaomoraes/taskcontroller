@@ -246,3 +246,120 @@ function verificarAcessoFormulario(codigo) {
 
     return true;
 }
+async function carregarStatus(
+    idStatusAtual,
+    ENTIDADE,
+    idCombo,
+    idResultado = "resultado"
+) {
+
+    const combo = document.getElementById(idCombo);
+
+    if (!combo) {
+        console.error(`Combo ${idCombo} não encontrado.`);
+        return;
+    }
+
+    combo.innerHTML = '<option value="">Carregando...</option>';
+
+    try {
+
+        const linha = `${API_STATUS}/${encodeURIComponent(idStatusAtual)}/proximo/${ENTIDADE}`;
+
+        const resposta = await fetch(linha);
+
+        if (!resposta.ok) {
+            throw new Error(`Erro ${resposta.status}`);
+        }
+
+        const dados = await resposta.json();
+
+        const statusAtual = dados.statusAtual;
+        const proximosStatus = dados.proximosStatus;
+
+        combo.innerHTML = "";
+
+        // Manter o status atual
+        const opcaoAtual = document.createElement("option");
+
+        opcaoAtual.value = statusAtual.idstatus;
+        opcaoAtual.textContent = `Manter: ${statusAtual.descstatus}`;
+        opcaoAtual.selected = true;
+
+        combo.appendChild(opcaoAtual);
+
+        // Montar as transições autorizadas
+        proximosStatus.forEach(status => {
+
+            const opcao = document.createElement("option");
+
+            opcao.value = status.idstatus;
+
+            opcao.textContent =
+                `${statusAtual.descstatus} → ${status.descstatus}`;
+
+            combo.appendChild(opcao);
+        });
+
+    } catch (error) {
+
+        combo.innerHTML = '<option value="">Erro ao carregar status</option>';
+
+        mostrarMensagemNaTela(
+            idResultado,
+            "Erro ao carregar status: " + error.message,
+            "error"
+        );
+    }
+}
+async function acharOrdem(ENTIDADE, idResultado = "resultado") {
+
+    try {
+
+        const linha = `${API_STATUS}/acharOrigem?idTipoEntidade=${ENTIDADE}`;
+
+        const resposta = await fetch(linha);
+
+        if (!resposta.ok) {
+            throw new Error(`Erro ${resposta.status}`);
+        }
+
+        return await resposta.json();
+
+    } catch (error) {
+
+        mostrarMensagemNaTela(
+            idResultado,
+            "Erro ao carregar status: " + error.message,
+            "error"
+        );
+    }
+}
+async function verificarSessao() {
+
+    try {
+
+        const resposta = await fetch("/taskcontroller/sessao");
+
+        if (resposta.status === 401) {
+
+            sessionStorage.clear();
+
+            window.location.replace("login.html");
+
+            return false;
+        }
+
+        if (!resposta.ok) {
+            throw new Error(`Erro ${resposta.status}`);
+        }
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Erro ao verificar sessão:", error);
+
+        return false;
+    }
+}

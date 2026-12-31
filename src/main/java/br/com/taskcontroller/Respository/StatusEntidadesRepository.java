@@ -2,12 +2,14 @@ package br.com.taskcontroller.Respository;
 
 import br.com.taskcontroller.Modelo.StatusEntidades;
 import br.com.taskcontroller.Record.Status.StatusDTO;
+import br.com.taskcontroller.Record.Status.StatusTransicaoDTO;
 import br.com.taskcontroller.Record.Status.TipoEntidadeDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface StatusEntidadesRepository
         extends JpaRepository<StatusEntidades, Long> {
@@ -67,4 +69,20 @@ public interface StatusEntidadesRepository
          AND s.inicial = true
 """)
     Long achaOrigem(@Param("idTipoEntidade") Long idTipoEntidade);
+
+    @Query("""
+    SELECT new br.com.taskcontroller.Record.Status.StatusTransicaoDTO(
+        s.idstatus,
+        s.descstatus,
+        s.ativo,
+        s.ordem,
+        s.cor
+    )
+    FROM StatusEntidades s
+    WHERE s.idstatus = :idStatus
+      AND s.tipoentidade.idtipo_entidade = :idTipoEntidade
+""")
+    Optional<StatusTransicaoDTO> buscarStatusAtual(
+            @Param("idStatus") Long idStatus,
+            @Param("idTipoEntidade") Long idTipoEntidade);
 }

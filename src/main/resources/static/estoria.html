@@ -269,61 +269,6 @@
         listarEstoria(selectedValue);
     });
 
-    async function acharOrdem(ENTIDADE) {
-        try {
-            const linha = `${API_STATUS}/acharOrigem?idTipoEntidade=${ENTIDADE}`;
-            console.log(linha);
-            const resposta = await fetch(linha);
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-            const vetor = await resposta.json();
-            console.log(vetor);
-            return vetor;
-        } catch (error) {
-            mostrarMensagemNaTela("resultado_estoria","Erro ao carregar status: " + error.message, "error");
-        }
-    }
-
-    async function carregarStatus(idStatusAtual, ENTIDADE) {
-        const comboStatusES = document.getElementById("comboStatusES");
-        const comboStatusTA = document.getElementById("comboStatusTA");
-        switch (ENTIDADE) {
-            case TIPO_ENTIDADE.ESTORIA:
-                comboStatusES.innerHTML = '<option value="">Selecione...</option>';
-                break;
-            case TIPO_ENTIDADE.TAREFA:
-                comboStatusTA.innerHTML = '<option value="">Selecione...</option>';
-                break;
-        }
-        try {
-            const linha = `${API_STATUS}/${encodeURIComponent(idStatusAtual)}/proximo/${ENTIDADE}`;
-            const resposta = await fetch(linha);
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-            const vetor = await resposta.json();
-            const opcaoPadrao = document.createElement("option");
-            opcaoPadrao.value = "";
-            opcaoPadrao.textContent = "Selecione...";
-            vetor.forEach(status => {
-                const opcao = document.createElement("option");
-                opcao.value = status.idstatus;
-                opcao.textContent = status.descstatus;
-                switch (ENTIDADE) {
-                    case TIPO_ENTIDADE.ESTORIA:
-                        comboStatusES.appendChild(opcao);
-                        break;
-                    case TIPO_ENTIDADE.TAREFA:
-                        comboStatusTA.appendChild(opcao);
-                        break;
-                }
-            });
-        } catch (error) {
-            mostrarMensagemNaTela("resultado_estoria","Erro ao carregar status: " + error.message, "error");
-        }
-    }
-
     async function carregarTipoTarefa() {
         const comboTipoTarefa = document.getElementById("comboTipoTarefa");
         try {
@@ -341,6 +286,11 @@
     }
     // Inicializa os seletores assim que o HTML carregar completamente
     document.addEventListener('DOMContentLoaded', async () => {
+        if (!(await verificarSessao())) {
+            return;
+        }
+
+        let ordem;
         await carregarGestor();
         await carregarTipoTarefa();
         await carregarEpico();
@@ -354,10 +304,10 @@
         4 - SPRINT
         5 - EMPREENDIMENTO
          */
-        let ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA);
-        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA);
-        ordem = await acharOrdem(TIPO_ENTIDADE.TAREFA);
-        await carregarStatus(ordem, TIPO_ENTIDADE.TAREFA);
+        ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA, "resultado_estoria");
+        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA, "comboStatusES", "resultado_estoria");
+        ordem = await acharOrdem(TIPO_ENTIDADE.TAREFA, "resultado_tarefa");
+        await carregarStatus(ordem, TIPO_ENTIDADE.TAREFA, "comboStatusTA", "resultado_tarefa");
     });
 
     async function criarTarefa() {
@@ -441,10 +391,11 @@
     }
     async function criarEstoria() {
         const hoje = new Date();
+        var ordem;
         await limparFormulario("ES");
         document.getElementById('data_inicialES').value = hoje;
-        let ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA);
-        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA);
+        ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA, "resultado_estoria");
+        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA, "comboStatusES", "resultado_estoria");
     }
     async function salvarEstoria(idEpico) {
         const hoje = new Date();
@@ -595,7 +546,8 @@
     }
 
     async function buscarPorLinha(idEpico, idEstoria, idTarefa, ABA) {
-         if (ABA === "ESTORIA") {
+        let ordem;
+        if (ABA === "ESTORIA") {
             configuracao.idestoria = idEstoria;
             try {
                 const response = await fetch(`${API_EPICO}/${idEpico}/estorias/${idEstoria}`);
@@ -621,8 +573,8 @@
                      await listarTarefas(idEpico, estoria.idestoria);
                      // MONTA O COMBO PARA PROXIMO STATUS
                      statusAtualEstoria = estoria.idstatus;
-                     await carregarStatus(statusAtualEstoria, TIPO_ENTIDADE.ESTORIA);
-                     await listarHistorico(idEstoria);
+                    await carregarStatus(statusAtualEstoria, TIPO_ENTIDADE.ESTORIA, "comboStatusES", "resultado_estoria");
+                    await listarHistorico(idEstoria);
                 }
             } catch (error) {
                 mostrarMensagemNaTela("resultado_estoria",MSG.erroCarregar("ESTORIAS"), "error");
@@ -651,8 +603,8 @@
                     document.getElementById('horas_estimadas').value = formatarHora(tarefa.horas_estimadas);
                     // MONTA O COMBO PARA PROXIMO STATUS
                     statusAtualTarefa = tarefa.idstatus;
-                    await carregarStatus(statusAtualTarefa, TIPO_ENTIDADE.TAREFA);
-                    mostrarMensagemNaTela("resultado_tarefa","Tarefa selecionada: " + tarefa.idtarefa, "success");
+                    await carregarStatus(statusAtualTarefa, TIPO_ENTIDADE.TAREFA, "comboStatusTA", "resultado_tarefa");
+                    mostrarMensagemNaTela("resultado_tarefa","Tarefa selecionada: " + tarefa.desctarefa, "success");
                 }
             } catch (error) {
                 mostrarMensagemNaTela("resultado_tarefa",MSG.erroCarregar("TAREFAS"), "error");
@@ -725,18 +677,13 @@
             tabela += `</tbody></table>`;
             document.getElementById('resultadohistorico').innerHTML = tabela;
         } catch (error) {
-          //  mostrarMensagemNaTela("resultadohistorico",MSG.errolistar("HISTÓRICO"),"error");
-            mostrarMensagemNaTela("resultadohistorico",error.value,"error");
+            mostrarMensagemNaTela("resultadohistorico",MSG.errolistar("HISTÓRICO"),"error");
         }
     }
     function montarProgresso(percentual) {
-
         percentual = Number(percentual) || 0;
-
         const largura = Math.min(percentual, 100);
-
         let cor = "#dc3545"; // vermelho
-
         if (percentual >= 100) {
             cor = "#198754";
         } else if (percentual >= 75) {

@@ -322,68 +322,6 @@
             mostrarMensagemNaTela("resultado_epico", MSG.erroCarregar("PRIORIDADES"), "error");
         }
     }
-    async function acharOrdem(ENTIDADE) {
-        try {
-            const linha = `${API_STATUS}/acharOrigem?idTipoEntidade=${ENTIDADE}`;
-            console.log(linha);
-            const resposta = await fetch(linha);
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-            const vetor = await resposta.json();
-            console.log(vetor);
-            return vetor;
-        } catch (error) {
-            mostrarMensagemNaTela("resultado","Erro ao carregar status: " + error.message, "error");
-        }
-    }
-
-    async function carregarStatus(idStatusAtual, ENTIDADE) {
-        const comboStatusEP = document.getElementById("comboStatusEP");
-        const comboStatusES = document.getElementById("comboStatusES");
-        const comboStatusTA = document.getElementById("comboStatusTA");
-        switch (ENTIDADE) {
-            case TIPO_ENTIDADE.EPICO:
-                comboStatusEP.innerHTML = '<option value="">Selecione...</option>';
-                break;
-            case TIPO_ENTIDADE.ESTORIA:
-                comboStatusES.innerHTML = '<option value="">Selecione...</option>';
-                break;
-            case TIPO_ENTIDADE.TAREFA:
-                comboStatusTA.innerHTML = '<option value="">Selecione...</option>';
-                break;
-        }
-        try {
-            const linha = `${API_STATUS}/${encodeURIComponent(idStatusAtual)}/proximo/${ENTIDADE}`;
-            const resposta = await fetch(linha);
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-            const vetor = await resposta.json();
-            const opcaoPadrao = document.createElement("option");
-            opcaoPadrao.value = "";
-            opcaoPadrao.textContent = "Selecione...";
-            vetor.forEach(status => {
-                const opcao = document.createElement("option");
-                opcao.value = status.idstatus;
-                opcao.textContent = status.descstatus;
-                switch (ENTIDADE) {
-                    case TIPO_ENTIDADE.EPICO:
-                        comboStatusEP.appendChild(opcao);
-                        break;
-                    case TIPO_ENTIDADE.ESTORIA:
-                        comboStatusES.appendChild(opcao);
-                        break;
-                    case TIPO_ENTIDADE.TAREFA:
-                        comboStatusTA.appendChild(opcao);
-                        break;
-                }
-            });
-        } catch (error) {
-            mostrarMensagemNaTela("resultado","Erro ao carregar status: " + error.message, "error");
-        }
-    }
-
     async function carregarEmpreendimento() {
         const comboEmpreendimentoEP = document.getElementById("comboEmpreendimentoEP");
         try {
@@ -417,6 +355,11 @@
     }
     // Inicializa os seletores assim que o HTML carregar completamente
     document.addEventListener('DOMContentLoaded', async () => {
+        // if (!(await verificarSessao())) {
+        //     return;
+        // }
+
+        var ordem;
         await carregarEmpreendimento();
         await carregarGestor();
         await carregarPrioridade();
@@ -430,19 +373,32 @@
         4 - SPRINT
         5 - EMPREENDIMENTO
          */
-        await carregarStatus(statusAtualEpico, TIPO_ENTIDADE.EPICO);
-        await carregarStatus(statusAtualEstoria, TIPO_ENTIDADE.ESTORIA);
-        await carregarStatus(statusAtualTarefa, TIPO_ENTIDADE.TAREFA);
+        ordem = await acharOrdem(TIPO_ENTIDADE.EPICO, "resultado_epico");
+        await carregarStatus(ordem, TIPO_ENTIDADE.EPICO, "comboStatusEP", "resultado_epico");
+        ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA, "resultado_estoria");
+        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA, "comboStatusES", "resultado_estoria");
+        ordem = await acharOrdem(TIPO_ENTIDADE.TAREFA, "resultado_tarefa");
+        await carregarStatus(ordem, TIPO_ENTIDADE.TAREFA, "comboStatusTA", "resultado_tarefa");
     });
 
     async function criarEpico() {
         await limparFormulario("EP")
-        await carregarStatus(await acharOrdem(TIPO_ENTIDADE.EPICO), TIPO_ENTIDADE.EPICO);
+        var ordem = await acharOrdem(TIPO_ENTIDADE.EPICO, "resultado_epico");
+        await carregarStatus(ordem, TIPO_ENTIDADE.EPICO, "comboStatusEP", "resultado_epico");
     }
+    async function criarEstoria() {
+        await limparFormulario("ES");
+        var ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA, "resultado_estoria");
+        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA, "comboStatusES", "resultado_estoria");
+
+    }
+
     async function criarTarefa() {
         const hoje = new Date();
+
         await limparFormulario("TA");
-        await carregarStatus(acharOrdem(TIPO_ENTIDADE.TAREFA), TIPO_ENTIDADE.TAREFA);
+        var ordem = await acharOrdem(TIPO_ENTIDADE.TAREFA, "resultado_tarefa");
+        await carregarStatus(ordem, TIPO_ENTIDADE.TAREFA, "comboStatusTA", "resultado_tarefa");
         document.getElementById("data_inicio_TA").value = hoje;
         document.getElementById("data_fim_TA").value = hoje;
         document.getElementById('comboCriadorTA').value = sessionStorage.getItem("usuarioIdUsuario");
@@ -622,11 +578,6 @@
         } catch (error) {
             mostrarMensagemNaTela("resultado_epico",MSG.errolistar("ÉPICO"),"error");
         }
-    }
-    async function criarEstoria() {
-        await limparFormulario("ES");
-        var ordem = await acharOrdem(TIPO_ENTIDADE.ESTORIA);
-        await carregarStatus(ordem, TIPO_ENTIDADE.ESTORIA);
     }
     async function salvarEstoria() {
         const hoje = new Date();
@@ -897,6 +848,7 @@
         }
     }
     async function buscarPorLinha(idEpico, idEstoria, idTarefa, ABA) {
+        var ordem;
         if(ABA === "EPICO") {
             configuracao.idepico = idEpico;
             try {
@@ -925,7 +877,7 @@
                     await listarHistorico(epico.idepico);
                     // MONTA O COMBO PARA PROXIMO STATUS
                     statusAtualEpico = epico.idstatus;
-                    await carregarStatus(statusAtualEpico, TIPO_ENTIDADE.EPICO);
+                    await carregarStatus(statusAtualEpico, TIPO_ENTIDADE.EPICO, "comboStatusEP", "resultado_epico");
                 }
             } catch (error) {
                 mostrarMensagemNaTela("resultado_epico",MSG.erroCarregar("ÉPICO"), "error");
@@ -955,8 +907,8 @@
                      mostrarMensagemNaTela("resultado_estoria","Estória selecionada: " + estoria.descestoria, "success");
                      await listarTarefas(idEpico, estoria.idestoria);
                      // MONTA O COMBO PARA PROXIMO STATUS
-                     statusAtualEstoria = estoria.idstatus;
-                     await carregarStatus(statusAtualEstoria, TIPO_ENTIDADE.ESTORIA);
+                    statusAtualEstoria = estoria.idstatus;
+                    await carregarStatus(statusAtualEstoria, TIPO_ENTIDADE.ESTORIA, "comboStatusES", "resultado_estoria");
                 }
             } catch (error) {
                 mostrarMensagemNaTela("resultado_estoria",MSG.erroCarregar("ESTORIAS"), "error");
@@ -985,7 +937,7 @@
                     document.getElementById('horas_estimadas').value = tarefa.horas_estimadas;
                     // MONTA O COMBO PARA PROXIMO STATUS
                     statusAtualTarefa = tarefa.idstatus;
-                    await carregarStatus(statusAtualTarefa, TIPO_ENTIDADE.TAREFA);
+                    await carregarStatus(statusAtualTarefa, TIPO_ENTIDADE.TAREFA, "comboStatusTA", "resultado_tarefa");
                     mostrarMensagemNaTela("resultado_tarefa","Tarefa selecionada: " + tarefa.idtarefa, "success");
                 }
             } catch (error) {
