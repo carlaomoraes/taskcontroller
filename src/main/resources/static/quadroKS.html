@@ -758,6 +758,7 @@
 
                     <select
                         class="form-select form-select-sm combo-status-estoria"
+                        id="comboStatusES_"+${grupo.idestoria}
                         data-idestoria="${grupo.idestoria}"
                         onchange="mudarStatusEstoria(${grupo.idestoria}, this.value)">
                     </select>
@@ -804,15 +805,9 @@
                     );
 
                 }
-
                 if (comboStatus) {
-
-                    await carregarStatus(
-                        tarefa.idstatus,
-                        TIPO_ENTIDADE.TAREFA,
-                        comboStatus
-                    );
-
+                    const idCombo = `comboStatusTA_${tarefa.idtarefa}`;
+                    await carregarStatus(tarefa.idstatus, TIPO_ENTIDADE.TAREFA, idCombo);
                 }
 
             }
@@ -1237,28 +1232,6 @@
         return consolidado;
     }
 
-    async function carregarStatus(idStatusAtual, ENTIDADE, comboStatus) {
-        comboStatus.innerHTML = '<option value="">Selecione...</option>';
-        try {
-            const linha = `${API_STATUS}/${encodeURIComponent(idStatusAtual)}/proximo/${ENTIDADE}`;
-            const resposta = await fetch(linha);
-            if (!resposta.ok) {
-                throw new Error(`Erro ${resposta.status}`);
-            }
-            const vetor = await resposta.json();
-            const opcaoPadrao = document.createElement("option");
-            opcaoPadrao.value = "";
-            opcaoPadrao.textContent = "Selecione...";
-            vetor.forEach(status => {
-                const opcao = document.createElement("option");
-                opcao.value = status.idstatus;
-                opcao.textContent = status.descstatus + " - "+status.idstatus;
-                comboStatus.appendChild(opcao);
-            });
-        } catch (error) {
-            mostrarMensagemNaTela("resultado","Erro ao carregar status: " + error.message, "error");
-        }
-    }
     function abrirTempoGasto(idTarefa) {
         document.getElementById("idTarefaTempoGasto").value = idTarefa;
         const modal = new bootstrap.Modal(document.getElementById("modalTempoGasto"));
