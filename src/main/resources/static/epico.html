@@ -355,9 +355,9 @@
     }
     // Inicializa os seletores assim que o HTML carregar completamente
     document.addEventListener('DOMContentLoaded', async () => {
-        // if (!(await verificarSessao())) {
-        //     return;
-        // }
+         if (!(await verificarSessao())) {
+             return;
+        }
 
         var ordem;
         await carregarEmpreendimento();

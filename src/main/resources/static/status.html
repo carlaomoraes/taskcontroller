@@ -150,9 +150,12 @@
     // ==============================================================
     // INICIALIZAÇÃO
     // ==============================================================
-    document.addEventListener('DOMContentLoaded',() => {
-            carregarTipoTarefa();
-            carregarPapel();
+    document.addEventListener('DOMContentLoaded',async () => {
+            if (!(await verificarSessao())) {
+                return;
+            }
+            await carregarTipoTarefa();
+            await carregarPapel();
         }
     );
     // ==============================================================
@@ -330,8 +333,8 @@
     async function cancelarWorkflow() {
         document.getElementById('comboTipoW').value = "";
         document.getElementById('comboStatusW').value = "";
-        const container = document.getElementById("listagemworkflow");
-        container.innerHTML = "";
+        document.getElementById("statusDestino").innerHTML = "";
+        document.getElementById("listagemworkflow").innerHTML = "";
     }
 
     async function salvarTipostatus() {
@@ -378,7 +381,7 @@
             mostrarMensagemNaTela("resultado", MSG.salvo("status"), "success");
             setTimeout(() => {
                 limparFormulario();
-                listarTipostatus();;
+                listarTipostatus();
                 buscaMaiorOrdem(document.getElementById('comboTipoS').value);
             }, 1000);
 
