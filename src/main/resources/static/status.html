@@ -84,7 +84,7 @@
             <label class="form-label">Disponível para:</label>
         </div>
         <div class="mb-3">
-            <label class="form-label">Papel</label>
+            <label FOR="cmbPapel" class="form-label">Papel</label>
             <select class="form-select" id="cmbPapel">
                 <option value="">-- Selecione um papel</option>
             </select>
@@ -185,15 +185,6 @@
     // ALTERAÇÃO: COLOCAR ESCOLHA DE PAPEIS
     // ==============================================================
 
-    function atualizarSelecaoPapeis() {
-        const selecionadas = document.querySelectorAll(".sprint-check:checked");
-        const botao = document.getElementById("btnSelecionarPapeis");
-        const quantidade = selecionadas.length;
-
-        botao.textContent = quantidade === 0
-            ? "Selecione as Papeis..."
-            : `${quantidade} Papel${quantidade > 1 ? "s" : ""} selecionado${quantidade > 1 ? "s" : ""}`;
-    }
     async function carregarPapel() {
 
         try {
